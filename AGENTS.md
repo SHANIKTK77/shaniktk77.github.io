@@ -31,8 +31,8 @@ Both deploy automatically from `main`.
 ```
 public/
   index.html            Shell: fonts, meta/OG tags, JSON-LD, pre-paint theme script
-  privacy-policy/       Static legal page for the mobile games (hand-written HTML + CSS)
-  terms-of-service/     Static Terms of Service for the mobile games (same styles as the policy)
+  privacy-policy/       Static Privacy Policy for all Sk_Tech products (hand-written HTML + CSS)
+  terms-of-service/     Static Terms of Service for all Sk_Tech products (same styles as the policy)
   404.html              Static not-found page (served by GitHub Pages / Vercel)
   app-ads.txt           AdMob verification. Do not edit or remove.
 src/
