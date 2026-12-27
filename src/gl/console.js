@@ -312,8 +312,8 @@ export function createConsole(canvas, anchor, { animate = true, onStats } = {}) 
     avg += (delta - avg) * 0.08;
     frames += 1;
     clock += delta / 1000;
+    adapt(now); // before drawing: resizing a canvas clears it
     draw(delta / 1000);
-    adapt(now);
     if (now - lastPublish >= 500) {
       lastPublish = now;
       report(frames < MIN_FRAMES ? { fps: null, frameMs: null } : { fps: Math.round(1000 / avg), frameMs: avg });
@@ -364,7 +364,7 @@ export function createConsole(canvas, anchor, { animate = true, onStats } = {}) 
     },
     resize() {
       resize();
-      still();
+      draw(0); // even while running: this is called after the frame was drawn, and resizing cleared it
     },
     setColors({ shell, dark, lime }) {
       colors = { shell: hexToRgb(shell), dark: hexToRgb(dark), lime: hexToRgb(lime) };

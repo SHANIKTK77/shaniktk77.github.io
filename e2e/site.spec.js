@@ -178,6 +178,47 @@ test("the live scene renders and reports real frame numbers", async ({ page }) =
   expect(drawn).toBe(true);
 });
 
+test("resizing the console never leaves a blank frame", async ({ page }) => {
+  await page.addInitScript(() => {
+    // Resizing a canvas clears it, so every resize must be followed by a draw before the paint
+    window.resizes = 0;
+    window.blanks = 0;
+    let cleared = false;
+    const width = Object.getOwnPropertyDescriptor(HTMLCanvasElement.prototype, "width");
+    Object.defineProperty(HTMLCanvasElement.prototype, "width", {
+      ...width,
+      set(value) {
+        width.set.call(this, value);
+        window.resizes += 1;
+        cleared = true;
+      },
+    });
+    const { drawArrays } = WebGLRenderingContext.prototype;
+    WebGLRenderingContext.prototype.drawArrays = function (...args) {
+      cleared = false;
+      return drawArrays.apply(this, args);
+    };
+    const { port1, port2 } = new MessageChannel(); // its messages arrive after the paint
+    const next = () => requestAnimationFrame(() => port2.postMessage(0));
+    port1.onmessage = () => {
+      if (cleared) window.blanks += 1;
+      cleared = false;
+      next();
+    };
+    next();
+  });
+  await page.goto("/");
+  await expect(page.locator(".scene")).toHaveClass(/is-ready/);
+  await page.waitForTimeout(1000);
+  await page.evaluate(() => (window.resizes = window.blanks = 0)); // the canvas starts out empty
+  for (const width of [700, 500, 900]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.waitForTimeout(1200); // long enough for the resolution to adapt as well
+  }
+  expect(await page.evaluate(() => window.resizes)).toBeGreaterThanOrEqual(3);
+  expect(await page.evaluate(() => window.blanks)).toBe(0);
+});
+
 test("reduced motion gets one still frame instead of an animation", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
