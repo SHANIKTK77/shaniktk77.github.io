@@ -1,17 +1,19 @@
 {
   "files": {
-    "main.css": "/static/css/main.24c82d96.css",
-    "main.js": "/static/js/main.cd54fc74.js",
+    "main.css": "/static/css/main.64e1b700.css",
+    "main.js": "/static/js/main.a816b0a0.js",
     "static/js/787.1ed0c42c.chunk.js": "/static/js/787.1ed0c42c.chunk.js",
     "static/media/prado.webp": "/static/media/prado.8a466b48748c19a624d2.webp",
     "static/media/motomax.webp": "/static/media/motomax.759addea1a739cc13e61.webp",
     "static/media/csm.webp": "/static/media/csm.4a2181c819a43f54a078.webp",
     "static/media/driving-pro-1.webp": "/static/media/driving-pro-1.8c0bc387d058c3e141fb.webp",
+    "static/media/driveescape.webp": "/static/media/driveescape.981c626547f27505d954.webp",
     "static/media/MCR.webp": "/static/media/MCR.6fed572389827a5ae972.webp",
     "static/media/gungames.webp": "/static/media/gungames.f3890030109c93b94c0e.webp",
     "static/media/offroadjeep.webp": "/static/media/offroadjeep.ac4351ec303f30fd76e5.webp",
     "static/media/Rider.webp": "/static/media/Rider.eaf265d4d65a9c2a4d54.webp",
     "static/media/crazycar.webp": "/static/media/crazycar.eb46dcf5e87ac0b89aa0.webp",
+    "static/media/urbanvex.webp": "/static/media/urbanvex.999300a1f90a97185b4c.webp",
     "static/media/rider-3d-1.webp": "/static/media/rider-3d-1.cb75999b84a8a6b71097.webp",
     "static/media/Kung FU.webp": "/static/media/Kung FU.353a95d6c5fdccb0eb27.webp",
     "static/media/go-kart-racing-1.webp": "/static/media/go-kart-racing-1.576ecc360512abdc8f04.webp",
@@ -19,6 +21,8 @@
     "static/media/gym-king-1.webp": "/static/media/gym-king-1.2efe69162f4c5dd5e552.webp",
     "static/media/boxing-league-1.webp": "/static/media/boxing-league-1.a4f1f745e046021f468a.webp",
     "static/media/stack-shoot-2.webp": "/static/media/stack-shoot-2.dc79247ff3dd7d3bf6b9.webp",
+    "static/media/Resume.pdf": "/static/media/Resume.da93b723b56b8ab23f22.pdf",
+    "static/media/madscientist.webp": "/static/media/madscientist.3569764f0ab12a35b875.webp",
     "static/media/stack-shoot-3.webp": "/static/media/stack-shoot-3.5cd89e926d01481b642e.webp",
     "static/media/purrfect-logic-1.webp": "/static/media/purrfect-logic-1.bf264ff718120a598a99.webp",
     "static/media/stack-shoot-1.webp": "/static/media/stack-shoot-1.7e80357dca022b97306c.webp",
@@ -58,7 +62,6 @@
     "static/media/gym-king-icon.webp": "/static/media/gym-king-icon.946c11dda521603414de.webp",
     "static/media/arrows-defense-icon.webp": "/static/media/arrows-defense-icon.46f7bc9987bf1001cc24.webp",
     "static/media/her-days-icon.webp": "/static/media/her-days-icon.1c9588c6c195a018d032.webp",
-    "static/media/Resume.pdf": "/static/media/Resume.321ccbc234700d64d640.pdf",
     "static/media/smartcalc-icon.webp": "/static/media/smartcalc-icon.712f83e40381c9d83fe8.webp",
     "static/media/screen-recorder-pro-icon.webp": "/static/media/screen-recorder-pro-icon.b0afb07f2ba1ff75f5ab.webp",
     "static/media/smart-gallery-icon.webp": "/static/media/smart-gallery-icon.5db8a89e323d5bdfc631.webp",
@@ -67,12 +70,12 @@
     "index.html": "/index.html",
     "static/media/filemaster-icon.webp": "/static/media/filemaster-icon.a85427c5d90bd3b7e969.webp",
     "static/media/expensemate-icon.webp": "/static/media/expensemate-icon.dbc8b076f8af7ab47853.webp",
-    "main.24c82d96.css.map": "/static/css/main.24c82d96.css.map",
-    "main.cd54fc74.js.map": "/static/js/main.cd54fc74.js.map",
+    "main.64e1b700.css.map": "/static/css/main.64e1b700.css.map",
+    "main.a816b0a0.js.map": "/static/js/main.a816b0a0.js.map",
     "787.1ed0c42c.chunk.js.map": "/static/js/787.1ed0c42c.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.24c82d96.css",
-    "static/js/main.cd54fc74.js"
+    "static/css/main.64e1b700.css",
+    "static/js/main.a816b0a0.js"
   ]
 }
