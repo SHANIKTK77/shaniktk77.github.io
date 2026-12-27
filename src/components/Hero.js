@@ -1,13 +1,15 @@
-import { Fragment } from "react";
+import { useState } from "react";
 import useLocalTime from "../hooks/useLocalTime";
 import useFrameStats from "../hooks/useFrameStats";
+import { installTier } from "../lib/installs";
+import Console from "./Console";
 import Icon from "./Icon";
 import "./Hero.css";
 
 const number = new Intl.NumberFormat("en-US");
 
-// What the WebGL scene behind this section is doing on the visitor's device, right now.
-// Every value is measured by the renderer (src/gl/terrain.js); nothing here is a figure of speech.
+// What the renderer behind the console is doing on the visitor's device, right now. Every
+// value is measured (src/gl/console.js); nothing here is a figure of speech.
 function FrameReadout() {
   const stats = useFrameStats();
   if (!stats) return null;
@@ -22,11 +24,12 @@ function FrameReadout() {
   ];
 
   return (
-    <div className="frame" aria-hidden="true">
-      <p className="frame__title">
-        <span className="frame__dot" />
-        Live render · your device
-      </p>
+    <div
+      className="frame"
+      aria-hidden="true"
+      title="Resolution drops on its own if your device can't hold the frame rate."
+    >
+      <p className="frame__title">Live render · your device</p>
       <dl className="frame__grid">
         {rows.map(([key, value]) => (
           <div key={key}>
@@ -35,95 +38,99 @@ function FrameReadout() {
           </div>
         ))}
       </dl>
-      <p className="frame__note">
-        {stats.fps == null
-          ? "One still frame, since you prefer reduced motion."
-          : "Resolution drops on its own if your device can't hold the frame rate. Move the pointer to move the light."}
-      </p>
+      {stats.still && <p>One still frame, since you prefer reduced motion.</p>}
     </div>
   );
 }
 
-// The most-played games, standing along the scene's road like billboards. Decorative: the
-// same games are listed in full, with their text, in the Work section.
-function Billboards({ games }) {
+// Picks what the console is showing. The chosen game slides out toward it.
+function GamePicker({ games, active, onPick }) {
   return (
-    <div className="billboards" aria-hidden="true">
-      <div className="billboards__row">
-        {games.map((game) => (
-          <img key={game.title} src={game.image} alt="" width="1280" height="720" decoding="async" />
-        ))}
-      </div>
-    </div>
+    <ul className="picker" aria-label="Game on the console">
+      {games.map((game, i) => (
+        <li key={game.title}>
+          <button type="button" className="picker__game" aria-pressed={i === active} onClick={() => onPick(i)}>
+            <span className="picker__title">{game.title}</span>
+            <span className="picker__meta">
+              <span>{installTier(game.badge)}</span> {game.genre}
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }
 
 export default function Hero({ profile, stats, games, resume, resumeName }) {
+  const [active, setActive] = useState(0);
   const time = useLocalTime(profile.timeZone);
-  const years = stats.find((s) => s.name === "Experience");
-  const [downloads] = stats;
+  const facts = ["Experience", "iOS conversions"].map((name) => stats.find((s) => s.name === name));
 
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <Billboards games={games.slice(0, 3)} />
+      <Console image={games[active].image} onNext={() => setActive((active + 1) % games.length)} />
       <div className="container hero__stage">
-        <div className="hero__intro">
-          <div className="hero__meta label">
-            <p>{profile.location}</p>
-            <p className="hero__status">
-              <span className="hero__dot" aria-hidden="true" />
-              {profile.status}
-              {time && (
-                <span className="hero__time">
-                  {" "}· {time} there ({profile.utcOffset})
-                </span>
-              )}
-            </p>
-          </div>
-
-          {/* Each word rises out of its own mask, one after the other */}
+        <div className="hero__head">
+          <p className="hero__status label">
+            <span className="hero__dot" aria-hidden="true" />
+            {profile.status}
+          </p>
           <h1 id="hero-title" className="hero__title">
-            {profile.name.split(" ").map((word, i) => (
-              <Fragment key={word}>
-                {i > 0 && " "}
-                <span className="hero__word">
-                  <span style={{ "--i": i }}>{word}</span>
-                </span>
-              </Fragment>
-            ))}
+            <span className="hero__first">{profile.fullName.split(" ")[0]}</span>{" "}
+            <span className="hero__last">{profile.fullName.split(" ").slice(1).join(" ")}</span>
           </h1>
-
-          <div className="hero__body">
-            <p className="hero__roles">
-              {profile.roles.map((role) => (
-                <span key={role}>{role}</span>
-              ))}
-            </p>
-            <p className="hero__tagline">{profile.tagline}</p>
-            <div className="hero__actions">
-              <a className="button button--solid" href="#contact">
-                Contact me
-              </a>
-              <a className="button" href="#projects">
-                View projects
-              </a>
-              <a className="button" href={resume} download={resumeName}>
-                Resume
-                <Icon name="down" />
-              </a>
-            </div>
-          </div>
         </div>
 
-        <div className="hero__hud">
+        <div className="hero__body">
+          <p className="hero__roles">
+            {profile.roles.map((role) => (
+              <span key={role}>{role}</span>
+            ))}
+          </p>
+          <p className="hero__tagline">{profile.tagline}</p>
+          <div className="hero__actions">
+            <a className="button button--solid" href="#contact">
+              Contact me
+            </a>
+            <a className="button" href="#projects">
+              View projects
+            </a>
+            <a className="button" href={resume} download={resumeName}>
+              Resume
+              <Icon name="down" />
+            </a>
+          </div>
+          <p className="hero__social">
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              GitHub
+            </a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              LinkedIn
+            </a>
+          </p>
+        </div>
+
+        <aside className="hero__panel" aria-label="Highlights">
+          <GamePicker games={games} active={active} onPick={setActive} />
           <dl className="hero__facts">
-            {[years, downloads].map((s) => (
-              <div key={s.value}>
+            {facts.map((s) => (
+              <div key={s.name}>
                 <dt>{s.label}</dt>
                 <dd>{s.value}</dd>
               </div>
             ))}
           </dl>
+        </aside>
+
+        <div className="hero__foot">
+          <p className="label">
+            {profile.location}
+            {time && (
+              <span>
+                {time} there ({profile.utcOffset})
+              </span>
+            )}
+          </p>
           <FrameReadout />
         </div>
       </div>

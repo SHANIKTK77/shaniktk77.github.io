@@ -1,107 +1,124 @@
-/* The finale. The plate above gives way and the live scene comes back behind the contact
-   details, so the page ends where it started. */
+/* The closing screen: the title as wide as the page, then the address on a lime slab */
 
-.contact.section {
+.contact {
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-end;
   min-height: 100vh;
-  min-height: 100svh;
-  background: linear-gradient(to bottom, var(--paper-2) 0, transparent 20rem);
+  padding-bottom: 0;
+  overflow: hidden;
+  overflow: clip;
 }
 
-.contact__index {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-  color: var(--ink-2);
-}
-
-.contact__index span:first-child {
-  color: var(--signal);
-}
-
-.contact__end {
-  margin-left: auto;
-  color: var(--ink-3);
+/* A floor running to the horizon, drawn with two gradients and tipped back */
+.contact::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -50%;
+  z-index: -1;
+  width: 200%;
+  height: 75%;
+  background:
+    linear-gradient(to right, var(--rule-strong) 1px, transparent 1px) 50% 0 / 6rem 6rem,
+    linear-gradient(to bottom, var(--rule-strong) 1px, transparent 1px) 50% 0 / 6rem 6rem;
+  -webkit-mask-image: linear-gradient(to top, #000, transparent 85%);
+  mask-image: linear-gradient(to top, #000, transparent 85%);
+  transform: perspective(38rem) rotateX(62deg);
+  transform-origin: bottom;
 }
 
 .contact__title {
-  margin-bottom: var(--space-5);
-  font-size: var(--step-5);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  margin-left: -0.04em;
+  font-size: clamp(2.75rem, 14.1vw, 14.8rem);
+  font-weight: 700;
+  line-height: 0.82;
+  white-space: nowrap;
+}
+
+.contact__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: end;
+  gap: var(--space-6) var(--space-7);
+  margin-top: clamp(2.5rem, 6vw, 6rem);
 }
 
 .contact__lede {
-  max-width: 40rem;
-  font-size: var(--step-1);
-  line-height: 1.5;
+  margin: 0;
   color: var(--ink-2);
 }
 
 .contact__email {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-5);
-  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
-  padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
-  border: 1px solid var(--rule);
-  border-bottom: 0;
-  border-radius: var(--radius-l) var(--radius-l) 0 0;
-  background: var(--scrim);
+  gap: var(--space-5);
+  padding: clamp(1.25rem, 2.4vw, 2.5rem);
+  color: var(--on-lime);
 }
 
-.contact__email > a {
-  font-size: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
-  font-weight: 700;
-  font-stretch: 106%;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-  text-decoration: none;
+.contact__email::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.contact__email a {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 0.6rem + 2.3vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  text-decoration-color: rgba(10, 18, 4, 0.35);
   overflow-wrap: anywhere;
 }
 
-.copy {
-  min-width: 10.5rem;
+.contact__email a:hover {
+  color: inherit;
+  text-decoration-color: currentColor;
 }
 
-.copy:hover svg {
-  transform: none !important;
+.contact__email :focus-visible {
+  outline-color: var(--on-lime);
+}
+
+.contact .copy {
+  color: var(--ink);
+}
+
+.contact .copy::before {
+  background: var(--paper);
 }
 
 .contact__grid {
   display: grid;
-  grid-template-columns: repeat(4, auto);
-  border: 1px solid var(--rule);
-  border-radius: 0 0 var(--radius-l) var(--radius-l);
-  background: var(--scrim);
-  overflow: hidden;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  border-top: 1px solid var(--rule-strong);
 }
 
 .contact__grid > div {
-  padding: var(--space-5) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  padding: var(--space-5) var(--space-4) var(--space-6) 0;
 }
 
 .contact__grid > div + div {
+  padding-left: var(--space-5);
   border-left: 1px solid var(--rule);
 }
 
-.contact__grid dt {
-  margin-bottom: var(--space-1);
-}
-
 .contact__grid dd {
-  font-weight: 500;
+  margin-top: var(--space-1);
+  font-weight: 600;
 }
 
 .contact__grid a {
   display: inline-block;
-  padding-block: var(--space-1);
+  padding: var(--space-1) 0;
 }
 
 .contact__links {
@@ -111,16 +128,24 @@
 }
 
 .contact__time {
-  padding-block: var(--space-1);
-  font-variant-numeric: tabular-nums;
+  padding: var(--space-1) 0;
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
+  .contact {
+    min-height: 0;
+  }
+
+  .contact__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .contact__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .contact__grid > div:nth-child(odd) {
+  .contact__grid > div:nth-child(3) {
+    padding-left: 0;
     border-left: 0;
   }
 
@@ -130,20 +155,8 @@
 }
 
 @media (max-width: 560px) {
-  .contact__grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .contact__grid > div {
-    padding-block: var(--space-4);
-  }
-
-  .contact__grid > div + div {
-    border-top: 1px solid var(--rule);
-    border-left: 0;
-  }
-
-  .copy {
-    width: 100%;
+  .contact__email {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

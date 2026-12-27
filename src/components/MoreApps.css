@@ -1,47 +1,35 @@
-/* A shelf of apps: five fit one row, and below that width they become a list */
+/* A store listing: one app to a row, big icon, big name */
 
 .apps {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: var(--space-4);
+  border-top: 1px solid var(--rule-strong);
   list-style: none;
 }
 
 .app {
   position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding: var(--space-5);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 5fr) auto;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-.app:focus-within {
-  outline: 2px solid var(--signal);
-  outline-offset: 3px;
-}
-
-.app p {
-  margin: 0;
+.app .app-icon {
+  width: 5rem;
+  transition: transform var(--dur) var(--ease-out);
 }
 
 .app h3 {
-  font-size: var(--step-1);
-  font-stretch: 108%;
-  line-height: 1.2;
+  font-size: var(--step-2);
+  line-height: 1.12;
 }
 
 .app__link {
   text-decoration: none;
 }
 
-.app__link:hover {
-  color: inherit;
-}
-
-/* Stretched link: the whole card is the click target */
+/* The whole row is the link's target */
 .app__link::after {
   content: "";
   position: absolute;
@@ -52,87 +40,105 @@
   outline: none;
 }
 
+.app__link:focus-visible::after {
+  outline: 2px solid var(--signal);
+  outline-offset: -2px;
+}
+
 .app__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
   font-size: var(--step--1);
-  font-weight: 500;
   color: var(--ink-3);
 }
 
+.app__meta p,
 .app__text {
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  margin: 0;
+}
+
+.app__meta .tags li,
+.app__store {
+  border-radius: 999px;
+}
+
+.app__text {
   color: var(--ink-2);
 }
 
 .app__store {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-top: auto;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--rule-strong);
   font-size: 0.9375rem;
   font-weight: 600;
-  transition: color var(--dur-fast) ease;
-}
-
-.app__store svg {
-  transition: transform var(--dur) var(--ease-out);
-}
-
-.app .app-icon {
-  transition: transform var(--dur) var(--ease-out);
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .app:hover {
-    border-color: var(--rule-strong);
-  }
-
   .app:hover .app-icon {
-    transform: scale(1.05);
+    transform: scale(1.06);
   }
 
   .app:hover .app__store {
-    color: var(--signal);
+    border-color: var(--lime);
+    background: var(--lime);
+    color: var(--on-lime);
   }
 
-  .app:hover .app__store svg {
-    transform: translate(2px, -2px);
+  .app__link:hover {
+    color: inherit;
   }
 }
 
-@media (max-width: 1240px) {
-  .apps {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-3);
+@media (max-width: 1000px) {
+  .app {
+    grid-template-columns: 5rem minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-5);
   }
 
-  .app {
-    display: grid;
-    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--space-5);
+  .app__text {
+    grid-column: 2 / -1;
+  }
+
+  .app .app-icon {
+    grid-row: 1 / span 2;
+    align-self: start;
   }
 
   .app__store {
-    margin: 0;
+    grid-column: 3;
+    grid-row: 1;
   }
 }
 
-@media (max-width: 800px) {
+@media (max-width: 640px) {
   .app {
     grid-template-columns: 4rem minmax(0, 1fr);
-    align-items: start;
     gap: var(--space-3) var(--space-4);
-    padding: var(--space-4);
   }
 
-  .app__text,
+  .app .app-icon {
+    width: 4rem;
+    grid-row: 1 / span 3;
+  }
+
+  .app__text {
+    grid-column: 2;
+    font-size: 0.9375rem;
+  }
+
   .app__store {
     grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
   }
 }

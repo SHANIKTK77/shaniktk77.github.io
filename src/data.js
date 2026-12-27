@@ -69,6 +69,7 @@ const playStore = (id) =>
 
 export const profile = {
   name: "Shadman Khan",
+  fullName: "Shadman Khan Khattak",
   roles: ["Senior Unity Game Developer", "Mobile Application Developer"],
   tagline: "I make mobile games, and then I make them run well on cheap phones.",
   location: "Nowshera, Pakistan",

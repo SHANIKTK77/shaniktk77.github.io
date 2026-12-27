@@ -3,6 +3,7 @@ import { SECTIONS } from "../sections";
 import useActiveSection from "../hooks/useActiveSection";
 import useTheme from "../hooks/useTheme";
 import Icon from "./Icon";
+import Mark from "./Mark";
 import "./Header.css";
 
 const ids = SECTIONS.map((s) => s.id);
@@ -72,7 +73,7 @@ export default function Header({ name }) {
       }
     };
     // Widening past the breakpoint hides the menu and its button; send focus to the content
-    const wide = window.matchMedia?.("(min-width: 1101px)");
+    const wide = window.matchMedia?.("(min-width: 1241px)");
     const onWide = (e) => e.matches && closeMenu("main");
 
     document.addEventListener("keydown", onKey);
@@ -98,9 +99,7 @@ export default function Header({ name }) {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="container site-header__bar">
         <a href="#top" className="brand" onClick={() => open && closeMenu("top")}>
-          <span className="brand__mark" aria-hidden="true">
-            SK
-          </span>
+          <Mark />
           <span className="brand__name">{name}</span>
         </a>
 
@@ -139,7 +138,6 @@ export default function Header({ name }) {
             {SECTIONS.map((s, i) => (
               <li key={s.id} style={{ "--i": i }}>
                 <a href={`#${s.id}`} onClick={() => closeMenu(s.id)}>
-                  <span className="label">{s.index}</span>
                   {s.label}
                 </a>
               </li>

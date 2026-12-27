@@ -1,9 +1,8 @@
-import { section } from "../sections";
+
 import { parsePeriod, formatSpan } from "../lib/period";
 import SectionHead from "./SectionHead";
 import "./Experience.css";
 
-const { index, label } = section("experience");
 
 // Without months the exact length isn't known, so only whole years are shown: "5y+"
 const spanText = (span, period) => {
@@ -28,10 +27,6 @@ function Profiler({ items }) {
 
   return (
     <figure className="profiler" data-reveal>
-      <div className="profiler__head label" aria-hidden="true">
-        <span>Capture · {from}–now</span>
-        <span>{tracks.length} tracks</span>
-      </div>
       <div className="profiler__body" aria-hidden="true" style={{ "--years": to - from }}>
         <div className="profiler__row profiler__row--axis">
           <span />
@@ -106,7 +101,7 @@ export default function Experience({ experience, education, intro }) {
   return (
     <section className="section experience" id="experience" aria-labelledby="experience-title">
       <div className="container">
-        <SectionHead index={index} label={label} id="experience-title" title="Professional experience">
+        <SectionHead id="experience-title" title="Professional experience">
           <p>{intro}</p>
         </SectionHead>
 
@@ -117,17 +112,14 @@ export default function Experience({ experience, education, intro }) {
             <Entry key={job.company} period={job.period} title={job.role} place={job.company}>
               <p className="entry__summary">{job.summary}</p>
               {job.highlights && (
-                <ol className="points">
-                  {job.highlights.map((h, i) => (
+                <ul className="points">
+                  {job.highlights.map((h) => (
                     <li key={h.title} className="point">
-                      <span className="point__index" aria-hidden="true">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       <h4>{h.title}</h4>
                       <p>{h.text}</p>
                     </li>
                   ))}
-                </ol>
+                </ul>
               )}
             </Entry>
           ))}

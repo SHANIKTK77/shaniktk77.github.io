@@ -1,51 +1,58 @@
 /*
   Design tokens. Every color, font, size and timing used by the site lives here.
   Components read these variables; they never hard-code values.
-  The WebGL scene reads the --scene-* colors at runtime, so they must stay hex.
+  The WebGL console reads the --scene-* colors at runtime, so they must stay hex.
   The privacy policy, terms of service and 404 pages (public/) copy this palette by hand, so keep them in step.
 */
 
 :root {
   /* Palette: light. The alternate; the site is designed dark first. */
-  --paper: #f3f5f4;
-  --paper-2: #e9edeb;
+  --paper: #eef1f8;
+  --paper-2: #e3e8f3;
   --surface: #ffffff;
-  --surface-2: #e2e7e4;
-  --ink: #0d1110;
-  --ink-2: #414946;
-  --ink-3: #59625e;
-  --rule: #d5dcd8;
-  --rule-strong: #aab4af;
-  --signal: #08703a;
-  --signal-hover: #0a5a30;
-  --signal-soft: rgba(8, 112, 58, 0.12);
-  --on-signal: #f4fff8;
-  --shadow: 0 18px 40px -24px rgba(13, 17, 16, 0.35);
+  --surface-2: #d9e0ee;
+  --ink: #0a1024;
+  --ink-2: #38425c;
+  --ink-3: #535e79;
+  --rule: rgba(30, 48, 104, 0.16);
+  --rule-strong: rgba(30, 48, 104, 0.4);
+  /* --signal is safe as text; --lime is only ever a fill, with --on-lime on it */
+  --signal: #3c6300;
+  --lime: #a6ff00;
+  --lime-hover: #95e600;
+  --on-lime: #0a1204;
+  --signal-soft: rgba(110, 170, 0, 0.18);
+  --haze: rgba(120, 146, 222, 0.34);
+  --scrim: rgba(238, 241, 248, 0.84);
+  --shadow: 0 30px 60px -30px rgba(20, 32, 74, 0.45);
 
-  /* The live scene behind the hero and contact */
-  --scene-line: #2c3633;
-  --scene-light: #0a8a47;
-  --scene-strength: 0.5;
-  --scrim: rgba(243, 245, 244, 0.86);
+  /* The console in the hero */
+  --scene-shell: #c3c9d6;
+  --scene-dark: #171d2e;
+  --scene-lime: #a6ff00;
+
+  /* Device frames around the iOS screenshots */
+  --frame: #0a0e1a;
+  --frame-edge: #7d88a3;
 
   /* The engine's missing-texture magenta: only where an image failed to load, and on 404 */
   --missing: #ff00ff;
   --missing-dark: #000000;
   --on-missing: #ffffff;
 
-  /* Type: one variable family. Titles run wide, small data runs narrow. */
-  --font: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --wide: 118%;
-  --narrow: 88%;
+  /* Type: Tektur for titles and big numbers, Sora to read, JetBrains Mono for small data */
+  --font-display: "Tektur", "Chakra Petch", "Arial Narrow", sans-serif;
+  --font: "Sora", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
 
-  --step--2: 0.75rem;     /* 12px: HUD */
-  --step--1: 0.875rem;    /* 14px: labels, tags */
-  --step-0: 1.0625rem;    /* 17px: body */
-  --step-1: clamp(1.125rem, 1.06rem + 0.3vw, 1.3125rem);
-  --step-2: clamp(1.375rem, 1.25rem + 0.5vw, 1.75rem);
-  --step-3: clamp(1.625rem, 1.25rem + 1.5vw, 2.625rem);
-  --step-4: clamp(2rem, 1.2rem + 3.2vw, 4.25rem);
-  --step-5: clamp(3.25rem, 1.4rem + 8vw, 9rem);
+  --step--2: 0.75rem;     /* 12px: readouts */
+  --step--1: 0.8125rem;   /* 13px: labels, tags */
+  --step-0: 1rem;         /* 16px: body */
+  --step-1: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --step-2: clamp(1.375rem, 1.2rem + 0.7vw, 1.875rem);
+  --step-3: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+  --step-4: clamp(2.25rem, 1.1rem + 4.6vw, 5.5rem);
+  --step-5: clamp(3.5rem, 0.6rem + 12.4vw, 13rem);
 
   /* Space: 4px base */
   --space-1: 0.25rem;
@@ -57,20 +64,22 @@
   --space-7: 3rem;
   --space-8: 4rem;
   --space-9: 6rem;
-  --section-y: clamp(4.5rem, 3rem + 6vw, 9rem);
+  --section-y: clamp(4.5rem, 2.5rem + 7vw, 10rem);
 
   /* Layout */
-  --container: 88rem;
-  --gutter: clamp(1rem, 0.25rem + 3vw, 3rem);
-  --header-h: 5rem;
+  --container: 104rem;
+  --gutter: clamp(1rem, 0.1rem + 3.6vw, 4rem);
+  --header-h: 4.5rem;
 
-  /* Shape: the bigger the object, the bigger the corner */
-  --radius-s: 6px;
-  --radius: 10px;
-  --radius-l: 18px;
+  /* Shape. Games and interface are square with one corner cut off; the SK_Tech apps and the
+     phones are round, like the things they show. */
+  --cut: clamp(16px, 0.6rem + 1vw, 28px);
+  --radius: 14px;
+  --radius-l: 28px;
 
   /* Motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --dur-fast: 160ms;
   --dur: 260ms;
   --dur-slow: 700ms;
@@ -81,23 +90,27 @@
 /* Palette: dark. The default: public/index.html sets data-theme before first paint unless
    the visitor picked light. */
 :root[data-theme="dark"] {
-  --paper: #0b0d0d;
-  --paper-2: #101313;
-  --surface: #171b1b;
-  --surface-2: #222827;
-  --ink: #f5f7f6;
-  --ink-2: #b4bbb8;
-  --ink-3: #8d9692;
-  --rule: #252b2a;
-  --rule-strong: #3e4745;
-  --signal: #4be38a;
-  --signal-hover: #7cf0ab;
-  --signal-soft: rgba(75, 227, 138, 0.1);
-  --on-signal: #04150b;
-  --shadow: 0 28px 60px -28px rgba(0, 0, 0, 0.9);
-  --scene-line: #71827c;
-  --scene-light: #4be38a;
-  --scene-strength: 0.5;
-  --scrim: rgba(16, 19, 19, 0.82);
+  --paper: #080d1c;
+  --paper-2: #0b1124;
+  --surface: #101a32;
+  --surface-2: #1a2747;
+  --ink: #f5f7fa;
+  --ink-2: #bcc5d8;
+  --ink-3: #929bb0;
+  --rule: rgba(150, 172, 232, 0.16);
+  --rule-strong: rgba(150, 172, 232, 0.38);
+  --signal: #a6ff00;
+  --lime: #a6ff00;
+  --lime-hover: #c4ff57;
+  --on-lime: #0a1204;
+  --signal-soft: rgba(166, 255, 0, 0.14);
+  --haze: rgba(48, 74, 168, 0.42);
+  --scrim: rgba(8, 13, 28, 0.8);
+  --shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.85);
+  --scene-shell: #bcc3d2;
+  --scene-dark: #131a2c;
+  --scene-lime: #a6ff00;
+  --frame: #04060d;
+  --frame-edge: #56617d;
   color-scheme: dark;
 }

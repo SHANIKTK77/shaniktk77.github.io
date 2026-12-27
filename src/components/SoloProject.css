@@ -1,76 +1,79 @@
-/* The game built alone gets the biggest picture on the page: its screenshot bleeds to the
-   plate's edges and the plate runs the full width */
+/* The one game I made alone gets the biggest title on the page, standing behind its own artwork */
 
 .solo {
   display: grid;
-  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-  margin-top: var(--space-5);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-
-.solo__media .shot {
-  height: 100%;
-  width: 100%;
-}
-
-.solo__body {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: clamp(1.5rem, 0.5rem + 2.4vw, 2.75rem);
-}
-
-.solo p {
-  margin: 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  margin-top: clamp(5rem, 3rem + 7vw, 10rem);
 }
 
 .solo__label {
-  color: var(--signal) !important;
+  grid-column: 1 / -1;
+  margin: 0 0 var(--space-4);
+  color: var(--signal);
 }
 
-.solo h3 {
-  margin: var(--space-3) 0 var(--space-4);
-  font-size: var(--step-3);
+.solo__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-bottom: -0.1em; /* the picture hides the letters' feet */
+  font-size: clamp(2.75rem, 10.4vw, 10.6rem);
+  font-weight: 700;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+
+.solo__media {
+  position: relative;
+  z-index: 1;
+  grid-column: 2 / -1;
+  grid-row: 3;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+}
+
+.solo__body {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / 6;
+  grid-row: 3;
+  margin-bottom: clamp(-4rem, -3vw, -1.5rem);
+  padding: clamp(1.25rem, 2.2vw, 2.25rem);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .solo__text {
+  margin: 0;
   color: var(--ink-2);
 }
 
 .solo__facts {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4) var(--space-7);
+  gap: var(--space-7);
   margin: var(--space-5) 0;
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--rule);
-}
-
-.solo__facts dt {
-  margin-bottom: var(--space-1);
 }
 
 .solo__facts dd {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
   font-weight: 600;
 }
 
 .solo__status {
-  font-size: 0.9375rem;
-  color: var(--ink-3);
+  margin: 0;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .solo:hover .shot--loaded img {
-    transform: scale(1.035);
-  }
-}
-
-@media (max-width: 1000px) {
+@media (max-width: 900px) {
   .solo {
-    grid-template-columns: minmax(0, 1fr);
+    display: block;
+  }
+
+  .solo__media {
+    margin: 0 calc(-1 * var(--gutter)) 0 0;
+  }
+
+  .solo__body {
+    margin: -2.5rem var(--space-5) 0 0;
   }
 }

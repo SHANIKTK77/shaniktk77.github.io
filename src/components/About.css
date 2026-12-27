@@ -1,47 +1,105 @@
+/* An opening spread: the title turned up the left margin, the introduction set large across
+   the rest, and the three kinds of work stepping down the page like stairs. */
+
+.about__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+}
+
+.about h2 {
+  justify-self: start;
+  font-size: clamp(4rem, 1.5rem + 7.4vw, 10rem);
+  font-weight: 700;
+  line-height: 0.8;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+}
+
 .about__lede {
-  max-width: 30em;
+  align-self: start;
   margin: 0;
-  font-size: var(--step-3);
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: clamp(1.5rem, 0.85rem + 2.5vw, 3.375rem);
+  font-weight: 300;
+  line-height: 1.28;
   letter-spacing: -0.02em;
   text-wrap: pretty;
 }
 
 .about__areas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--surface);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: clamp(-12rem, -11vw, -2rem);
 }
 
 .about__area {
-  padding: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
+  padding: var(--space-5) var(--space-6) 0 var(--space-5);
+  border-top: 3px solid var(--signal);
 }
 
-.about__area + .about__area {
-  border-left: 1px solid var(--rule);
+.about__area:nth-child(1) {
+  grid-column: 2;
+}
+
+.about__area:nth-child(2) {
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.about__area:nth-child(3) {
+  margin-top: clamp(4rem, 10vw, 10rem);
 }
 
 .about__area h3 {
-  margin-bottom: var(--space-3);
   font-size: var(--step-2);
 }
 
 .about__area p {
-  margin: 0;
+  margin: var(--space-3) 0 0;
   color: var(--ink-2);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .about__areas {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: var(--space-8);
   }
 
-  .about__area + .about__area {
-    border-top: 1px solid var(--rule);
-    border-left: 0;
+  .about__area {
+    padding-inline: 0 var(--space-5);
+  }
+
+  .about__area:nth-child(1) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .about__top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .about h2 {
+    font-size: clamp(3.25rem, 17vw, 7rem);
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .about__areas {
+    display: block;
+    margin-top: var(--space-7);
+  }
+
+  .about__area {
+    margin-left: 0;
+    padding: var(--space-4) 0 0;
+  }
+
+  .about__area:nth-child(2) {
+    margin: var(--space-6) 0 0 12%;
+  }
+
+  .about__area:nth-child(3) {
+    margin: var(--space-6) 0 0 24%;
   }
 }

@@ -1,4 +1,4 @@
-import { section } from "../sections";
+
 import SectionHead from "./SectionHead";
 import AppIcon from "./AppIcon";
 import SoloProject from "./SoloProject";
@@ -6,13 +6,12 @@ import Icon from "./Icon";
 import TechList from "./TechList";
 import "./MoreApps.css";
 
-const { index, label } = section("more-apps");
 
 export default function MoreApps({ apps, developerPage, solo }) {
   return (
     <section className="section" id="more-apps" aria-labelledby="more-apps-title">
       <div className="container">
-        <SectionHead index={index} label={label} id="more-apps-title" title="More published applications">
+        <SectionHead id="more-apps-title" title="More published applications">
           <p>
             The other five SK_Tech apps, also live on Google Play. All ten are on the{" "}
             <a href={developerPage} target="_blank" rel="noreferrer">

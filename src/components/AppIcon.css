@@ -1,7 +1,8 @@
-/* Rounded like Google Play draws it: the shape belongs to the icon, not to this site */
+/* Rounded like the stores draw it: the shape belongs to the icon, not to this site */
 .app-icon {
   flex: none;
   width: 4rem;
-  height: 4rem;
+  height: auto;
+  aspect-ratio: 1;
   border-radius: 22%;
 }

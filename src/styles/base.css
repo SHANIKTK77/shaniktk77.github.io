@@ -18,14 +18,44 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-size: var(--step-0);
-  line-height: 1.6;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
 }
 
-/* Content sits above the fixed WebGL scene */
+/* The room the page sits in: navy light from the upper left, and dashed construction lines
+   on the container's quarters that every layout can be read against. */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(min(60rem, 110vw) 44rem at 8% -8%, var(--haze), transparent 70%),
+    radial-gradient(min(50rem, 90vw) 40rem at 104% 78%, var(--haze), transparent 72%);
+}
+
+.backdrop__lines {
+  height: 100%;
+}
+
+.backdrop__lines div {
+  --dash: linear-gradient(to bottom, var(--rule) 50%, transparent 0);
+  height: 100%;
+  background: var(--dash) 0 0, var(--dash) 25% 0, var(--dash) 50% 0, var(--dash) 75% 0, var(--dash) 100% 0;
+  background-size: 1px 14px;
+  background-repeat: repeat-y;
+}
+
+@media (max-width: 700px) {
+  .backdrop__lines div {
+    background-image: var(--dash), none, var(--dash), none, var(--dash);
+  }
+}
+
+/* Content sits above the fixed backdrop */
 main,
 .site-footer {
   position: relative;
@@ -45,18 +75,22 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-weight: 700;
-  font-stretch: var(--wide);
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.02;
   text-wrap: balance;
+}
+
+h1,
+h2 {
+  text-transform: uppercase;
 }
 
 h4 {
   margin: 0;
   font-size: var(--step-0);
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.35;
 }
 
 p {
@@ -104,8 +138,8 @@ a:hover {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--on-signal);
+  background: var(--lime);
+  color: var(--on-lime);
 }
 
 /* Layout helpers */
@@ -117,20 +151,23 @@ a:hover {
   padding-inline: var(--gutter);
 }
 
-/* A section is an opaque plate over the scene. Every other one sits a shade lighter. */
 .section {
   position: relative;
   padding-block: var(--section-y);
-  background: var(--paper);
 }
 
-.section--alt {
-  background: var(--paper-2);
+/* Takes one corner off a picture. Never put it on a link or button: clip-path would cut off
+   the focus ring too. */
+.cut {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 }
 
+/* Small data: genres, dates, units */
 .label {
+  font-family: var(--font-mono);
   font-size: var(--step--1);
-  font-weight: 500;
+  font-weight: 400;
+  line-height: 1.5;
   color: var(--ink-3);
 }
 
@@ -143,12 +180,11 @@ a:hover {
 }
 
 .tags li {
-  padding: 0.2rem 0.6rem;
+  padding: 0.15rem 0.55rem;
   border: 1px solid var(--rule-strong);
-  border-radius: var(--radius-s);
-  font-size: var(--step--1);
-  font-weight: 500;
-  line-height: 1.4;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -172,7 +208,6 @@ a:hover {
   padding: var(--space-2) var(--space-4);
   background: var(--ink);
   color: var(--paper);
-  border-radius: var(--radius-s);
   font-size: var(--step--1);
   text-decoration: none;
   transform: translateY(-200%);
@@ -184,18 +219,20 @@ a:hover {
   color: var(--paper);
 }
 
-/* Buttons. One shape, two weights: solid for the main action, quiet for the rest. */
+/* Buttons. The main action is a lime block with a corner off; the rest are outlines. The cut
+   is on the ::before, so the focus ring around the button stays whole. */
 
 .button {
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
-  min-height: 2.875rem;
-  padding: 0 1.15rem;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0 1.35rem;
   border: 1px solid var(--rule-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
+  background: none;
   font-size: 0.9375rem;
   font-weight: 600;
   text-decoration: none;
@@ -209,9 +246,18 @@ a:hover {
 }
 
 .button--solid {
-  border-color: var(--signal);
-  background: var(--signal);
-  color: var(--on-signal);
+  border-color: transparent;
+  color: var(--on-lime);
+}
+
+.button--solid::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  background: var(--lime);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
+  transition: background-color var(--dur-fast) ease;
 }
 
 .button svg {
@@ -221,15 +267,17 @@ a:hover {
 
 @media (hover: hover) and (pointer: fine) {
   .button:hover {
-    border-color: var(--ink-3);
-    background: var(--surface-2);
+    border-color: var(--signal);
     color: var(--ink);
   }
 
   .button--solid:hover {
-    border-color: var(--signal-hover);
-    background: var(--signal-hover);
-    color: var(--on-signal);
+    border-color: transparent;
+    color: var(--on-lime);
+  }
+
+  .button--solid:hover::before {
+    background: var(--lime-hover);
   }
 
   .button:hover svg {
@@ -242,20 +290,31 @@ a:hover {
 }
 
 /*
-  Scroll reveal. Elements marked data-reveal start slightly lowered and fade in once
-  they enter the viewport (see hooks/useReveal.js). The hidden state only applies once the
-  script has confirmed it can reveal them, so nothing stays invisible without it.
+  Scroll reveal, run once per element (see hooks/useReveal.js). Plain data-reveal fades;
+  data-reveal="wipe" uncovers a picture from the left edge. The hidden state only applies once
+  the script has confirmed it can reveal them, so nothing stays invisible without it.
 */
 
 .reveal-ready [data-reveal] {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+  transition: opacity var(--dur-slow) var(--ease-out);
 }
 
 .reveal-ready [data-reveal].is-visible {
   opacity: 1;
-  transform: none;
+}
+
+.reveal-ready [data-reveal="wipe"] {
+  opacity: 1;
+}
+
+.reveal-ready [data-reveal="wipe"] .wipe {
+  clip-path: polygon(0 0, 0 0, 0 calc(100% - var(--cut)), 0 100%, 0 100%);
+  transition: clip-path 900ms var(--ease-in-out);
+}
+
+.reveal-ready [data-reveal="wipe"].is-visible .wipe {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -271,9 +330,5 @@ a:hover {
     animation-duration: 1ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
-  }
-
-  .reveal-ready [data-reveal] {
-    transform: none;
   }
 }

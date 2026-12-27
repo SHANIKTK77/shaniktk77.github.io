@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from "react";
-import { section } from "../sections";
+
 import useLocalTime from "../hooks/useLocalTime";
 import Icon from "./Icon";
 import "./Contact.css";
 
-const { index, label } = section("contact");
 
 function CopyButton({ text }) {
   const [copied, setCopied] = useState(false);
@@ -40,20 +39,15 @@ export default function Contact({ profile, resume, resumeName }) {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <p className="contact__index label">
-          <span>{index}</span> {label}
-          <span className="contact__end" aria-hidden="true">End of capture</span>
-        </p>
-        <h2 id="contact-title" className="contact__title" data-reveal>
+        <h2 id="contact-title" className="contact__title">
           Get in touch
         </h2>
-        <p className="contact__lede" data-reveal>
-          {profile.availability} Email is the quickest way to reach me.
-        </p>
-
-        <div className="contact__email" data-reveal>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <CopyButton text={profile.email} />
+        <div className="contact__row" data-reveal>
+          <p className="contact__lede">{profile.availability} Email is the quickest way to reach me.</p>
+          <div className="contact__email">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <CopyButton text={profile.email} />
+          </div>
         </div>
 
         <dl className="contact__grid" data-reveal>

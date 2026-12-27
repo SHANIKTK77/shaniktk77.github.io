@@ -4,8 +4,8 @@ My personal portfolio website, live at **[shaniktk77.github.io](https://shaniktk
 
 A single-page portfolio: my experience and the company games I've worked on, ten Android-to-iOS game conversions, the ten apps I publish
 as SK_Tech, my skills and my resume.
-Behind the intro runs a small real-time WebGL scene that shows its own frame rate and draw calls,
-and lowers its resolution if your device can't keep up.
+The intro is built around a real-time 3D handheld console that plays my games on its screen, shows its own
+frame rate and draw calls, and lowers its resolution if your device can't keep up.
 
 - GitHub: [@shaniktk77](https://github.com/shaniktk77)
 - LinkedIn: [Shadman Khan Khattak](https://www.linkedin.com/in/shadman-khan-khattak-b6b834163/)
@@ -14,8 +14,8 @@ and lowers its resolution if your device can't keep up.
 
 - React 17 (Create React App), no runtime dependencies beyond React
 - Plain CSS with design tokens, dark by default with a light theme on a switch
-- Hand-written WebGL 1 shaders for the scene (no Three.js), one draw call
-- Google Fonts: Archivo (variable width and weight)
+- Hand-written WebGL 1 for the console: mesh and shaders in code (no Three.js), one draw call
+- Google Fonts: Tektur, Sora and JetBrains Mono
 - Jest + Testing Library for component tests, Playwright for browser tests
 - GitHub Pages and Vercel
 

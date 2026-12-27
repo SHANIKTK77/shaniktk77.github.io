@@ -1,13 +1,13 @@
 // The page's sections, in order. Drives the header nav, the mobile menu and the
-// active-section marker, and each section component uses its id and index.
+// active-section marker.
 export const SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "expertise", label: "Expertise" },
+  { id: "achievements", label: "Achievements" },
+  { id: "work", label: "Games" },
+  { id: "ios", label: "iOS" },
   { id: "projects", label: "Projects" },
   { id: "more-apps", label: "More apps" },
-  { id: "achievements", label: "Achievements" },
+  { id: "expertise", label: "Expertise" },
+  { id: "experience", label: "Experience" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
-].map((s, i) => ({ ...s, index: String(i + 1).padStart(2, "0") }));
-
-export const section = (id) => SECTIONS.find((s) => s.id === id);
+];

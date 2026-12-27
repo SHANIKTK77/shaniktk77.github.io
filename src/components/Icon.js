@@ -4,6 +4,8 @@
 const paths = {
   arrow: <path d="M4.5 11.5l7-7M5.5 4.5h6v6" />,
   down: <path d="M8 3v10M3.5 8.5L8 13l4.5-4.5" />,
+  left: <path d="M13 8H3M8 3L3 8l5 5" />,
+  right: <path d="M3 8h10M8 3l5 5-5 5" />,
   copy: (
     <>
       <rect x="5.5" y="5.5" width="8" height="8" />

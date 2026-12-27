@@ -1,10 +1,9 @@
 import { parseInstalls, installTier } from "../lib/installs";
-import { section } from "../sections";
+
 import SectionHead from "./SectionHead";
 import Meter from "./Meter";
 import "./Achievements.css";
 
-const { index, label } = section("achievements");
 
 // Each shipped game's share of the combined installs, from its Play Store tier
 function InstallSplit({ games }) {
@@ -43,9 +42,9 @@ export default function Achievements({ stats, games }) {
   const [downloads, ...rest] = stats;
 
   return (
-    <section className="section section--alt" id="achievements" aria-labelledby="achievements-title">
+    <section className="section" id="achievements" aria-labelledby="achievements-title">
       <div className="container">
-        <SectionHead index={index} label={label} id="achievements-title" title="Achievements">
+        <SectionHead id="achievements-title" title="Achievements">
           <p>From the games I've worked on professionally, and the apps I publish myself.</p>
         </SectionHead>
 
@@ -59,7 +58,7 @@ export default function Achievements({ stats, games }) {
             <InstallSplit games={games} />
           </div>
           {rest.map((s) => (
-            <div className="readout" key={s.name}>
+            <div className={`readout${s.before ? " readout--measured" : ""}`} key={s.name}>
               <p className="readout__name label">{s.name}</p>
               <p className="readout__value">{s.value}</p>
               <p className="readout__label">{s.label}</p>

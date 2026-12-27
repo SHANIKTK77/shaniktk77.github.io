@@ -1,273 +1,479 @@
-/* Company games: a gallery led by the screenshots. The two games with a real story to tell
-   (1st and 7th in data.js) get a full-width feature; the rest fall into rows of two and three
-   between them: 1 / 2 / 3 / 1 / 3 / 3. Any other number of games still fills in, three to a row. */
+/*
+  Thirteen games, no cards. Seven are staged on a twelve-column grid at different sizes and
+  heights, with their text on a panel, beside the picture or ruled off under it. The last six
+  are slices of one long picture that open one at a time.
+*/
 
-.ledger__rows {
+.showcase {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: clamp(2.5rem, 1.75rem + 2vw, 4rem) var(--space-5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(3.5rem, 1.5rem + 6vw, 8rem) clamp(1rem, 2.2vw, 2.5rem);
   list-style: none;
 }
 
 .game {
   position: relative;
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-l);
-}
-
-.game:nth-child(2),
-.game:nth-child(3) {
-  grid-column: span 3;
-}
-
-.game p {
-  margin: 0;
 }
 
 .game__media {
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow);
-}
-
-.game__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding-top: var(--space-4);
-}
-
-.game__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
 }
 
 .game__title {
-  font-size: var(--step-1);
-  line-height: 1.2;
-}
-
-.game:nth-child(2) .game__title,
-.game:nth-child(3) .game__title {
   font-size: var(--step-2);
+  line-height: 1.1;
 }
 
 .game__link {
   text-decoration: none;
 }
 
-/* Stretched link: the whole card is the click target */
+/* The whole game is the link's target; the ring shows around all of it */
 .game__link::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
-}
-
-.game__link:hover {
-  color: inherit;
+  z-index: 2;
 }
 
 .game__link:focus-visible {
   outline: none;
 }
 
-.game:focus-within {
+.game__link:focus-visible::after {
   outline: 2px solid var(--signal);
-  outline-offset: 6px;
-}
-
-.game__arrow {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  margin-top: -0.2rem;
-  border: 1px solid var(--rule-strong);
-  border-radius: 50%;
-  color: var(--ink-2);
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease,
-    color var(--dur-fast) ease;
+  outline-offset: 3px;
 }
 
 .game__note {
-  margin-top: var(--space-2) !important;
-  font-size: 1rem;
+  margin: var(--space-3) 0 0;
   color: var(--ink-2);
 }
 
 .game__installs {
-  margin-top: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.game__installs p {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
   font-size: var(--step--1);
   color: var(--ink-3);
 }
 
 .game__tier {
-  font-size: var(--step-0);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1;
   color: var(--ink);
-  font-variant-numeric: tabular-nums;
+}
+
+.installs__track {
+  display: block;
+  height: 3px;
+  margin-top: var(--space-3);
+  background: var(--rule);
+}
+
+.installs__fill {
+  display: block;
+  height: 100%;
+  background: var(--signal);
+  transform: scaleX(var(--fill));
+  transform-origin: left;
+  transition: transform 1.1s var(--ease-out) 350ms;
+}
+
+.reveal-ready [data-reveal]:not(.is-visible) .installs__fill {
+  transform: scaleX(0);
 }
 
 .game__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-3);
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
   font-size: var(--step--1);
-  font-weight: 500;
   color: var(--ink-2);
 }
 
-/* Log-scale install bar */
+.game__store {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  color: var(--signal);
+}
 
-.installs__track {
-  display: block;
-  height: 3px;
-  margin-top: var(--space-2);
-  border-radius: 2px;
-  background: var(--surface-2);
+/* Beside or under the picture */
+.stage .game__body {
+  padding-top: var(--space-5);
+}
+
+.stage--left {
+  grid-column: 1 / 8;
+}
+
+.stage--right {
+  grid-column: 8 / 13;
+  align-self: end;
+  margin-bottom: calc(-1 * clamp(2rem, 5vw, 6rem));
+}
+
+.stage--right-low {
+  grid-column: 1 / 6;
+  align-self: start;
+}
+
+.stage--left-low {
+  grid-column: 6 / 13;
+  margin-top: clamp(2rem, 6vw, 7rem);
+}
+
+/* Prado and Rider: the picture at full width, the text on a panel stepping over its edge */
+.stage--lead,
+.stage--lead-flip {
+  grid-column: 1 / -1;
+}
+
+.stage--lead .shot,
+.stage--lead-flip .shot {
+  aspect-ratio: 2 / 1;
+}
+
+.stage--lead .game__body,
+.stage--lead-flip .game__body {
+  position: relative;
+  z-index: 1;
+  width: min(34rem, 46%);
+  margin: clamp(-20rem, -20vw, -9rem) clamp(1rem, 4vw, 4.5rem) 0 auto;
+  padding: clamp(1.5rem, 2.4vw, 2.5rem);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.stage--lead-flip .game__body {
+  margin-inline: clamp(1rem, 4vw, 4.5rem) auto;
+}
+
+.stage--lead .game__title,
+.stage--lead-flip .game__title {
+  font-size: var(--step-3);
+}
+
+.stage--lead .game__tier,
+.stage--lead-flip .game__tier {
+  font-size: clamp(3rem, 1.6rem + 4vw, 5.5rem);
+  color: var(--signal);
+}
+
+/* Crazy Car: a wide strip with the text standing next to it */
+.stage--wide {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+  gap: clamp(1rem, 3vw, 3.5rem);
+  align-items: end;
+  margin-top: clamp(1rem, 4vw, 4rem);
+}
+
+.stage--wide .game__media {
+  order: 2;
+}
+
+.stage--wide .shot {
+  aspect-ratio: 21 / 9;
+}
+
+.stage--wide .game__body {
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--rule-strong);
+}
+
+.stage--wide .game__title {
+  font-size: var(--step-3);
+}
+
+/* The reel */
+
+.reel {
+  display: flex;
+  gap: 6px;
+  height: clamp(26rem, 38vw, 36rem);
+  margin-top: clamp(4rem, 2rem + 6vw, 8rem);
+  list-style: none;
+}
+
+.slice {
+  flex: 1 1 0;
+  min-width: 0;
   overflow: hidden;
+  transition: flex-grow 550ms var(--ease-out);
 }
 
-.installs__fill {
-  display: block;
+.slice.is-open {
+  flex-grow: 6;
+}
+
+.slice .shot {
   height: 100%;
-  border-radius: inherit;
-  background: var(--ink-3);
-  transform-origin: left;
-  transform: scaleX(var(--fill));
-  transition: transform 900ms var(--ease-out) 200ms;
+  aspect-ratio: auto;
 }
 
-.reveal-ready .game:not(.is-visible) .installs__fill {
-  transform: scaleX(0);
+.slice .shot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(8, 13, 28, 0.5);
+  transition: opacity var(--dur) ease;
 }
 
-/* The two features: screenshot and story side by side on one plate, mirrored the second time */
-
-.game:nth-child(1) .installs__fill,
-.game:nth-child(7) .installs__fill {
-  background: var(--signal);
+.slice.is-open .shot::before {
+  opacity: 0;
 }
 
-@media (min-width: 701px) {
-  .game:nth-child(1),
-  .game:nth-child(7) {
-    grid-column: 1 / -1;
-    background: var(--surface);
-    border: 1px solid var(--rule);
-    overflow: hidden;
-  }
-
-  .game:nth-child(1) .game__media,
-  .game:nth-child(7) .game__media {
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .game:nth-child(1) .game__body,
-  .game:nth-child(7) .game__body {
-    justify-content: center;
-    padding: clamp(1.5rem, 0.5rem + 2.4vw, 2.75rem);
-  }
-
-  .game:nth-child(1) .game__title,
-  .game:nth-child(7) .game__title {
-    font-size: var(--step-3);
-    line-height: 1.08;
-  }
-
-  .game:nth-child(1) .game__note,
-  .game:nth-child(7) .game__note {
-    margin-top: var(--space-4) !important;
-    font-size: var(--step-0);
-  }
-
-  .game:nth-child(1) .game__installs,
-  .game:nth-child(7) .game__installs {
-    margin-top: var(--space-5);
-  }
-
-  .game:nth-child(1) .game__tier,
-  .game:nth-child(7) .game__tier {
-    display: block;
-    font-size: var(--step-4);
-    font-stretch: var(--wide);
-    line-height: 1.05;
-    letter-spacing: -0.03em;
-  }
-
-  .game:nth-child(1) .game__meta,
-  .game:nth-child(7) .game__meta {
-    margin-top: var(--space-5);
-  }
+.slice .game__body {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
 }
 
-@media (min-width: 1001px) {
-  .game:nth-child(1),
-  .game:nth-child(7) {
-    display: grid;
-    grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
-  }
+.slice:not(.is-open) .game__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 100%;
+  padding-bottom: var(--space-5);
+}
 
-  .game:nth-child(7) {
-    grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
-  }
+.slice:not(.is-open) .game__title {
+  max-height: 100%;
+  font-size: 1.25rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  color: #ffffff;
+}
 
-  .game:nth-child(7) .game__media {
-    order: 1;
-  }
+.slice:not(.is-open) .game__details {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
 
-  /* If the text runs taller than 16:9 the screenshot fills the difference */
-  .game:nth-child(1) .shot,
-  .game:nth-child(7) .shot {
-    height: 100%;
-    width: 100%;
+/* Fixed width, so the text doesn't rewrap while the slice is opening */
+.slice.is-open .game__body {
+  width: 26rem;
+  max-width: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--rule-strong);
+  border-width: 1px 1px 0 0;
+  background: var(--surface);
+  animation: appear 350ms ease 120ms both;
+}
+
+.slice .game__link:focus-visible::after {
+  outline-offset: -3px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
   }
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .game:hover .shot--loaded img {
-    transform: scale(1.035);
+  .stage .shot--loaded img {
+    transition: transform 900ms var(--ease-out);
   }
 
-  .game:hover .game__arrow {
-    border-color: var(--signal);
-    background: var(--signal);
-    color: var(--on-signal);
+  .stage:hover .shot--loaded img {
+    transform: scale(1.03);
+  }
+
+  .stage .game__link {
+    transition: color var(--dur-fast) ease;
+  }
+
+  .stage:hover .game__link {
+    color: var(--signal);
+  }
+
+  .stage:hover .game__store svg {
+    transform: translate(2px, -2px);
+  }
+
+  .game__store svg {
+    transition: transform var(--dur) var(--ease-out);
   }
 }
 
-/* Two to a row. The 2nd game takes a full row so no row is left half empty */
+/* Below this the slices would be too thin to read: two columns, one set lower than the other */
 @media (max-width: 1000px) {
-  .game {
-    grid-column: span 3;
+  .reel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-5);
+    height: auto;
   }
 
-  .game:nth-child(2) {
-    grid-column: 1 / -1;
+  .slice {
+    overflow: visible;
+  }
+
+  .slice:nth-child(even) {
+    top: var(--space-7);
+  }
+
+  .reel {
+    padding-bottom: var(--space-7);
+  }
+
+  .slice .shot {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  }
+
+  .slice .shot::before {
+    display: none;
+  }
+
+  .slice .game__body,
+  .slice.is-open .game__body,
+  .slice:not(.is-open) .game__body {
+    position: static;
+    display: block;
+    width: auto;
+    height: auto;
+    padding: var(--space-4) 0 0;
+    border: 0;
+    background: none;
+    animation: none;
+  }
+
+  .slice:not(.is-open) .game__title {
+    font-size: var(--step-2);
+    writing-mode: horizontal-tb;
+    transform: none;
+    white-space: normal;
+    color: inherit;
+  }
+
+  .slice:not(.is-open) .game__details {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .stage--lead .game__body,
+  .stage--lead-flip .game__body {
+    width: min(30rem, 70%);
+  }
+
+  .stage--wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  }
+
+  .stage--wide .shot {
+    aspect-ratio: 16 / 9;
   }
 }
 
+/* Phone: every picture runs to one screen edge, left and right in turn */
 @media (max-width: 700px) {
-  .ledger__rows {
+  .showcase {
     display: block;
   }
 
-  .game + .game {
-    margin-top: var(--space-7);
+  .stage,
+  .stage--wide {
+    display: block;
+    margin: 0 0 var(--space-8);
   }
 
-  .game .game__title {
-    font-size: var(--step-2) !important;
+  .stage .shot,
+  .stage--lead .shot,
+  .stage--lead-flip .shot {
+    aspect-ratio: 16 / 10;
+  }
+
+  .stage:nth-child(odd) .game__media {
+    margin-left: calc(-1 * var(--gutter));
+  }
+
+  .stage:nth-child(even) .game__media {
+    margin-right: calc(-1 * var(--gutter));
+  }
+
+  .stage--lead .game__media,
+  .stage--lead-flip .game__media {
+    margin-inline: calc(-1 * var(--gutter)) !important;
+  }
+
+  .stage--lead .shot,
+  .stage--lead-flip .shot {
+    aspect-ratio: 5 / 4;
+  }
+
+  .stage--lead .game__body,
+  .stage--lead-flip .game__body {
+    width: auto;
+    margin: -3.5rem 0 0 var(--space-5);
+  }
+
+  .stage--lead-flip .game__body {
+    margin: -3.5rem var(--space-5) 0 0;
+  }
+
+  .stage--wide .game__body {
+    border-top: 0;
+  }
+
+  .reel {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 0;
+    padding-bottom: 0;
+  }
+
+  .slice:nth-child(even) {
+    top: 0;
+  }
+
+  .slice {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .slice .shot {
+    aspect-ratio: 3 / 4;
+    align-self: start;
+  }
+
+  .slice .game__body,
+  .slice.is-open .game__body,
+  .slice:not(.is-open) .game__body {
+    padding: 0;
+  }
+
+  .slice .game__title,
+  .slice:not(.is-open) .game__title {
+    font-size: 1.25rem;
+  }
+
+  .slice .game__store {
+    margin-left: 0;
   }
 }

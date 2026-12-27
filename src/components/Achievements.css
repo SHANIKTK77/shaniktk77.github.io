@@ -1,68 +1,118 @@
-/* The headline number with where it came from, then six more on one plate */
+/* One board ruled into cells: the headline number across the top with the split under it,
+   then two measured results with their before and after, then four counts. */
 
 .readouts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--rule);
-  overflow: hidden;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong);
 }
 
 .readout {
   display: flex;
   flex-direction: column;
-  padding: clamp(1.5rem, 1rem + 1.2vw, 2.25rem);
-  background: var(--surface);
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border-bottom: 1px solid var(--rule-strong);
+  border-right: 1px solid var(--rule);
 }
 
 .readout p {
   margin: 0;
 }
 
+.readout__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.readout__name::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--signal);
+}
+
 .readout__value {
-  margin: var(--space-3) 0 var(--space-3) !important;
-  font-size: var(--step-4);
-  font-weight: 700;
-  font-stretch: 125%;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  font-variant-numeric: lining-nums;
+  padding: var(--space-4) 0 var(--space-3);
+  font-family: var(--font-display);
+  font-size: clamp(3.25rem, 1.6rem + 4.6vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
 }
 
 .readout__label {
-  color: var(--ink-2);
+  max-width: 24ch;
+  font-size: 0.9375rem;
   line-height: 1.45;
-}
-
-.readout .meter {
-  margin-top: var(--space-5);
+  color: var(--ink-2);
 }
 
 .readout__note {
-  margin-top: var(--space-3) !important;
+  padding-top: var(--space-3);
   font-size: var(--step--1);
   color: var(--ink-3);
 }
 
 .readout--wide {
   grid-column: 1 / -1;
+  padding-inline: 0;
+  border-right: 0;
+}
+
+.readout--wide > div:first-child {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: var(--space-6) var(--space-7);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
+  column-gap: var(--space-6);
+}
+
+.readout--wide .readout__name {
+  grid-column: 1 / -1;
 }
 
 .readout--wide .readout__value {
-  font-size: var(--step-5);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.06em;
+  padding-bottom: var(--space-5);
+  font-size: clamp(5rem, 1.5rem + 16.6vw, 17.5rem);
+  font-weight: 700;
+  line-height: 0.78;
   color: var(--signal);
 }
 
-/* Install split */
+.readout--wide .readout__label {
+  padding-bottom: var(--space-5);
+  font-size: var(--step-1);
+}
+
+/* The two with a before and after take half the board each */
+.readout--measured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-content: start;
+  column-gap: var(--space-6);
+}
+
+.readout--measured .readout__name {
+  grid-column: 1 / -1;
+}
+
+.readout--measured .meter {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  align-self: center;
+}
+
+.readout--measured .readout__note {
+  grid-column: 1 / -1;
+}
+
+.readout:last-child,
+.readout--measured + .readout--measured {
+  border-right: 0;
+}
+
+/* Install split: one segment per game, sized by its Play Store tier */
 
 .split {
   margin: 0;
@@ -71,47 +121,60 @@
 .split__bar {
   display: flex;
   gap: 3px;
-  height: 3rem;
+  height: clamp(2.5rem, 4vw, 4rem);
 }
 
 .split__segment {
   flex-basis: 0;
-  min-width: 3px;
-  border-radius: 3px;
-  background: var(--ink-3);
-  transform-origin: bottom;
-  transition: background-color var(--dur-fast) ease, transform 700ms var(--ease-out);
-  transition-delay: 0ms, calc(var(--i) * 40ms);
-}
-
-/* The two 100M+ games */
-.split__segment:nth-child(-n + 2),
-.split__segment:hover {
+  min-width: 2px;
   background: var(--signal);
-}
-
-.split__caption {
-  margin-top: var(--space-3);
-  font-size: var(--step--1);
-  color: var(--ink-3);
+  opacity: calc(1 - var(--i) * 0.075);
+  transform-origin: bottom;
+  transition: transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms);
 }
 
 .reveal-ready [data-reveal]:not(.is-visible) .split__segment {
   transform: scaleY(0);
 }
 
-@media (max-width: 1000px) {
+.split__caption {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+
+@media (max-width: 1100px) {
   .readouts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .readout--wide {
-    grid-template-columns: minmax(0, 1fr);
+  .readout--measured {
+    grid-column: 1 / -1;
+    border-right: 0;
+  }
+
+  .readout:nth-child(5) {
+    border-right: 0;
   }
 }
 
-@media (max-width: 560px) {
-  .readouts {
-    grid-template-columns: minmax(0, 1fr);
+@media (max-width: 640px) {
+  .readout--wide > div:first-child,
+  .readout--measured {
+    display: block;
+  }
+
+  .readout:not(.readout--wide) {
+    padding-inline: var(--space-3);
+  }
+
+  .readout--measured .meter {
+    margin-top: var(--space-4);
+  }
+
+  .readout__label {
+    font-size: 0.875rem;
   }
 }

@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0b0d0d" />
+  <meta name="theme-color" content="#080d1c" />
   <title>Page not found | Shadman Khan Khattak</title>
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400..600&amp;family=Sora:wght@300..700&amp;family=Tektur:wght@500..800&display=swap" rel="stylesheet" />
   <script>
     // Use the theme picked on the portfolio, if any
     document.documentElement.dataset.theme = "dark";
@@ -22,13 +22,13 @@
        The idea: a missing page is a missing asset, so it gets the engine's magenta
        missing-texture checkerboard, with the message on a plate in front of it. */
     :root {
-      --paper: #f3f5f4;
-      --ink: #0d1110;
-      --ink-2: #414946;
-      --ink-3: #59625e;
-      --rule: #d5dcd8;
-      --signal: #08703a;
-      --on-signal: #f4fff8;
+      --paper: #eef1f8;
+      --ink: #0a1024;
+      --ink-2: #38425c;
+      --ink-3: #535e79;
+      --rule: #cfd7e8;
+      --signal: #3c6300;
+      --on-signal: #f8ffe8;
       --missing: #ff00ff;
       --missing-dark: #000000;
       color-scheme: light;
@@ -36,25 +36,25 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --paper: #0b0d0d;
-        --ink: #f5f7f6;
-        --ink-2: #b4bbb8;
-        --ink-3: #8d9692;
-        --rule: #252b2a;
-        --signal: #4be38a;
-        --on-signal: #04150b;
+        --paper: #080d1c;
+        --ink: #f5f7fa;
+        --ink-2: #bcc5d8;
+        --ink-3: #929bb0;
+        --rule: #1f2a49;
+        --signal: #a6ff00;
+        --on-signal: #0a1204;
         color-scheme: dark;
       }
     }
 
     :root[data-theme="dark"] {
-      --paper: #0b0d0d;
-      --ink: #f5f7f6;
-      --ink-2: #b4bbb8;
-      --ink-3: #8d9692;
-      --rule: #252b2a;
-      --signal: #4be38a;
-      --on-signal: #04150b;
+      --paper: #080d1c;
+      --ink: #f5f7fa;
+      --ink-2: #bcc5d8;
+      --ink-3: #929bb0;
+      --rule: #1f2a49;
+      --signal: #a6ff00;
+      --on-signal: #0a1204;
       color-scheme: dark;
     }
 
@@ -72,7 +72,7 @@
       background-image: conic-gradient(var(--missing-dark) 25%, transparent 0 50%, var(--missing-dark) 0 75%, transparent 0);
       background-size: 64px 64px;
       color: var(--ink);
-      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Sora", -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       animation: scroll 6s linear infinite;
@@ -91,7 +91,7 @@
       padding: clamp(1.5rem, 1rem + 3vw, 3rem);
       background: var(--paper);
       border: 1px solid var(--rule);
-      border-radius: 18px;
+      border-radius: 0;
     }
 
     .code {
@@ -101,7 +101,7 @@
       margin: 0 0 2rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--rule);
-      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Sora", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.75rem;
       color: var(--ink-3);
     }
@@ -112,12 +112,12 @@
 
     h1 {
       margin: 0 0 1.25rem;
-      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Tektur", "Chakra Petch", "Arial Narrow", sans-serif;
+      text-transform: uppercase;
       font-weight: 700;
-      font-stretch: 118%;
       font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
       line-height: 1.05;
-      letter-spacing: -0.035em;
+
     }
 
     h1 em {
@@ -132,10 +132,10 @@
     .log {
       margin: 1.5rem 0 0;
       padding: 0.75rem 1rem;
-      border-radius: 10px;
+      border-radius: 0;
       background: var(--ink);
       color: var(--paper);
-      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Sora", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.75rem;
       line-height: 1.6;
       overflow-wrap: anywhere;
@@ -159,10 +159,10 @@
       min-height: 3rem;
       padding: 0 1.5rem;
       border: 1px solid var(--ink-3);
-      border-radius: 10px;
+      border-radius: 0;
       font-weight: 600;
       color: var(--ink);
-      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Sora", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.8125rem;
       text-decoration: none;
     }

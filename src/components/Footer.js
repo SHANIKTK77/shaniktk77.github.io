@@ -4,10 +4,6 @@ export default function Footer({ name }) {
   return (
     <footer className="site-footer">
       <div className="container">
-        {/* The name set as wide as the page, like a closing title card */}
-        <p className="site-footer__name" aria-hidden="true">
-          {name}
-        </p>
         <div className="site-footer__bar">
           <p>
             © {new Date().getFullYear()} {name}

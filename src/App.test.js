@@ -1,5 +1,6 @@
 import { render, screen, within, act, fireEvent } from "@testing-library/react";
 import App from "./App";
+import * as data from "./data";
 import { games, soloProject, featuredApps, moreApps, iosConversion, profile, experience, skills } from "./data";
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -11,12 +12,13 @@ afterEach(() => {
 
 test("renders the intro and every section", () => {
   render(<App />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Shadman Khan");
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/^Shadman Khan Khattak$/);
   profile.roles.forEach((role) => expect(screen.getByText(role)).toBeInTheDocument());
   [
     "About me",
     "Professional experience",
     "Games I've worked on",
+    "Android to iOS Game Conversions",
     "Technical expertise",
     "Independent Development & Published Applications",
     "More published applications",
@@ -127,7 +129,7 @@ test("shows all experience and skills", () => {
   experience.forEach((job) => expect(screen.getByRole("heading", { name: job.role })).toBeInTheDocument());
   const spec = within(document.querySelector("#expertise"));
   skills.forEach((group) => {
-    expect(spec.getByText(group.group)).toBeInTheDocument();
+    expect(spec.getByRole("button", { name: group.group })).toBeInTheDocument();
     group.items.forEach((item) => expect(spec.getByText(item)).toBeInTheDocument());
   });
 });
@@ -158,6 +160,38 @@ test("contact details link correctly and the resume downloads", () => {
     .forEach((link) => expect(link).toHaveAttribute("download", "Shadman-Khan-Khattak-Resume.pdf"));
   expect(screen.getByRole("link", { name: "Privacy policy" })).toHaveAttribute("href", "/privacy-policy");
   expect(screen.getByRole("link", { name: "Terms of service" })).toHaveAttribute("href", "/terms-of-service");
+});
+
+test("every piece of text in data.js is on the page", () => {
+  render(<App />);
+  const page = document.body.textContent;
+  // Shown some other way: links are checked above, the rest are drawn or parsed
+  const skip = new Set(["image", "icon", "shots", "tint", "playStore", "appStore", "github", "linkedin", "timeZone", "unit", "name"]);
+  const missing = [];
+  const walk = (value, key) => {
+    if (skip.has(key)) return;
+    if (Array.isArray(value)) value.forEach((v) => walk(v, key));
+    else if (value && typeof value === "object") Object.entries(value).forEach(([k, v]) => walk(v, k));
+    else if (typeof value === "string") {
+      const text = key === "badge" ? value.replace(" downloads", "") : value;
+      if (!page.includes(text)) missing.push(text);
+    }
+  };
+  const { developerPage, ...content } = data;
+  walk(content);
+  expect(missing).toEqual([]);
+  expect(document.querySelector(`a[href="${developerPage}"]`)).not.toBeNull();
+});
+
+test("picking a game puts it on the hero's console", () => {
+  render(<App />);
+  const picker = within(screen.getByRole("list", { name: "Game on the console" }));
+  const rider = picker.getByRole("button", { name: /Rider 3D/ });
+  expect(rider).toHaveAttribute("aria-pressed", "false");
+  fireEvent.click(rider);
+  expect(rider).toHaveAttribute("aria-pressed", "true");
+  // jsdom has no WebGL, so this is the flat fallback
+  expect(document.querySelector(".scene img").getAttribute("src")).toBe(games.find((g) => g.title === "Rider 3D").image);
 });
 
 test("mobile menu opens, closes on Escape and returns focus", () => {

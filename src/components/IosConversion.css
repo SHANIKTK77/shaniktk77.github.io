@@ -1,192 +1,542 @@
-/* Android to iOS: what was done, the stages in order, then the games it was done for */
-
+/* A shade lighter than the page, so the Apple half of the story reads as its own room */
 .port {
-  margin-top: var(--section-y);
-  padding-top: var(--section-y);
-  border-top: 1px solid var(--rule);
+  background: linear-gradient(to bottom, transparent, var(--paper-2) 14rem, var(--paper-2) calc(100% - 14rem), transparent);
+}
+
+/* Uppercase would turn iOS into IOS */
+.port .section-head h2 {
+  text-transform: none;
 }
 
 .port__intro {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: var(--space-5) var(--space-7);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: end;
-  color: var(--ink-2);
+  gap: var(--space-5) var(--space-7);
 }
 
-.port__intro p:last-child {
-  margin-bottom: 0;
-}
-
-.port__intro h3 {
-  max-width: 14em;
-  margin-bottom: var(--space-4);
-  font-size: var(--step-3);
-  color: var(--ink);
+.port__intro p {
+  margin: 0;
 }
 
 .port__achievement {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
-  font-weight: 600;
-  line-height: 1.35;
-  color: var(--ink);
+  gap: var(--space-5);
+  max-width: 34rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  line-height: 1.15;
 }
 
 .port__count {
-  font-size: var(--step-4);
-  font-weight: 800;
-  font-stretch: 125%;
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-}
-
-.port__stages {
-  margin-top: var(--space-7);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.port__steps {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--space-6) 0;
-  padding: var(--space-6) var(--space-5);
-  list-style: none;
-}
-
-.port__steps li {
-  position: relative;
-  padding-right: var(--space-4);
-}
-
-/* Each stage is joined to the next one */
-.port__steps li:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  top: 1.125rem;
-  left: 2.75rem;
-  right: 0.5rem;
-  height: 1px;
-  background: var(--rule-strong);
-}
-
-.port__index {
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin-bottom: var(--space-4);
-  border: 1px solid var(--signal);
-  border-radius: 50%;
-  font-size: var(--step--1);
+  font-size: clamp(6rem, 3rem + 10vw, 13rem);
   font-weight: 700;
+  line-height: 0.75;
   color: var(--signal);
 }
 
-.port__steps h4 {
-  font-size: 1rem;
-}
-
-.port__steps p {
-  margin: var(--space-2) 0 0;
-  font-size: var(--step--1);
-  line-height: 1.5;
+.port__scope {
+  max-width: 34rem;
+  font-size: var(--step-1);
   color: var(--ink-2);
 }
 
-.port__throughout {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--space-2) var(--space-6);
-  margin: 0;
-  padding: var(--space-4) var(--space-5);
-  border-top: 1px solid var(--rule);
-  background: var(--surface-2);
-  font-size: 0.9375rem;
-  font-weight: 500;
+/* Six stages on one line, with a node for each */
+
+.pipeline {
+  margin-top: clamp(3rem, 2rem + 3vw, 5rem);
 }
 
-.port__throughout .label {
-  color: var(--signal);
+.pipeline__steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  list-style: none;
+}
+
+.pipeline__steps li {
+  position: relative;
+  padding: var(--space-6) var(--space-5) 0 0;
+}
+
+.pipeline__steps li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--signal);
+  transform-origin: left;
+  transition: transform 450ms linear;
+  transition-delay: calc(var(--i) * 130ms);
+}
+
+.reveal-ready .pipeline:not(.is-visible) li::before {
+  transform: scaleX(0);
+}
+
+.pipeline__steps li::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--signal);
+}
+
+.pipeline__index {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-3);
+}
+
+.pipeline__steps h3 {
+  margin-top: var(--space-2);
+  font-size: 1.125rem;
+  line-height: 1.2;
+}
+
+.pipeline__steps p {
+  margin: var(--space-2) 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.pipeline__throughout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-6) 0 0;
+  padding-top: var(--space-4);
+  border-top: 1px dashed var(--rule-strong);
+  font-size: 0.9375rem;
+}
+
+/* The track: one game at a time, with the next one showing at the edge */
+
+.track {
+  --side: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter)));
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
 }
 
 .port__games {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding: var(--space-2) var(--side);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--side);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.port__games::-webkit-scrollbar {
+  display: none;
+}
+
+.conversion {
+  flex: none;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1.9fr) minmax(16rem, 1fr);
+  width: min(74rem, 100vw - 2 * var(--gutter) - 4rem);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  scroll-snap-align: start;
+  overflow: hidden;
+}
+
+.conversion__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: clamp(1.5rem, 2.6vw, 2.75rem);
+}
+
+.conversion__body .app-icon {
+  width: 4.5rem;
+  margin-bottom: auto;
+}
+
+.conversion h3 {
+  margin-top: var(--space-6);
+  font-size: var(--step-2);
+  line-height: 1.1;
+}
+
+.conversion__text {
+  margin: var(--space-3) 0 var(--space-4);
+  color: var(--ink-2);
+}
+
+.conversion__meta {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.conversion__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-top: var(--space-5);
 }
 
-.port__label {
+.conversion__links .button {
+  border-radius: 999px;
+}
+
+/* Devices */
+
+.devices {
+  position: relative;
+  display: grid;
+  grid-template: 100% / 100%; /* so the phones' height is a share of the panel */
+  place-items: center;
+  height: clamp(23rem, 40vw, 35rem);
+  background:
+    radial-gradient(closest-side, var(--haze), transparent),
+    var(--surface-2);
+  overflow: hidden;
+}
+
+.device {
+  position: relative;
+  border: 1px solid var(--frame-edge);
+  background: var(--frame);
+  box-shadow: var(--shadow);
+}
+
+.device .shot {
+  aspect-ratio: 400 / 866;
+}
+
+/* One phone on its side */
+.devices--landscape .device {
+  width: 88%;
+  padding: 1.3%;
+  border-radius: clamp(1.4rem, 3.4vw, 3rem);
+}
+
+.devices--landscape .shot {
+  aspect-ratio: 1280 / 591;
+  border-radius: clamp(1.1rem, 2.7vw, 2.4rem);
+}
+
+/* Side buttons */
+.devices--landscape .device::before,
+.devices--phones .device::before {
+  content: "";
+  position: absolute;
+  background: var(--frame-edge);
+}
+
+.devices--landscape .device::before {
+  top: -4px;
+  left: 24%;
+  width: 13%;
+  height: 3px;
+}
+
+.devices--phones .device::before {
+  top: 24%;
+  right: -4px;
+  width: 3px;
+  height: 13%;
+}
+
+/* A screen on a stand */
+.devices--display .device {
+  width: 78%;
+  margin-bottom: 7%;
+  padding: 0.9%;
+  border-radius: 10px;
+}
+
+.devices--display .shot {
+  aspect-ratio: 16 / 9;
+  border-radius: 4px;
+}
+
+.devices--display .device::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 34%;
+  height: 2.4rem;
+  margin-left: -17%;
+  background: linear-gradient(to bottom, var(--frame-edge), var(--frame));
+  clip-path: polygon(38% 0, 62% 0, 64% 82%, 100% 86%, 100% 100%, 0 100%, 0 86%, 36% 82%);
+}
+
+/* Three phones: one facing you, two turned in behind it */
+.devices--phones {
+  perspective: 1400px;
+}
+
+.devices--phones .device {
+  grid-area: 1 / 1;
+  height: 90%;
+  padding: 7px;
+  border-radius: clamp(1.4rem, 2.4vw, 2.1rem);
+}
+
+.devices--phones .shot {
+  height: 100%;
+  border-radius: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+.devices--phones .device:nth-child(1) {
+  z-index: 1;
+}
+
+.devices--phones .device:nth-child(2) {
+  transform: translateX(-98%) translateZ(-160px) rotateY(24deg);
+}
+
+.devices--phones .device:nth-child(3) {
+  transform: translateX(98%) translateZ(-160px) rotateY(-24deg);
+}
+
+/* The dock */
+
+.track__controls {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--side) var(--space-4);
+}
+
+.track__count {
   margin: 0;
+}
+
+.track__count span {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dock {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 100%;
+  padding: var(--space-2);
+  border: 1px solid var(--rule-strong);
+  border-radius: 22px;
+  background: var(--surface);
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.dock::-webkit-scrollbar {
+  display: none;
+}
+
+.dock button {
+  position: relative;
+  flex: none;
+  width: 3.25rem;
+  padding: 2px 2px 10px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+}
+
+.dock button:focus-visible {
+  outline-offset: -2px;
+}
+
+.dock img {
+  border-radius: 24%;
+  opacity: 0.6;
+  transition: opacity var(--dur-fast) ease, transform var(--dur) var(--ease-out);
+}
+
+.dock button::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  margin-left: -2.5px;
+  border-radius: 50%;
+  background: var(--signal);
+  opacity: 0;
+}
+
+.dock [aria-current] img,
+.dock [aria-current]::after {
+  opacity: 1;
+}
+
+.track__steps {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.track__steps button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  background: none;
+  transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) ease, opacity var(--dur-fast) ease;
+}
+
+.track__steps button:active {
+  transform: scale(0.95);
+}
+
+.track__steps button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dock button:hover img {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+
+  .track__steps button:not(:disabled):hover {
+    border-color: var(--signal);
+  }
 }
 
 .port__note {
   max-width: 46rem;
   margin: var(--space-6) 0 0;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--ink-3);
 }
 
-@media (max-width: 1100px) {
-  .port__steps {
+@media (max-width: 1000px) {
+  .pipeline__steps {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: var(--space-6);
   }
 
-  .port__steps li:nth-child(3)::before {
-    display: none;
+  .conversion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    width: min(40rem, 100vw - 2 * var(--gutter) - 1.5rem);
+  }
+
+  .devices {
+    height: min(80vw, 28rem);
+  }
+
+  .conversion__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-content: start;
+    justify-content: stretch;
+    gap: 0 var(--space-4);
+  }
+
+  .conversion__body .app-icon {
+    width: 3.75rem;
+    margin: 0;
+  }
+
+  .conversion h3 {
+    align-self: center;
+    margin: 0;
+  }
+
+  .conversion__text,
+  .conversion__meta,
+  .conversion__links {
+    grid-column: 1 / -1;
+  }
+
+  .track__controls {
+    grid-template-columns: 1fr auto;
+  }
+
+  .dock {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    justify-self: center;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .port__intro {
     grid-template-columns: minmax(0, 1fr);
   }
-}
 
-/* The stages turn into a list running down the line */
-@media (max-width: 700px) {
-  .port__games,
-  .port__steps {
+  /* The line turns down the side */
+  .pipeline__steps {
     grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
   }
 
-  .port__steps {
-    gap: var(--space-5);
-    padding: var(--space-5) var(--space-4);
+  .pipeline__steps li {
+    padding: 0 0 var(--space-5) var(--space-6);
   }
 
-  .port__steps li {
-    padding: 0 0 0 3.25rem;
-  }
-
-  .port__steps li:nth-child(n):not(:last-child)::before {
-    display: block;
-    top: 2.5rem;
-    bottom: -1.25rem;
-    left: 1.125rem;
+  .pipeline__steps li::before {
+    top: 0.5rem;
+    bottom: -0.5rem;
     right: auto;
+    left: 4px;
     width: 1px;
     height: auto;
+    transform-origin: top;
   }
 
-  .port__index {
-    position: absolute;
-    top: 0;
-    left: 0;
+  .pipeline__steps li:last-child::before {
+    display: none;
   }
 
-  .port__steps p {
-    margin-top: var(--space-1);
+  .reveal-ready .pipeline:not(.is-visible) li::before {
+    transform: scaleY(0);
   }
 
-  .port__throughout {
+  .pipeline__steps li::after {
+    top: 0.45rem;
+  }
+
+  .pipeline__index {
+    display: none;
+  }
+
+  .pipeline__steps h3 {
+    margin: 0;
+  }
+
+  .pipeline__throughout {
     flex-direction: column;
-    padding-inline: var(--space-4);
+  }
+
+  .devices--landscape .device {
+    width: 94%;
+  }
+
+  .devices--display .device {
+    width: 90%;
+  }
+
+  .devices--phones .device:nth-child(2) {
+    transform: translateX(-82%) translateZ(-160px) rotateY(24deg);
+  }
+
+  .devices--phones .device:nth-child(3) {
+    transform: translateX(82%) translateZ(-160px) rotateY(-24deg);
   }
 }

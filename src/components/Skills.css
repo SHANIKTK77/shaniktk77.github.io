@@ -1,84 +1,220 @@
-/* Every group on one plate, three to a row, each skill a tag. The 1px gaps over the rule
-   color draw the dividers, so they stay right however the groups wrap. */
+/* Left modules, a bus with the chip on it, right modules. Each module's wire is its own
+   ::before, running from its heading to the bus. */
 
-.spec {
+.board {
+  --bus: clamp(14rem, 21vw, 21rem);
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--rule);
-  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr) var(--bus) minmax(0, 1fr);
 }
 
-.spec__group {
-  padding: clamp(1.25rem, 0.75rem + 1.2vw, 2rem);
-  background: var(--surface);
-}
-
-.spec__group dt {
+.board__side {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-3);
-  margin-bottom: var(--space-5);
-  font-size: var(--step-1);
-  font-weight: 700;
-  font-stretch: var(--wide);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
-.spec__count {
-  font-size: var(--step--1);
-  font-weight: 500;
-  font-stretch: 100%;
-  letter-spacing: 0;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
-}
-
-.spec__items {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
   list-style: none;
 }
 
-.spec__items li {
-  padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-s);
-  background: var(--surface-2);
+.board__bus {
+  position: relative;
+  background: linear-gradient(var(--rule-strong), var(--rule-strong)) 50% 0 / 1px 100% no-repeat;
+}
+
+.module {
+  position: relative;
+  padding: var(--space-5);
+  border: 1px solid var(--rule);
+  background: var(--scrim);
+  transition: border-color var(--dur) ease, background-color var(--dur) ease;
+}
+
+/* The wire, and the pulse that runs down it when the module lights up */
+.module::before,
+.module::after {
+  content: "";
+  position: absolute;
+  top: 2.35rem;
+  width: calc(var(--bus) / 2);
+  height: 1px;
+  background: var(--rule-strong);
+}
+
+.module::after {
+  height: 3px;
+  margin-top: -1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+.board__side:first-child .module::before,
+.board__side:first-child .module::after {
+  left: 100%;
+  transform-origin: left;
+}
+
+.board__side:last-child .module::before,
+.board__side:last-child .module::after {
+  right: 100%;
+  transform-origin: right;
+}
+
+.module.is-active {
+  border-color: var(--signal);
+  background: var(--surface);
+}
+
+.module.is-active::after {
+  transform: none;
+}
+
+.module h3 button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: left;
+  transition: color var(--dur-fast) ease;
+}
+
+.module.is-active h3 button {
+  color: var(--signal);
+}
+
+.module__items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-4);
+  list-style: none;
+}
+
+.module__items li {
+  position: relative;
+  padding-left: 0.95rem;
   font-size: 0.9375rem;
-  font-weight: 500;
-  line-height: 1.4;
-  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  line-height: 1.5;
+  color: var(--ink-2);
+  transition: color var(--dur) ease;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .spec__items li:hover {
-    background: var(--signal);
-    color: var(--on-signal);
-  }
+.module__items li::before {
+  content: "";
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  background: var(--rule-strong);
+  transition: background-color var(--dur) ease;
 }
 
+.module.is-active .module__items li {
+  color: var(--ink);
+}
+
+.module.is-active .module__items li::before {
+  background: var(--signal);
+}
+
+/* The chip follows down the bus */
+.chip {
+  --pin: 9px;
+  position: sticky;
+  top: calc(50vh - var(--bus) * 0.3);
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  width: calc(var(--bus) * 0.62);
+  aspect-ratio: 1;
+  margin: calc(var(--bus) * 0.2) auto;
+  padding: var(--space-4);
+  border: 1px solid var(--signal);
+  background: var(--surface);
+  text-align: center;
+}
+
+/* Pins on all four sides */
+.chip::before {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--pin));
+  z-index: -1;
+  --pins-x: repeating-linear-gradient(to right, var(--ink-3) 0 4px, transparent 4px 14px);
+  --pins-y: repeating-linear-gradient(to bottom, var(--ink-3) 0 4px, transparent 4px 14px);
+  background:
+    var(--pins-x) 50% 0 / calc(100% - 3.5rem) var(--pin) no-repeat,
+    var(--pins-x) 50% 100% / calc(100% - 3.5rem) var(--pin) no-repeat,
+    var(--pins-y) 0 50% / var(--pin) calc(100% - 3.5rem) no-repeat,
+    var(--pins-y) 100% 50% / var(--pin) calc(100% - 3.5rem) no-repeat;
+}
+
+.chip p {
+  margin: 0;
+}
+
+.chip__count {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 5vw, 5.25rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--signal);
+}
+
+.chip__name {
+  display: grid;
+  align-items: start;
+  min-height: 2.6em;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  line-height: 1.3;
+  color: var(--ink-2);
+}
+
+/* No room for the middle: the bus moves to the left edge and the wires get short */
 @media (max-width: 1000px) {
-  .spec {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .board {
+    --bus: 3rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-left: calc(var(--bus) / 2);
+    background: linear-gradient(var(--rule-strong), var(--rule-strong)) 0 0 / 1px 100% no-repeat;
   }
 
-  /* Nine groups: the first takes a full row so the last row isn't left open */
-  .spec__group:first-child {
-    grid-column: 1 / -1;
+  .board__bus {
+    display: none;
+  }
+
+  .board__side {
+    gap: clamp(1rem, 3vw, 2rem);
+  }
+
+  .board__side .module::before,
+  .board__side .module::after,
+  .board__side:first-child .module::before,
+  .board__side:first-child .module::after {
+    right: 100%;
+    left: auto;
+    transform-origin: right;
   }
 }
 
 @media (max-width: 640px) {
-  .spec {
-    grid-template-columns: minmax(0, 1fr);
+  .board {
+    --bus: 1.75rem;
   }
 
-  .spec__group dt {
-    margin-bottom: var(--space-4);
+  .module {
+    padding: var(--space-4);
+  }
+
+  .module::before,
+  .module::after {
+    top: 1.75rem;
   }
 }

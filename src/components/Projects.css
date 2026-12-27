@@ -1,85 +1,218 @@
-/* The first app leads at full width; the rest sit two to a row */
+/* The SK_Tech storefront. My own apps get their own building: a rounded slab set into the
+   page, round panels and round buttons, where the company games are square and cut. */
 
-.projects {
+.store {
+  margin-inline: clamp(0px, 1.4vw, 1.5rem);
+  border: 1px solid var(--rule);
+  border-radius: clamp(1.75rem, 4vw, 4rem);
+  background: var(--surface);
+}
+
+.store .section-head {
+  margin-bottom: clamp(4rem, 2rem + 6vw, 8rem);
+}
+
+.store .section-head h2 {
+  font-size: var(--step-3);
+}
+
+.store .button {
+  border-radius: 999px;
+}
+
+.store .button--solid::before {
+  clip-path: none;
+  border-radius: 999px;
+}
+
+.store__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-5);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(4rem, 7vw, 6.5rem) clamp(1rem, 1.8vw, 1.75rem);
 }
 
-.projects .project__stage {
-  aspect-ratio: 4 / 3;
-  gap: 5%;
-  padding-inline: 5%;
+/* The screenshots stand taller than the panel and come out of its top edge */
+.store-app {
+  position: relative;
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  padding: clamp(1.25rem, 2.2vw, 2.25rem);
+  border-radius: var(--radius-l);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--tint) 55%, transparent), transparent 75%),
+    var(--paper);
 }
 
-.projects .project__shot {
-  flex-basis: 47.5%;
+.store-app__shots {
+  order: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(0.5rem, 1vw, 1rem);
+  margin-top: calc(-1 * clamp(3.5rem, 5.5vw, 5.5rem));
 }
 
-@media (min-width: 701px) {
-  .projects .project:first-child {
+.store-app__shots .shot {
+  flex: 0 1 15rem;
+  border-radius: clamp(0.9rem, 1.4vw, 1.4rem);
+  box-shadow: var(--shadow);
+}
+
+.store-app__shots .shot:nth-child(even) {
+  transform: translateY(1.5rem);
+}
+
+.store-app__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-app__head {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.store-app__head .app-icon {
+  width: clamp(4rem, 6vw, 5.5rem);
+}
+
+.store-app h3 {
+  font-size: var(--step-2);
+  line-height: 1.12;
+}
+
+.store-app__head .label {
+  margin: var(--space-2) 0 0;
+}
+
+.store-app__text {
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--ink-2);
+}
+
+.store-app__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: auto;
+}
+
+.store .tags li {
+  border-radius: 999px;
+  padding-inline: 0.75rem;
+}
+
+/* MiniQuest leads at full width with three screens */
+.store-app:first-child {
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.store-app:first-child h3 {
+  font-size: var(--step-3);
+}
+
+.store-app:first-child .store-app__shots .shot {
+  flex-basis: 16rem;
+}
+
+/* The narrow ones stack */
+.store-app:nth-child(2),
+.store-app:nth-child(5) {
+  grid-column: span 5;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: space-between;
+}
+
+.store-app:nth-child(2) .store-app__shots,
+.store-app:nth-child(5) .store-app__shots {
+  order: 0;
+}
+
+.store-app:nth-child(2) .store-app__shots .shot,
+.store-app:nth-child(5) .store-app__shots .shot {
+  flex-basis: 9.75rem;
+}
+
+.store-app:nth-child(2) .store-app__head,
+.store-app:nth-child(5) .store-app__head {
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  margin-top: var(--space-5);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .store-app__shots .shot {
+    transition: transform 500ms var(--ease-out);
+  }
+
+  .store-app:hover .shot:nth-child(odd) {
+    transform: translateY(-0.5rem);
+  }
+
+  .store-app:hover .shot:nth-child(even) {
+    transform: translateY(0.75rem);
+  }
+}
+
+@media (max-width: 1000px) {
+  .store-app,
+  .store-app:first-child,
+  .store-app:nth-child(2),
+  .store-app:nth-child(5) {
     grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 
-  .projects .project:first-child .project__stage {
-    gap: 2.5%;
-    aspect-ratio: 16 / 9;
-    padding-inline: 3%;
+  .store-app:nth-child(5) .store-app__shots,
+  .store-app:nth-child(2) .store-app__shots {
+    order: 2;
   }
 
-  .projects .project:first-child .project__shot {
-    flex-basis: 32%;
-  }
-}
-
-@media (min-width: 1001px) {
-  .projects .project:first-child {
-    display: grid;
-    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
-  }
-
-  .projects .project:first-child .project__stage {
-    aspect-ratio: auto;
-  }
-
-  /* The stage is as tall as the text beside it, so its screens stretch to reach the edge */
-  .projects .project:first-child .shot {
-    aspect-ratio: auto;
-    height: 104%;
-  }
-
-  .projects .project:first-child .project__body {
-    justify-content: center;
-    padding: clamp(1.5rem, 0.5rem + 2.4vw, 2.75rem);
-  }
-
-  .projects .project:first-child .project__head {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .projects .project:first-child .project__title {
-    font-size: var(--step-3);
-    line-height: 1.08;
-  }
-
-  .projects .project:first-child .app-icon {
-    width: 5.5rem;
-    height: 5.5rem;
-  }
-
-  .projects .project:first-child .project__foot {
+  .store-app:nth-child(2) .store-app__head,
+  .store-app:nth-child(5) .store-app__head {
+    grid-template-columns: none;
+    align-items: start;
     margin-top: 0;
   }
 }
 
 @media (max-width: 700px) {
-  .projects {
+  .store {
+    margin-inline: 0;
+  }
+
+  .store-app,
+  .store-app:first-child,
+  .store-app:nth-child(2),
+  .store-app:nth-child(5) {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Two screens are enough at this size; a third would be too small to read */
-  .projects .project__shot:nth-child(3) {
-    display: none;
+  .store-app .store-app__shots,
+  .store-app:nth-child(2) .store-app__shots,
+  .store-app:nth-child(5) .store-app__shots {
+    order: 0;
+  }
+
+  .store-app__shots .shot,
+  .store-app:first-child .store-app__shots .shot {
+    flex-basis: 9.5rem;
+  }
+
+  .store-app .store-app__head,
+  .store-app:nth-child(2) .store-app__head,
+  .store-app:nth-child(5) .store-app__head {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    margin-top: var(--space-5);
+  }
+
+  .store-app:first-child h3 {
+    font-size: var(--step-2);
   }
 }

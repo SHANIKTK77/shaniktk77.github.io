@@ -2,22 +2,12 @@
 
 .profiler {
   margin: 0 0 clamp(3rem, 2rem + 4vw, 6rem);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--surface);
-  overflow: hidden;
-}
-
-.profiler__head {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5) 0;
+  border-block: 1px solid var(--rule-strong);
 }
 
 .profiler__body {
   --names: clamp(6.5rem, 4rem + 9vw, 13rem);
-  padding: var(--space-3) var(--space-5) var(--space-4);
+  padding: var(--space-3) 0 var(--space-4);
 }
 
 .profiler__row {
@@ -54,6 +44,7 @@
 .profiler__tick {
   position: absolute;
   bottom: var(--space-1);
+  font-family: var(--font-mono);
   font-size: var(--step--2);
   color: var(--ink-3);
   font-variant-numeric: tabular-nums;
@@ -73,7 +64,6 @@
   top: 50%;
   height: 1.75rem;
   margin-top: -0.875rem;
-  border-radius: var(--radius-s);
   background: var(--rule-strong);
   transform-origin: left;
   transition: transform 900ms var(--ease-out);
@@ -81,7 +71,7 @@
 }
 
 .profiler__bar.is-current {
-  background: var(--signal);
+  background: var(--lime);
 }
 
 .profiler__span {
@@ -98,7 +88,7 @@
 
 .profiler__span.is-inside {
   padding: 0 var(--space-3) 0 0;
-  color: var(--on-signal);
+  color: var(--on-lime);
   transform: translate(-100%, -50%);
 }
 
@@ -111,16 +101,17 @@
 }
 
 .profiler__caption {
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) 0;
   border-top: 1px solid var(--rule);
   font-size: var(--step--1);
   color: var(--ink-3);
 }
 
-/* Entries hang off a rail; the node of the current role is lit */
+/* The dates are the big type here. Each stays beside its role while the role scrolls past,
+   and the line between them carries a lit marker for the current one. */
 
 .timeline {
-  --rail: 15rem;
+  --rail: clamp(15rem, 27vw, 25rem);
   list-style: none;
 }
 
@@ -128,55 +119,68 @@
   position: relative;
   display: grid;
   grid-template-columns: var(--rail) minmax(0, 1fr);
-  padding-bottom: clamp(3rem, 2rem + 3vw, 5rem);
+  padding-bottom: clamp(4rem, 2rem + 6vw, 8rem);
 }
 
 .entry:last-child {
   padding-bottom: 0;
 }
 
-/* The rail runs from this node to the next */
-.entry:not(:last-child)::before {
+.entry::before {
   content: "";
   position: absolute;
-  top: 1.75rem;
-  bottom: -0.25rem;
-  left: calc(var(--rail) - 2.5rem);
+  top: 0;
+  bottom: 0;
+  left: calc(var(--rail) - 2.75rem);
   width: 1px;
   background: var(--rule-strong);
 }
 
-.entry::after {
-  content: "";
-  position: absolute;
-  top: 0.75rem;
-  left: calc(var(--rail) - 2.5rem - 5px);
-  width: 11px;
-  height: 11px;
-  border: 2px solid var(--ink-3);
-  border-radius: 50%;
-  background: var(--paper);
+.entry:last-child::before {
+  bottom: auto;
+  height: 1.5rem;
 }
 
-.entry:first-child::after {
-  border-color: var(--signal);
-  background: var(--signal);
-  box-shadow: 0 0 0 5px var(--signal-soft);
+.entry__when {
+  position: sticky;
+  top: calc(var(--header-h) + var(--space-6));
+  align-self: start;
+  padding-right: 4.5rem;
 }
 
 .entry__when p {
   margin: 0;
-  font-variant-numeric: tabular-nums;
 }
 
 .entry__when .label {
-  padding-top: 0.35rem;
-  font-size: var(--step-0);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
   font-weight: 600;
+  line-height: 1;
   color: var(--ink);
 }
 
-.entry__span {
+/* The marker rides along with the dates */
+.entry__when::after {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  right: calc(2.75rem - 6px);
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--ink-3);
+  background: var(--paper);
+}
+
+.entry:first-child .entry__when::after {
+  border-color: var(--signal);
+  background: var(--lime);
+  box-shadow: 0 0 0 6px var(--signal-soft);
+}
+
+.entry__when .entry__span {
+  margin-top: var(--space-3);
+  font-family: var(--font-mono);
   font-size: var(--step--1);
   color: var(--ink-3);
 }
@@ -186,107 +190,87 @@
 }
 
 .entry__where {
-  margin: var(--space-2) 0 0;
+  margin: var(--space-3) 0 0;
+  font-size: var(--step-1);
   font-weight: 600;
   color: var(--signal);
 }
 
 .entry__summary {
   max-width: 46rem;
-  margin: var(--space-4) 0 0;
+  margin: var(--space-5) 0 0;
   font-size: var(--step-1);
-  line-height: 1.55;
   color: var(--ink-2);
 }
 
-/* What the job involved: one plate, six cells */
+/* What the job involved: a title and its explanation on each line */
 
 .points {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  margin-top: var(--space-6);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-l);
-  background: var(--rule);
-  overflow: hidden;
+  margin-top: var(--space-7);
   list-style: none;
 }
 
 .point {
-  padding: var(--space-5);
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2) var(--space-6);
+  padding: var(--space-5) 0;
+  border-top: 1px solid var(--rule-strong);
 }
 
-.point__index {
-  display: block;
-  margin-bottom: var(--space-4);
-  font-size: var(--step--1);
-  font-weight: 600;
-  color: var(--ink-3);
-  font-variant-numeric: tabular-nums;
+.point h4 {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  line-height: 1.2;
 }
 
 .point p {
-  margin: var(--space-2) 0 0;
-  font-size: 0.9375rem;
+  margin: 0;
   color: var(--ink-2);
 }
 
-@media (max-width: 1100px) {
-  .points {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .timeline {
-    --rail: 12rem;
-  }
-}
-
 /* The rail moves to the left edge and the dates sit above the role */
-@media (max-width: 800px) {
+@media (max-width: 900px) {
   .entry {
     display: block;
-    padding-left: 1.75rem;
+    padding-left: 2rem;
   }
 
-  .entry:not(:last-child)::before {
-    left: 5px;
-  }
-
-  .entry::after {
-    left: 0;
-    top: 0.65rem;
+  .entry::before {
+    left: 6px;
   }
 
   .entry__when {
+    position: static;
     display: flex;
     align-items: baseline;
-    gap: var(--space-3);
-    margin-bottom: var(--space-2);
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+    padding: 0;
+  }
+
+  .entry__when::after {
+    top: 0.5rem;
+    right: auto;
+    left: 0;
+  }
+
+  .entry__when .entry__span {
+    margin: 0;
   }
 }
 
 @media (max-width: 640px) {
-  .points {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
   .point {
-    padding: var(--space-4);
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-4) 0;
   }
 
-  .point__index {
-    margin-bottom: var(--space-2);
+  .points {
+    margin-top: var(--space-6);
   }
 
-  .profiler__head,
-  .profiler__body,
-  .profiler__caption {
-    padding-inline: var(--space-4);
-  }
-
-  .profiler__tick:nth-child(even) span {
+  .profiler__tick:not(:nth-child(3n + 1)) span {
     visibility: hidden;
   }
 }

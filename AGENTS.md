@@ -37,14 +37,15 @@ public/
   app-ads.txt           AdMob verification. Do not edit or remove.
 src/
   data.js               ALL content: profile, about, stats, company games, iOS conversions, own apps, experience, skills
-  sections.js           Section ids, labels and numbers (drives nav + headings)
+  sections.js           Section ids and labels, in page order (drives nav + headings)
   App.js                Composes the page; imports global styles first
   styles/tokens.css     Design tokens (colors, type, space, motion, scene colors) + dark palette
-  styles/base.css       Reset, element defaults, .container/.label/.button/.ticks, reveal system
-  gl/terrain.js         The WebGL scene: shaders, one-draw-call terrain, dynamic resolution
+  styles/base.css       Reset, element defaults, .container/.label/.button/.cut, reveal system
+  gl/console.js         The WebGL handheld in the hero: shaders, one draw call, dynamic resolution
+  gl/mesh.js            Builds the handheld's geometry in code
   gl/stats.js           Tiny store the scene publishes frame numbers to
   components/           One component per file, each with its own .css next to it
-                        (Scene.js mounts the canvas and wires theme/pointer/scroll/visibility)
+                        (Console.js mounts the canvas and wires theme/pointer/scroll/visibility)
   hooks/                useTheme, useReveal, useActiveSection, useLocalTime,
                         useFrameStats, useReducedMotion
   lib/installs.js       Parses Play Store tiers ("100M+") for the install bars
@@ -76,16 +77,16 @@ e2e/site.spec.js        Playwright tests
   legal documents tied to published apps (both URLs are registered in Play Console). Styling changes are fine.
 - **Stack is deliberate.** React 17 + Create React App + plain CSS + raw WebGL. No UI kit, no
   CSS-in-JS, no router (one page), no Three.js/GSAP. Don't add runtime dependencies without a
-  strong reason; the JS bundle is ~67 kB gzip (the whole scene is ~6 kB of it) and should stay small.
+  strong reason; the JS bundle is ~70 kB gzip (the 3D console included) and should stay small.
 - **The scene must stay cheap and honest.** One draw call, DPR capped at 2, renders only while
-  the hero or contact is on screen, one still frame under reduced motion, CSS fallback without
-  WebGL. The HUD shows only values the renderer actually measures; if you change what's drawn,
+  the hero is on screen, one still frame under reduced motion, CSS fallback without
+  WebGL. The hero readout shows only values the renderer actually measures; if you change what's drawn,
   the numbers must still be true. Scene colors come from `--scene-*` tokens and must be hex.
 - **Accessibility is part of done.** Keep the skip link, landmark labels, visible focus,
   `aria-expanded` on the menu, text alternatives for every chart (see `Meter.js`,
   `InstallSplit` in `Achievements.js`, `Profiler` in `Experience.js`), `aria-hidden` on purely
-  duplicate or decorative layers (the canvas, the HUD, the hero billboards), and the
-  `prefers-reduced-motion` handling in `base.css` and `Scene.js`.
+  duplicate or decorative layers (the canvas, the frame readout), and the
+  `prefers-reduced-motion` handling in `base.css` and `Console.js`.
 - **Line endings are LF** (`.gitattributes`). On Windows, write files with `newline="\n"`.
 
 ## Conventions
@@ -106,8 +107,8 @@ e2e/site.spec.js        Playwright tests
 
 ## Known limitations
 
-- The scene uses WebGL 1 lines, which are always 1px wide; on very high-DPR screens the
-  ridgelines are hairlines by design. Headless test browsers render it with SwiftShader.
+- Headless test browsers render the scene with SwiftShader, so expect low frame rates and a reduced
+  resolution there.
 - CRA has no image pipeline, so convert images to WebP before adding them: games 1280×720,
   app screenshots 540px wide, app icons 256px (from the Google Play listing). iOS conversions (`src/Assets/iOS/`) use App Store artwork:
   one 1280px wide shot, or three 400px portrait ones.
