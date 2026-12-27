@@ -1,0 +1,68 @@
+/* A game built alone that isn't on Google Play any more: its still beside the details on an
+   inverse plate, kept smaller than the live apps above it */
+
+.solo {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  max-width: 62rem;
+  margin-top: var(--space-9);
+  background: var(--inverse);
+  color: var(--inverse-ink);
+}
+
+.solo__media {
+  position: relative;
+}
+
+/* Fills whatever height the text needs, without the image's own ratio pushing back */
+.solo__media .shot {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+
+.solo__body {
+  padding: clamp(1.5rem, 1rem + 1vw, 2rem);
+}
+
+.solo__label {
+  color: var(--inverse-signal);
+}
+
+.solo h3 {
+  margin: var(--space-3) 0 var(--space-4);
+  font-size: var(--step-2);
+}
+
+.solo__text {
+  color: var(--inverse-ink-2);
+}
+
+.solo__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-7);
+  margin: var(--space-5) 0;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--inverse-rule);
+}
+
+.solo__facts dt {
+  color: var(--inverse-ink-2);
+}
+
+.solo__status {
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 760px) {
+  .solo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .solo__media .shot {
+    position: relative;
+    aspect-ratio: 16 / 9;
+  }
+}

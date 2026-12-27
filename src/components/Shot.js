@@ -3,12 +3,13 @@ import "./Shot.css";
 
 // A game screenshot that sharpens in once loaded. If it fails it shows the title on a
 // missing-texture checkerboard.
-// Width and height reserve the 16:9 box up front so nothing shifts while images load.
-export default function Shot({ src, title, eager = false }) {
+// Width and height reserve the box up front so nothing shifts while images load: 16:9 for
+// games, 9:16 with `portrait` for phone screens.
+export default function Shot({ src, title, alt = `Screenshot of ${title}`, portrait = false }) {
   const [state, setState] = useState("loading");
 
   return (
-    <div className={`shot shot--${state}`}>
+    <div className={`shot shot--${state}${portrait ? " shot--portrait" : ""}`}>
       {state === "error" ? (
         <span className="shot__fallback">
           <span>{title}</span>
@@ -16,10 +17,10 @@ export default function Shot({ src, title, eager = false }) {
       ) : (
         <img
           src={src}
-          alt={`Screenshot of ${title}`}
-          width="1280"
-          height="720"
-          loading={eager ? "eager" : "lazy"}
+          alt={alt}
+          width={portrait ? 540 : 1280}
+          height={portrait ? 960 : 720}
+          loading="lazy"
           decoding="async"
           onLoad={() => setState("loaded")}
           onError={() => setState("error")}

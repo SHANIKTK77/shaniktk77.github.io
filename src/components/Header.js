@@ -72,7 +72,7 @@ export default function Header({ name }) {
       }
     };
     // Widening past the breakpoint hides the menu and its button; send focus to the content
-    const wide = window.matchMedia?.("(min-width: 761px)");
+    const wide = window.matchMedia?.("(min-width: 1101px)");
     const onWide = (e) => e.matches && closeMenu("main");
 
     document.addEventListener("keydown", onKey);
@@ -99,7 +99,7 @@ export default function Header({ name }) {
       <div className="container site-header__bar">
         <a href="#top" className="brand" onClick={() => open && closeMenu("top")}>
           <span className="brand__mark" aria-hidden="true">
-            SKK
+            SK
           </span>
           <span className="brand__name">{name}</span>
         </a>

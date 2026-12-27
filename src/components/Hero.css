@@ -1,5 +1,4 @@
-/* The hero is a window onto the live scene: no background of its own until the brief,
-   where the scene fades into paper so the copy reads cleanly. */
+/* A window onto the live scene: no background of its own, so the terrain shows through */
 
 .hero {
   position: relative;
@@ -49,19 +48,12 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Headline: oversized, set tight, each word rising out of a mask */
+/* The name, oversized and set tight, each word rising out of a mask */
 
 .hero__title {
-  max-width: 13.5ch;
-  /* Larger floor than --step-4: on a phone this line is the whole first screen */
-  font-size: clamp(3rem, 0.6rem + 7vw, 7rem);
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-}
-
-.hero__title em {
-  font-style: italic;
-  color: var(--signal);
+  font-size: clamp(3rem, 17vw, 15rem);
+  line-height: 0.82;
+  letter-spacing: -0.045em;
 }
 
 .hero__word {
@@ -79,43 +71,82 @@
   animation-delay: calc(250ms + var(--i) * 55ms);
 }
 
-/* Bottom of the first screen: scroll cue and the live render readout */
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6) var(--space-7);
+  align-items: end;
+  /* Holds the terrain lines off the small text they cross */
+  text-shadow: 0 0 6px var(--paper), 0 0 12px var(--paper), 0 0 18px var(--paper);
+  animation: hud-in 900ms var(--ease-out) both 700ms;
+}
 
-.hero__hud {
+.hero__roles {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.hero__roles span {
+  display: block;
+}
+
+.hero__tagline {
+  max-width: 32rem;
+  margin: var(--space-4) 0 0;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+.hero__actions {
+  text-shadow: none;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--space-6);
-  animation: hud-in 900ms var(--ease-out) both 1200ms;
-}
-
-.hero__cue {
-  display: inline-flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
-  text-decoration: none;
+  margin-top: var(--space-5);
 }
 
-.hero__cue-line {
-  position: relative;
-  width: 1px;
-  height: 3rem;
-  background: var(--rule-strong);
-  overflow: hidden;
+/* Outline buttons need a plate to stay readable over the terrain */
+.hero__actions .button:not(.button--solid) {
+  background: var(--scrim);
 }
 
-.hero__cue-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  width: 1px;
-  height: 40%;
-  background: var(--signal);
-  animation: fall 2.2s var(--ease-in-out) infinite;
+.hero__side {
+  display: grid;
+  gap: var(--space-5);
+  width: 23rem;
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5);
+}
+
+.hero__facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.hero__facts dt {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+
+.hero__facts dd {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 
 .frame {
-  width: min(100%, 22rem);
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--rule-strong);
   background: var(--scrim);
@@ -173,157 +204,6 @@
   letter-spacing: 0.02em;
 }
 
-/* The brief: intro and key numbers, where the scene gives way to paper */
-
-.hero__brief {
-  position: relative;
-  padding-top: var(--space-9);
-  padding-bottom: var(--section-y);
-  background: linear-gradient(to bottom, transparent, var(--paper) 9rem);
-}
-
-.hero__grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-5);
-  row-gap: var(--space-7);
-  align-items: start;
-}
-
-.hero__body {
-  grid-column: 1 / span 6;
-  max-width: 38rem;
-  color: var(--ink-2);
-}
-
-.hero__lede {
-  font-family: var(--font-display);
-  font-size: var(--step-2);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-}
-
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.hero__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-5) 0 0;
-  font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-/* Readouts: the three headline numbers as an instrument cluster */
-
-.readouts {
-  grid-column: 8 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--ink);
-}
-
-.readout {
-  display: flex;
-  flex-direction: column;
-  padding: var(--space-5) var(--space-5) var(--space-5) 0;
-  border-bottom: 1px solid var(--rule);
-}
-
-.readout + .readout + .readout {
-  padding-left: var(--space-5);
-  padding-right: 0;
-  border-left: 1px solid var(--rule);
-}
-
-.readout--wide {
-  grid-column: 1 / -1;
-  padding-right: 0;
-}
-
-.readout p {
-  margin: 0;
-}
-
-.readout__value {
-  order: -1;
-  margin-bottom: var(--space-2) !important;
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-  font-variant-numeric: lining-nums tabular-nums;
-}
-
-.readout--wide .readout__value {
-  font-size: var(--step-4);
-  color: var(--signal);
-}
-
-.readout__label {
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-  line-height: 1.45;
-  margin-top: var(--space-1) !important;
-}
-
-.readout .meter,
-.readout .split {
-  margin-top: var(--space-4);
-}
-
-.readout__note {
-  margin-top: var(--space-3) !important;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-3);
-}
-
-/* Install split */
-
-.split {
-  margin: 0;
-}
-
-.split__bar {
-  display: flex;
-  gap: 2px;
-  height: 12px;
-}
-
-.split__segment {
-  flex-basis: 0;
-  min-width: 2px;
-  background: var(--ink);
-  transform-origin: left center;
-  transition: background-color var(--dur-fast) ease, transform 1s var(--ease-out);
-  transition-delay: 0ms, calc(var(--i) * 60ms);
-}
-
-.split__segment:first-child,
-.split__segment:hover {
-  background: var(--signal);
-}
-
-.split__caption {
-  margin-top: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--ink-3);
-}
-
-.reveal-ready [data-reveal]:not(.is-visible) .split__segment {
-  transform: scaleY(0);
-}
-
 @keyframes rise {
   from {
     transform: translateY(105%);
@@ -343,42 +223,29 @@
   }
 }
 
-@keyframes fall {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(250%);
-  }
-}
-
-@media (max-width: 1000px) {
-  .hero__body,
-  .readouts {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (max-width: 640px) {
-  .hero__hud {
-    flex-direction: column-reverse;
-    align-items: stretch;
+/* Short laptop screens: keep the buttons above the fold */
+@media (min-width: 901px) and (max-height: 760px) {
+  .hero__stage {
     gap: var(--space-5);
+    padding-bottom: var(--space-5);
   }
 
-  .frame {
-    width: 100%;
+  .hero__title {
+    font-size: min(17vw, 27vh);
   }
 
-  .readouts {
-    grid-template-columns: 1fr;
+  .frame__note {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .hero__grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .readout,
-  .readout + .readout + .readout {
-    padding-left: 0;
-    padding-right: 0;
-    border-left: 0;
+  .hero__side {
+    width: auto;
   }
 }
 

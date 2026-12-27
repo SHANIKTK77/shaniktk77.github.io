@@ -5,7 +5,7 @@ Humans should start with `README.md`; the design system is in `docs/DESIGN.md`.
 
 ## What this is
 
-Shadman Khan Khattak's personal portfolio: a single-page React site plus two static pages.
+Shadman Khan's (full name Shadman Khan Khattak) personal portfolio: a single-page React site plus two static pages.
 There is no backend, no auth, no database and no API calls. Everything shown comes from
 `src/data.js`, except the live frame numbers in the hero, which the WebGL scene measures
 on the visitor's device.
@@ -36,7 +36,7 @@ public/
   404.html              Static not-found page (served by GitHub Pages / Vercel)
   app-ads.txt           AdMob verification. Do not edit or remove.
 src/
-  data.js               ALL content: profile, stats, games, experience, education, skills
+  data.js               ALL content: profile, about, stats, company games, own apps, experience, iOS conversion, skills
   sections.js           Section ids, labels and numbers (drives nav + headings)
   App.js                Composes the page; imports global styles first
   styles/tokens.css     Design tokens (colors, type, space, motion, scene colors) + dark palette
@@ -57,8 +57,13 @@ e2e/site.spec.js        Playwright tests
 - **Content is real. Never invent it.** No placeholder text, made-up metrics, testimonials,
   clients or download counts. Every number on the page must trace back to `src/data.js`.
   If a design needs data that doesn't exist, leave the element out.
-- **Change content in `src/data.js`, not in components.** The headline and two intro
-  paragraphs in `components/Hero.js` are the only hand-written copy in components.
+- **Change content in `src/data.js`, not in components.** Section headings and
+  their one-line intros are the only hand-written copy in components.
+- **Keep company work and personal work apart.** `games` are company titles; `featuredApps` and
+  `moreApps` are published by the owner as SK_Tech. Don't show download counts or ratings for the
+  owner's own apps, don't add `tech` to an app unless the owner confirms it, and don't imply that
+  the iOS conversions are on the App Store today.
+- **A game that leaves Google Play loses its `playStore` URL**, and the page then says so.
 - **Use tokens.** Components read `var(--…)` from `styles/tokens.css`; don't hard-code colors,
   fonts or durations. A new color means a new token with both light and dark values.
 - **Keep the static pages in step.** `public/privacy-policy/index.html`,
@@ -76,7 +81,7 @@ e2e/site.spec.js        Playwright tests
   the numbers must still be true. Scene colors come from `--scene-*` tokens and must be hex.
 - **Accessibility is part of done.** Keep the skip link, landmark labels, visible focus,
   `aria-expanded` on the menu, text alternatives for every chart (see `Meter.js`,
-  `InstallSplit` in `Hero.js`, `Profiler` in `Experience.js`), `aria-hidden` on purely
+  `InstallSplit` in `Achievements.js`, `Profiler` in `Experience.js`), `aria-hidden` on purely
   duplicate or decorative layers (the canvas, the HUD, the game view), and the
   `prefers-reduced-motion` handling in `base.css` and `Scene.js`.
 - **Line endings are LF** (`.gitattributes`). On Windows, write files with `newline="\n"`.
@@ -101,8 +106,8 @@ e2e/site.spec.js        Playwright tests
 
 - The scene uses WebGL 1 lines, which are always 1px wide; on very high-DPR screens the
   ridgelines are hairlines by design. Headless test browsers render it with SwiftShader.
-- Game screenshots are 1280×720 JPEGs (90–270 kB). They're lazy-loaded with reserved space,
-  but aren't resized or converted to WebP/AVIF; CRA has no image pipeline.
-- The `theme-color` meta follows the system setting only, not the manual theme switch.
+- CRA has no image pipeline, so convert images to WebP before adding them: games 1280×720,
+  app screenshots 540px wide, app icons 256px (all from the Google Play listing).
+- The `theme-color` meta is always dark; it doesn't follow the manual theme switch.
 - `og:image` isn't set, so link previews have no picture.
 - `npm audit` reports advisories in Create React App's build tooling (dev-only; not shipped).

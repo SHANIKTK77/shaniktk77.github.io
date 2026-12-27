@@ -1,22 +1,43 @@
-import rider3D from "./Assets/Projects/Rider.jpg";
-import csm from "./Assets/Projects/csm.jpg";
-import kungFu from "./Assets/Projects/Kung FU.jpg";
-import pradoParking from "./Assets/Projects/prado.jpg";
-import mcr from "./Assets/Projects/MCR.jpg";
-import motoMax from "./Assets/Projects/motomax.jpg";
-import offroadJeep from "./Assets/Projects/offroadjeep.jpg";
-import gunGames from "./Assets/Projects/gungames.jpg";
-import bikeMaster from "./Assets/Projects/bikemaster.jpg";
-import crazyCar from "./Assets/Projects/crazycar.jpg";
-import carWash from "./Assets/Projects/carwash.jpg";
+import rider3D from "./Assets/Projects/Rider.webp";
+import csm from "./Assets/Projects/csm.webp";
+import kungFu from "./Assets/Projects/Kung FU.webp";
+import pradoParking from "./Assets/Projects/prado.webp";
+import mcr from "./Assets/Projects/MCR.webp";
+import motoMax from "./Assets/Projects/motomax.webp";
+import offroadJeep from "./Assets/Projects/offroadjeep.webp";
+import gunGames from "./Assets/Projects/gungames.webp";
+import bikeMaster from "./Assets/Projects/bikemaster.webp";
+import crazyCar from "./Assets/Projects/crazycar.webp";
+import carWash from "./Assets/Projects/carwash.webp";
+import miniQuestIcon from "./Assets/Apps/miniquest-icon.webp";
+import miniQuest1 from "./Assets/Apps/miniquest-1.webp";
+import miniQuest2 from "./Assets/Apps/miniquest-2.webp";
+import miniQuest3 from "./Assets/Apps/miniquest-3.webp";
+import purrfectIcon from "./Assets/Apps/purrfect-logic-icon.webp";
+import purrfect1 from "./Assets/Apps/purrfect-logic-1.webp";
+import purrfect2 from "./Assets/Apps/purrfect-logic-2.webp";
+import fileMasterIcon from "./Assets/Apps/filemaster-icon.webp";
+import fileMaster1 from "./Assets/Apps/filemaster-1.webp";
+import fileMaster2 from "./Assets/Apps/filemaster-2.webp";
+import kidsIcon from "./Assets/Apps/kids-learning-world-icon.webp";
+import kids1 from "./Assets/Apps/kids-learning-world-1.webp";
+import kids2 from "./Assets/Apps/kids-learning-world-2.webp";
+import expenseMateIcon from "./Assets/Apps/expensemate-icon.webp";
+import expenseMate1 from "./Assets/Apps/expensemate-1.webp";
+import expenseMate2 from "./Assets/Apps/expensemate-2.webp";
+import smartScannerIcon from "./Assets/Apps/smart-scanner-icon.webp";
+import smartCalcIcon from "./Assets/Apps/smartcalc-icon.webp";
+import smartGalleryIcon from "./Assets/Apps/smart-gallery-icon.webp";
+import screenRecorderIcon from "./Assets/Apps/screen-recorder-pro-icon.webp";
+import herDaysIcon from "./Assets/Apps/her-days-icon.webp";
 
 const playStore = (id) =>
   `https://play.google.com/store/apps/details?id=${id}&hl=en`;
 
 export const profile = {
-  name: "Shadman Khan Khattak",
-  role: "Senior Unity Developer",
-  focus: ["Performance optimization", "Cross-platform porting", "Multiplayer"],
+  name: "Shadman Khan",
+  roles: ["Senior Unity Game Developer", "Mobile Application Developer"],
+  tagline: "I make mobile games, and then I make them run well on cheap phones.",
   location: "Nowshera, Pakistan",
   timeZone: "Asia/Karachi",
   utcOffset: "UTC+5",
@@ -29,16 +50,36 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/shadman-khan-khattak-b6b834163/",
 };
 
+export const about = {
+  lede:
+    "I've spent more than five years building mobile games in Unity and C#, mostly racing, parking and action titles. Together, the games I've worked on have passed 325 million downloads on Google Play.",
+  areas: [
+    {
+      title: "Unity games",
+      text: "Gameplay, UI, multiplayer and release work in Unity and C#. A lot of my time goes into profiling: fewer draw calls, less memory and fewer ANRs, so a game survives on a 2 GB phone.",
+    },
+    {
+      title: "Android to iOS",
+      text: "I've converted multiple Unity Android games into iOS apps in professional production, from project settings and code signing to IPA builds tested on real iPhones and iPads.",
+    },
+    {
+      title: "My own apps",
+      text: "Under my own brand, SK_Tech, I independently build and publish Android apps. Ten are live on Google Play, including Unity games and Flutter apps.",
+    },
+  ],
+};
+
 // `before`/`after` are the same numbers as in the label, used to draw the comparison bars
 export const stats = [
   { value: "325M+", label: "Combined downloads on games I've worked on" },
   { value: "0.24%", label: "ANR rate, down from 0.45%", name: "ANR rate", before: 0.45, after: 0.24, unit: "%" },
   { value: "~5x", label: "Fewer draw calls (450 → 90)", name: "Draw calls", before: 450, after: 90, unit: "", note: "Best case. Most titles went from ~450 to ~200." },
-  { value: "5+", label: "Years making games" },
+  { value: "5+", label: "Years of professional game development", name: "Experience" },
+  { value: "<1%", label: "Crash rate, held across releases", name: "Crashes" },
 ];
 
-// Ordered by Google Play downloads. Add an `appStore` URL to any game to show an App Store link.
-// `personal` marks a game I built on my own
+// Company games, ordered by Google Play downloads. A game without a `playStore` URL is shown
+// as no longer listed.
 export const games = [
   {
     title: "Prado Car Parking",
@@ -112,7 +153,6 @@ export const games = [
     image: mcr,
     description: "Formerly Mini Car Rush.",
     platforms: ["Android", "iOS"],
-    playStore: playStore("com.tb.minicar.rush.racing.drivinggames"),
   },
   {
     title: "Bike Racing Master",
@@ -130,16 +170,116 @@ export const games = [
     platforms: ["Android"],
     playStore: playStore("com.car.wash.asmr.makeover.game"),
   },
+];
+
+// A game I built alone. Not on Google Play any more, so it has no link.
+export const soloProject = {
+  title: "Commando Shooting Stars",
+  genre: "FPS",
+  image: csm,
+  description:
+    "An original FPS I built solo from the ground up. I made the shooting, weapon upgrades and loot, plus the Firebase backend behind player data and live config.",
+  platforms: ["Android", "iOS"],
+};
+
+const appPage = (id) => `https://play.google.com/store/apps/details?id=${id}`;
+
+// My own apps, published as SK_Tech. `tint` is the color behind the screenshots, taken from
+// the app's own artwork. Artwork comes from each app's Google Play listing.
+export const featuredApps = [
   {
-    title: "Commando Shooting Stars",
-    genre: "FPS",
-    badge: "Personal project",
-    personal: true,
-    image: csm,
+    title: "MiniQuest – Mini Games",
+    category: "Puzzle",
+    tech: ["Unity"],
+    icon: miniQuestIcon,
+    shots: [miniQuest1, miniQuest2, miniQuest3],
+    tint: "#8051f3",
     description:
-      "My own personal project, built solo from the ground up. I made the shooting, weapon upgrades and loot, plus the Firebase backend behind player data and live config.",
-    platforms: ["Android", "iOS"],
-    playStore: playStore("com.fg.fps.commando.shooting.game.action.games"),
+      "An offline mini-game collection featuring eight games, including 2048, Sudoku and Word Search. Includes shared XP and coins, daily missions and 25 achievements.",
+    playStore: appPage("com.sktech.miniquest"),
+  },
+  {
+    title: "Purrfect Logic: Brain Puzzles",
+    category: "Puzzle",
+    tech: ["Unity"],
+    icon: purrfectIcon,
+    shots: [purrfect1, purrfect2],
+    tint: "#f2c48d",
+    description:
+      "A logic puzzle game where players place one cat per row, column and color region. Features 100 levels, hints and undo.",
+    playStore: appPage("com.SK_Tech.Purrfect_Logic"),
+  },
+  {
+    title: "FileMaster",
+    category: "Tools",
+    tech: ["Flutter", "Kotlin"],
+    icon: fileMasterIcon,
+    shots: [fileMaster1, fileMaster2],
+    tint: "#222b34",
+    description:
+      "An offline file manager with storage cleanup, ZIP, PDF and image tools, a private vault and nearby sharing.",
+    playStore: appPage("com.sk_tech.filemaster"),
+  },
+  {
+    title: "Kids Learning World: ABC & 123",
+    category: "Education",
+    tech: ["Flutter"],
+    icon: kidsIcon,
+    shots: [kids1, kids2],
+    tint: "#6a48f0",
+    description:
+      "An educational app for children aged 3–8. Includes letters, numbers, shapes, animals, 10 mini-games, English and Urdu, and parental controls.",
+    playStore: appPage("com.kidslearningworld.kids_learning_world"),
+  },
+  {
+    title: "ExpenseMate: Expense Tracker",
+    category: "Finance",
+    tech: ["Flutter"],
+    icon: expenseMateIcon,
+    shots: [expenseMate1, expenseMate2],
+    tint: "#123c32",
+    description:
+      "An offline expense manager with budgets, wallets, savings goals, and PDF and CSV reports.",
+    playStore: appPage("com.sktech.expensemate"),
+  },
+];
+
+// Categories are the ones on Google Play. Tech is left out until I've confirmed it here.
+export const moreApps = [
+  {
+    title: "Smart Scanner: Scan to PDF",
+    category: "Productivity",
+    icon: smartScannerIcon,
+    description: "Document scanner with OCR and PDF merge, split and compression.",
+    playStore: appPage("com.sk_tech.smart_scanner"),
+  },
+  {
+    title: "SmartCalc",
+    category: "Tools",
+    icon: smartCalcIcon,
+    description: "41 offline calculators and converters.",
+    playStore: appPage("com.sktech.smartcalc"),
+  },
+  {
+    title: "Smart Gallery",
+    category: "Photography",
+    icon: smartGalleryIcon,
+    description: "Photo and video gallery with albums and favorites.",
+    playStore: appPage("com.sktech.gallery.app"),
+  },
+  {
+    title: "Screen Recorder Pro",
+    category: "Tools",
+    icon: screenRecorderIcon,
+    description: "One-tap screen recording with audio options and a built-in player.",
+    playStore: appPage("com.sktech.recorderpro"),
+  },
+  {
+    title: "HER DAYS",
+    category: "Health & Fitness",
+    icon: herDaysIcon,
+    description: "Private period tracker with predictions, symptom logs and reminders.",
+    playStore: appPage("com.sk_tech.herdays"),
   },
 ];
 
@@ -194,6 +334,22 @@ export const experience = [
   },
 ];
 
+// Converting Unity Android games to iOS, in the order the work happens
+export const iosConversion = {
+  title: "Android to iOS conversion",
+  text: "I've converted multiple Unity Android games into iOS apps as part of my professional work, and handled each of these stages myself.",
+  steps: [
+    { title: "Unity configuration", text: "Setting the Unity project up to build for iOS." },
+    { title: "Xcode project", text: "Setting up the exported project in Xcode." },
+    { title: "Certificates and profiles", text: "Creating certificates and provisioning profiles." },
+    { title: "Code signing", text: "Signing the app for devices and distribution." },
+    { title: "IPA generation", text: "Archiving and exporting the installable build." },
+    { title: "Device testing", text: "Testing on physical iPhones and iPads." },
+  ],
+  throughout: ["SDK and plugin compatibility", "Build troubleshooting"],
+  note: "These were company releases, and the iOS versions are no longer listed on the App Store.",
+};
+
 // One-line summary shown under the Experience heading
 export const experienceIntro = "Five years in games, after a year running IoT systems.";
 
@@ -205,16 +361,41 @@ export const education = {
 
 export const skills = [
   {
-    group: "Engines and languages",
-    items: ["Unity (C#)", "Unreal Engine", "C++", "JavaScript", "Python"],
+    group: "Unity and C#",
+    items: [
+      "Unity",
+      "C#",
+      "Mobile game development",
+      "Multiplayer (Photon, PlayFab)",
+      "Playable ads (Unity Playworks)",
+    ],
   },
   {
-    group: "What I specialize in",
+    group: "Android",
+    items: ["Android app development", "Google Play release", "Android TV"],
+  },
+  {
+    group: "iOS and Xcode",
     items: [
-      "Performance optimization",
-      "Cross-platform porting",
-      "Multiplayer (Photon, PlayFab)",
-      "App Store and Play Store release",
+      "Android-to-iOS conversion",
+      "Xcode",
+      "Certificates and provisioning",
+      "Code signing",
+      "IPA generation",
+      "App Store release",
+      "tvOS",
+    ],
+  },
+  { group: "Flutter", items: ["Flutter development", "Dart"] },
+  { group: "Kotlin", items: ["Kotlin integration in Flutter apps"] },
+  {
+    group: "Performance",
+    items: [
+      "Draw-call reduction",
+      "Memory optimization",
+      "ANR reduction",
+      "Unity Profiler",
+      "Graphy",
     ],
   },
   {
@@ -222,18 +403,8 @@ export const skills = [
     items: ["Firebase", "AdMob", "Unity Ads", "AppLovin"],
   },
   {
-    group: "Platforms",
-    items: [
-      "Android",
-      "iOS",
-      "tvOS",
-      "Android TV",
-      "Playable ads (Unity Playworks)",
-    ],
-  },
-  {
-    group: "Tools",
-    items: ["Unity Profiler", "Graphy", "Xcode", "Git", "Bitbucket", "Agile"],
+    group: "Also in my toolkit",
+    items: ["Unreal Engine", "C++", "JavaScript", "Python", "Git", "Bitbucket", "Agile"],
   },
   {
     group: "AI in my workflow",

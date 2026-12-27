@@ -5,6 +5,14 @@
   background: var(--paper-3);
 }
 
+.shot--portrait {
+  aspect-ratio: 9 / 16;
+}
+
+.shot--portrait img {
+  object-position: top;
+}
+
 .shot img {
   width: 100%;
   height: 100%;

@@ -1,6 +1,6 @@
 import { render, screen, within, act, fireEvent } from "@testing-library/react";
 import App from "./App";
-import { games, profile, experience, skills } from "./data";
+import { games, soloProject, featuredApps, moreApps, profile, experience, skills } from "./data";
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -11,45 +11,83 @@ afterEach(() => {
 
 test("renders the intro and every section", () => {
   render(<App />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/run well on cheap phones/i);
-  ["Games I've worked on", "Experience", "Skills and tools", "Get in touch"].forEach((name) => {
+  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Shadman Khan");
+  profile.roles.forEach((role) => expect(screen.getByText(role)).toBeInTheDocument());
+  [
+    "About me",
+    "Professional experience",
+    "Games I've worked on",
+    "Technical expertise",
+    "Featured personal projects",
+    "More published applications",
+    "Achievements",
+    "Get in touch",
+  ].forEach((name) => {
     expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
   });
 });
 
-test("header links point at sections that exist", () => {
+test("every in-page link points at something that exist", () => {
   const { container } = render(<App />);
-  const nav = screen.getByRole("navigation", { name: "Sections" });
-  within(nav)
-    .getAllByRole("link")
-    .forEach((link) => {
-      const id = link.getAttribute("href").slice(1);
-      expect(container.querySelector(`#${id}`)).not.toBeNull();
-    });
+  container.querySelectorAll('a[href^="#"]').forEach((link) => {
+    const id = link.getAttribute("href").slice(1);
+    expect(container.querySelector(`#${id}`)).not.toBeNull();
+  });
 });
 
-test("lists every team game with its Google Play link, and the solo project separately", () => {
+test("lists every company game, linked only while it's on Google Play", () => {
   render(<App />);
-  const ledger = document.querySelector(".ledger");
+  const ledger = within(document.querySelector(".ledger__rows"));
 
-  games
-    .filter((g) => !g.personal)
-    .forEach((game) => {
-      const link = within(ledger).getByRole("link", { name: new RegExp(`^${escape(game.title)}`) });
-      expect(link).toHaveAttribute("href", game.playStore);
-      expect(link).toHaveAttribute("rel", "noreferrer");
-    });
+  games.forEach((game) => {
+    const name = new RegExp(`^${escape(game.title)}`);
+    expect(ledger.getByRole("heading", { name })).toBeInTheDocument();
+    if (game.playStore) {
+      expect(ledger.getByRole("link", { name })).toHaveAttribute("href", game.playStore);
+    } else {
+      expect(ledger.queryByRole("link", { name })).toBeNull();
+    }
+  });
+  expect(ledger.queryByText(soloProject.title)).toBeNull();
+});
 
-  const own = games.find((g) => g.personal);
-  const solo = screen.getByRole("article", { name: own.title });
-  expect(within(solo).getByRole("link", { name: /see it on google play/i })).toHaveAttribute("href", own.playStore);
-  expect(within(ledger).queryByText(own.title)).toBeNull();
+test("all ten SK_Tech apps link to their exact Google Play package", () => {
+  render(<App />);
+  const hrefs = (id) =>
+    [...document.querySelectorAll(`#${id} a[target="_blank"]`)].map((a) =>
+      new URL(a.href).searchParams.get("id")
+    );
+  // Package ids are case-sensitive
+  expect(hrefs("projects")).toEqual([
+    "com.sktech.miniquest",
+    "com.SK_Tech.Purrfect_Logic",
+    "com.sk_tech.filemaster",
+    "com.kidslearningworld.kids_learning_world",
+    "com.sktech.expensemate",
+  ]);
+  expect(hrefs("more-apps")).toEqual([
+    "com.sk_tech.smart_scanner",
+    "com.sktech.smartcalc",
+    "com.sktech.gallery.app",
+    "com.sktech.recorderpro",
+    "com.sk_tech.herdays",
+  ]);
+});
+
+test("featured apps show their tech; the others make no claim about theirs", () => {
+  render(<App />);
+  featuredApps.forEach((app) => {
+    const tech = within(screen.getByRole("article", { name: app.title })).getByRole("list", { name: "Built with" });
+    expect(within(tech).getAllByRole("listitem").map((li) => li.textContent)).toEqual(app.tech);
+  });
+  moreApps.forEach((app) => expect(app.tech).toBeUndefined());
+  expect(document.querySelector("#more-apps .apps")).not.toHaveTextContent(/unity|flutter|kotlin/i);
 });
 
 test("shows the headline numbers from the data", () => {
   render(<App />);
-  const panel = screen.getByRole("complementary", { name: "Key numbers" });
-  ["325M+", "0.24%", "~5x"].forEach((value) =>
+  const panel = document.querySelector("#achievements");
+  ["325M+", "0.24%", "~5x", "5+"].forEach((value) =>
     expect(within(panel).getAllByText(value).length).toBeGreaterThan(0)
   );
   expect(within(panel).getByText(/ANR rate went from 0.45% to 0.24%/)).toBeInTheDocument();
@@ -59,7 +97,7 @@ test("shows the headline numbers from the data", () => {
 test("shows all experience and skills", () => {
   render(<App />);
   experience.forEach((job) => expect(screen.getByRole("heading", { name: job.role })).toBeInTheDocument());
-  const spec = within(document.querySelector("#skills"));
+  const spec = within(document.querySelector("#expertise"));
   skills.forEach((group) => {
     expect(spec.getByText(group.group)).toBeInTheDocument();
     group.items.forEach((item) => expect(spec.getByText(item)).toBeInTheDocument());
@@ -122,10 +160,10 @@ test("Tab stays inside the open menu, and picking a link focuses that section", 
 
 test("theme switch flips the theme and remembers it", () => {
   render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Switch to dark theme" }));
-  expect(document.documentElement.dataset.theme).toBe("dark");
-  expect(localStorage.getItem("theme")).toBe("dark");
-  expect(screen.getByRole("button", { name: "Switch to light theme" })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Switch to light theme" }));
+  expect(document.documentElement.dataset.theme).toBe("light");
+  expect(localStorage.getItem("theme")).toBe("light");
+  expect(screen.getByRole("button", { name: "Switch to dark theme" })).toBeInTheDocument();
 });
 
 test("copy button copies the email address", async () => {

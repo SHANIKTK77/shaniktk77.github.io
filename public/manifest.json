@@ -1,6 +1,6 @@
 {
   "short_name": "Shadman Khan",
-  "name": "Shadman Khan Khattak, Senior Unity Developer",
+  "name": "Shadman Khan, Senior Unity Game Developer and Mobile Application Developer",
   "icons": [
     {
       "src": "favicon.png",
@@ -9,6 +9,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#f4f2ed",
-  "background_color": "#f4f2ed"
+  "theme_color": "#0c0d0f",
+  "background_color": "#0c0d0f"
 }

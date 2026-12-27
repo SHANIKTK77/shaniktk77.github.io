@@ -2,13 +2,13 @@ import { section } from "../sections";
 import SectionHead from "./SectionHead";
 import "./Skills.css";
 
-const { index, label } = section("skills");
+const { index, label } = section("expertise");
 
 export default function Skills({ skills }) {
   return (
-    <section className="section skills" id="skills" aria-labelledby="skills-title">
+    <section className="section skills" id="expertise" aria-labelledby="expertise-title">
       <div className="container">
-        <SectionHead index={index} label={label} id="skills-title" title="Skills and tools" />
+        <SectionHead index={index} label={label} id="expertise-title" title="Technical expertise" />
         <dl className="spec">
           {skills.map((group) => (
             <div className="spec__row" key={group.group} data-reveal>

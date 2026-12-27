@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#eeebe3" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0c0d0f" />
   <title>Privacy Policy | Sk_Tech</title>
   <meta name="description" content="The Privacy Policy for every Sk_Tech app, game, website, desktop program and digital service, current and future: what information may be processed, what stays on your device, advertising, analytics, permissions, payments, cookies, deletion, children&#39;s privacy, your rights and how to contact us." />
   <link rel="canonical" href="https://shadmankhan.vercel.app/privacy-policy" />
   <link rel="icon" href="/favicon.png" />
   <script>
     // Use the theme picked on the portfolio, if any
+    document.documentElement.dataset.theme = "dark";
     try {
-      var theme = localStorage.getItem("theme");
-      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

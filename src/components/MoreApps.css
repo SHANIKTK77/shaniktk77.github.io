@@ -1,0 +1,92 @@
+.apps {
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 5fr) minmax(0, 5fr) auto;
+  align-items: center;
+  column-gap: var(--space-5);
+  padding: var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--dur-fast) ease;
+}
+
+.app:hover {
+  background: var(--paper-2);
+}
+
+.app:focus-within {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+.app p {
+  margin: 0;
+}
+
+.app h3 {
+  font-size: var(--step-2);
+  line-height: 1.05;
+}
+
+.app__link {
+  text-decoration: none;
+}
+
+/* Stretched link: the whole row is the click target */
+.app__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.app__link:focus-visible {
+  outline: none;
+}
+
+.app__name p {
+  margin-top: var(--space-1);
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.app__text {
+  color: var(--ink-2);
+}
+
+.app__store {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-right: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  color: var(--ink-2);
+}
+
+.app__store svg {
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.app:hover .app__store {
+  color: var(--signal);
+}
+
+.app:hover .app__store svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 4rem minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+
+  .app__text,
+  .app__store {
+    grid-column: 2;
+  }
+}

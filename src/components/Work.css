@@ -231,12 +231,6 @@
   white-space: nowrap;
 }
 
-.game__extra {
-  position: relative;
-  z-index: 1;
-  font-size: 0.875rem;
-}
-
 .game__installs {
   display: grid;
   gap: var(--space-1);
@@ -287,84 +281,6 @@
   background: var(--signal);
 }
 
-/* Solo project: a full-width still with the details on an inverse plate */
-
-.solo {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  margin-top: clamp(4rem, 2rem + 8vw, 9rem);
-  margin-bottom: var(--space-8);
-}
-
-.solo__media {
-  grid-column: 1 / -1;
-  grid-row: 1;
-}
-
-.solo__media .shot {
-  aspect-ratio: 21 / 9;
-}
-
-.solo__body {
-  grid-column: 7 / -1;
-  grid-row: 1;
-  align-self: end;
-  margin: 0 var(--space-6) calc(var(--space-8) * -1) 0;
-  padding: clamp(1.5rem, 1rem + 2vw, 3rem);
-  background: var(--inverse);
-  color: var(--inverse-ink);
-}
-
-.solo__label {
-  color: var(--inverse-signal);
-}
-
-.solo h3 {
-  margin: var(--space-3) 0 var(--space-4);
-  font-size: var(--step-3);
-}
-
-.solo__text {
-  color: var(--inverse-ink-2);
-}
-
-.solo__facts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-7);
-  margin: var(--space-5) 0 var(--space-6);
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--inverse-rule);
-}
-
-.solo__facts dt {
-  color: var(--inverse-ink-2);
-}
-
-.solo .button--inverse {
-  border-color: var(--inverse-ink);
-  color: var(--inverse);
-}
-
-.solo .button--inverse::before {
-  background: var(--inverse-ink);
-  transform: none;
-}
-
-.solo .button--inverse:hover {
-  border-color: var(--inverse-signal);
-  color: var(--inverse);
-}
-
-.solo .button--inverse:hover::before {
-  background: var(--inverse-signal);
-}
-
-.solo :focus-visible {
-  outline-color: var(--inverse-signal);
-}
-
 /* Narrower screens: no game view; rows carry a thumbnail and their note */
 
 @media (max-width: 1000px) {
@@ -407,10 +323,6 @@
   .game__arrow {
     display: none;
   }
-
-  .solo__body {
-    grid-column: 4 / -1;
-  }
 }
 
 @media (max-width: 640px) {
@@ -434,18 +346,5 @@
   .game__installs {
     grid-column: 2;
     min-width: 5rem;
-  }
-
-  .solo {
-    display: block;
-    margin-bottom: 0;
-  }
-
-  .solo__media .shot {
-    aspect-ratio: 16 / 9;
-  }
-
-  .solo__body {
-    margin: 0;
   }
 }

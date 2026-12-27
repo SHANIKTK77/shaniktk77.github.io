@@ -3,17 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#eeebe3" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0c0d0f" />
   <title>Terms of Service | Sk_Tech</title>
   <meta name="description" content="The single Terms of Service for every app, game, website, software product and digital service published by Sk_Tech: licence and permitted use, your content, advertising, purchases and subscriptions, disclaimers, your consumer rights and how to contact us." />
   <link rel="canonical" href="https://shadmankhan.vercel.app/terms-of-service" />
   <link rel="icon" href="/favicon.png" />
   <script>
     // Use the theme picked on the portfolio, if any
+    document.documentElement.dataset.theme = "dark";
     try {
-      var theme = localStorage.getItem("theme");
-      if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light";
     } catch (e) {}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />

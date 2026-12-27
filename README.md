@@ -1,8 +1,9 @@
-# Shadman Khan Khattak — Portfolio
+# Shadman Khan — Portfolio
 
 My personal portfolio website, live at **[shaniktk77.github.io](https://shaniktk77.github.io)** and **[shadmankhan.vercel.app](https://shadmankhan.vercel.app)**.
 
-A single-page portfolio: who I am, the games I've worked on, my experience, my skills and my resume.
+A single-page portfolio: my experience and the company games I've worked on, the ten apps I publish
+as SK_Tech, my skills and my resume.
 Behind the intro runs a small real-time WebGL scene that shows its own frame rate and draw calls,
 and lowers its resolution if your device can't keep up.
 
@@ -12,7 +13,7 @@ and lowers its resolution if your device can't keep up.
 ## Built With
 
 - React 17 (Create React App), no runtime dependencies beyond React
-- Plain CSS with design tokens, light and dark themes (follows the system, with a switch)
+- Plain CSS with design tokens, dark by default with a light theme on a switch
 - Hand-written WebGL 1 shaders for the scene (no Three.js), one draw call
 - Google Fonts: Instrument Serif, Geist and Geist Mono
 - Jest + Testing Library for component tests, Playwright for browser tests
@@ -36,12 +37,11 @@ The app runs at [http://localhost:3000](http://localhost:3000) and reloads as yo
 
 | What | Where |
 | --- | --- |
-| Profile, stats, games, experience, education, skills | `src/data.js` |
-| App Store link for a game | add an `appStore` URL to that game in `src/data.js` |
-| Personal project shown on its own below the games | the game marked `personal: true` in `src/data.js` |
+| Profile, about, stats, games, own apps, experience, education, skills | `src/data.js` |
+| Game no longer on Google Play | remove its `playStore` URL in `src/data.js` |
 | Game screenshots | `src/Assets/Projects/` |
+| App icons and screenshots | `src/Assets/Apps/` |
 | Resume PDF | `src/Assets/Resume.pdf` |
-| Intro paragraphs | `src/components/Hero.js` |
 | Section order and nav labels | `src/sections.js` |
 | Colors, fonts, spacing | `src/styles/tokens.css` (also copy color changes into `public/privacy-policy/index.html`, `public/terms-of-service/index.html` and `public/404.html`) |
 | A section's layout | `src/components/<Section>.js` and its `.css` |

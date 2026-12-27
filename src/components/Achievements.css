@@ -1,0 +1,128 @@
+/* Readouts: the headline numbers as an instrument cluster */
+
+.readouts {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  border-top: 1px solid var(--ink);
+}
+
+.readout {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.readout:not(.readout--wide) {
+  padding-left: var(--space-5);
+  border-left: 1px solid var(--rule);
+}
+
+.readout--wide {
+  grid-row: span 2;
+  padding-right: var(--space-7);
+}
+
+.readout p {
+  margin: 0;
+}
+
+.readout__value {
+  order: -1;
+  margin-bottom: var(--space-2) !important;
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.readout--wide .readout__value {
+  font-size: var(--step-5);
+  color: var(--signal);
+}
+
+.readout__label {
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  line-height: 1.45;
+  margin-top: var(--space-1) !important;
+}
+
+.readout .meter,
+.readout .split {
+  margin-top: var(--space-4);
+}
+
+.readout__note {
+  margin-top: var(--space-3) !important;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+/* Install split */
+
+.split {
+  margin: 0;
+}
+
+.split__bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+}
+
+.split__segment {
+  flex-basis: 0;
+  min-width: 2px;
+  background: var(--ink);
+  transform-origin: left center;
+  transition: background-color var(--dur-fast) ease, transform 1s var(--ease-out);
+  transition-delay: 0ms, calc(var(--i) * 60ms);
+}
+
+.split__segment:first-child,
+.split__segment:hover {
+  background: var(--signal);
+}
+
+.split__caption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.reveal-ready [data-reveal]:not(.is-visible) .split__segment {
+  transform: scaleY(0);
+}
+
+@media (max-width: 1000px) {
+  .readouts {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .readout--wide {
+    grid-row: auto;
+    grid-column: 1 / -1;
+    padding-right: 0;
+  }
+
+  .readout--wide + .readout,
+  .readout--wide + .readout + .readout + .readout {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .readouts {
+    grid-template-columns: 1fr;
+  }
+
+  .readout:not(.readout--wide) {
+    padding-inline: 0;
+    border-left: 0;
+  }
+}

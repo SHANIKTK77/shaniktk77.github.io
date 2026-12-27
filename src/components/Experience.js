@@ -103,7 +103,40 @@ function Entry({ period, title, place, children }) {
   );
 }
 
-export default function Experience({ experience, education, intro }) {
+// The stages are a real sequence, so they're numbered; the work that runs alongside all of
+// them sits on a bar spanning the lot
+function IosConversion({ title, text, steps, throughout, note }) {
+  return (
+    <div className="port" data-reveal>
+      <div className="port__intro">
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <p className="port__note">{note}</p>
+      </div>
+      <div className="port__stages">
+        <ol className="port__steps">
+          {steps.map((step, i) => (
+            <li key={step.title}>
+              <span className="port__index" aria-hidden="true">
+                {i + 1}
+              </span>
+              <h4>{step.title}</h4>
+              <p>{step.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="port__throughout">
+          <span className="label">Throughout</span>
+          {throughout.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default function Experience({ experience, education, intro, iosConversion }) {
   const items = [
     ...experience.map((job) => ({ title: job.role, place: job.company, period: job.period })),
     { title: education.degree, place: education.school, period: education.period },
@@ -112,7 +145,7 @@ export default function Experience({ experience, education, intro }) {
   return (
     <section className="section experience" id="experience" aria-labelledby="experience-title">
       <div className="container">
-        <SectionHead index={index} label={label} id="experience-title" title="Experience">
+        <SectionHead index={index} label={label} id="experience-title" title="Professional experience">
           <p>{intro}</p>
         </SectionHead>
 
@@ -140,6 +173,8 @@ export default function Experience({ experience, education, intro }) {
           ))}
           <Entry period={education.period} title={education.degree} place={education.school} />
         </ol>
+
+        <IosConversion {...iosConversion} />
       </div>
     </section>
   );

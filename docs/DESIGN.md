@@ -8,8 +8,8 @@ on the visitor's device, and shows its own frame numbers while it does.
 
 - **Cinematic:** a full-screen procedural terrain (ridgelines either side of a road, a nod
   to the racing titles) lit by a single sodium-orange light that follows the pointer.
-  Oversized serif headlines rise out of masks over it.
-- **Experimental:** the games are a list of oversized titles beside a sticky "game view";
+  The name, set oversized, rises out of masks over it.
+- **Experimental:** the company games are a list of oversized titles beside a sticky "game view";
   the career is a profiler capture; skills read like a line of credits; the page closes on
   the name set as wide as the screen.
 - **Engineering:** the hero HUD reports the scene's real fps, frame time, draw calls (1),
@@ -27,9 +27,9 @@ Principles:
 3. **Plates over a scene.** The WebGL scene is fixed behind the page. The hero and contact
    are windows onto it; every other section is an opaque paper plate that slides over it.
    The scene only renders while one of those windows is on screen.
-4. **Motion with a job.** Headline words rise once on load; headings wipe in; bars grow to
+4. **Motion with a job.** The name rises once on load; headings wipe in; bars grow to
    their value; the game view cross-fades to the active row. The only loops are the
-   scene, two status blinkers and the scroll cue. Everything stops under
+   scene, and two status blinkers. Everything stops under
    `prefers-reduced-motion`, and the scene draws a single still frame.
 5. **Engine in-jokes, used once each.** Corner ticks on the game view; the profiler; a
    broken screenshot (and the 404 page) gets Unity's magenta missing-texture checkerboard.
@@ -49,10 +49,9 @@ Principles:
 | `--missing` / `--missing-dark` | `#ff00ff` / `#000` | same | Missing-texture checkerboard only |
 | `--inverse*` | dark plate | light plate | Solo project panel |
 
-Theme resolution: system preference by default; `html[data-theme]` overrides it once the
-visitor uses the switch (stored in `localStorage.theme`, applied before paint by
-`public/index.html`). The scene watches `data-theme` and the system setting and re-reads
-its colors.
+Theme resolution: dark by default, whatever the system asks for. `html[data-theme]` is set before
+paint by `public/index.html` from `localStorage.theme`, which the switch writes. The scene
+watches `data-theme` and re-reads its colors.
 
 ### Type
 
@@ -64,7 +63,7 @@ its colors.
 
 Scale: `--step--2` (11px HUD) → `--step--1` (13px labels) → `--step-0` (17px body) →
 `--step-1..5`, fluid with `clamp()`. `--step-4` (section titles) tops out at 112px,
-`--step-5` ("Get in touch") at 176px. The hero headline uses its own clamp with a 48px floor.
+`--step-5` ("Get in touch") at 176px. The name in the hero uses its own clamp (48–240px).
 
 ### Space and layout
 
@@ -72,14 +71,13 @@ Scale: `--step--2` (11px HUD) → `--step--1` (13px labels) → `--step-0` (17px
 90rem with a fluid gutter (`--gutter`, 16–48px). 12-column grid: section titles take 8
 columns and intros 4; the games ledger splits 6 (game view) / 6 (list).
 
-Breakpoints (max-width): **1100** (highlights go to 2 columns), **1000** (game view goes;
-rows get thumbnails; hero brief stacks), **900** (two-column layouts stack), **760**
-(desktop nav becomes the Menu sheet), **640** (rows become thumbnail-over-text; HUD goes
+Breakpoints (max-width): **1100** (highlights go to 2 columns; desktop nav becomes the Menu sheet), **1000** (game view goes;
+rows get thumbnails; achievements regroup), **900** (two-column layouts stack), **700** (own apps go to one column), **640** (rows become thumbnail-over-text; HUD goes
 full width; highlights single column), **480**, **360**.
 
 ### Shape and motion
 
-Square corners (`--radius: 0`), hairline borders, no shadows. Buttons fill with a left-to-right
+Square corners (`--radius: 0`), hairline borders, no shadows. App icons keep Google Play's rounded shape. Buttons fill with a left-to-right
 wipe. Easing `--ease-out` (expo-ish) for entrances; `--dur-fast` 160ms (hover), `--dur`
 360ms (UI), `--dur-slow` 1100ms (reveals).
 
@@ -110,13 +108,17 @@ computes fog, lighting and centre-line dashes. The fragment shader only mixes tw
 | Component | Notes |
 | --- | --- |
 | `Scene` | Fixed canvas + horizon glow; owns the renderer, theme/pointer/scroll/visibility wiring |
-| `Header` | Fixed; transparent over the hero, scrim plate once scrolled; numbered mono nav; CSS scroll-progress line (`animation-timeline`); full-screen menu under 760px |
-| `SectionHead` | "01 / 04 ——— Work" index line, oversized wiped-in h2, optional intro |
-| `Hero` | Meta bar with live local time; word-masked headline; scroll cue; live render HUD (`FrameReadout`); then the brief (intro, actions, key-number cluster) |
+| `Header` | Fixed; transparent over the hero, scrim plate once scrolled; numbered mono nav; CSS scroll-progress line (`animation-timeline`); full-screen menu under 1100px |
+| `SectionHead` | "01 / 07 ——— About" index line, oversized wiped-in h2, optional intro |
+| `Hero` | Meta bar with live local time; the name; roles, tagline and actions; two key facts; live render HUD (`FrameReadout`) |
+| `About` | Serif lede beside the three kinds of work: Unity games, Android to iOS, own apps |
 | `Meter` | Before/after bars on a shared scale, with a hidden sentence for screen readers |
-| `Work` | Sticky `GameView` (aria-hidden duplicate) + oversized title rows. The active row is the hovered/focused one or the one crossing mid-screen. Solo project as a 21:9 still with an inverse plate |
-| `Shot` | 16:9 screenshot, reserved size, blur-to-sharp "texture streaming" load, missing-texture fallback |
-| `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers |
+| `Work` | Company games, part of the Experience section. Sticky `GameView` (aria-hidden duplicate) + oversized title rows. The active row is the hovered/focused one or the one crossing mid-screen. Delisted games have no link |
+| `Projects` | The five featured SK_Tech apps. Real phone screens on a stage in the app's own color (`tint` in `data.js`), cropped at the stage's lower edge and lifted on hover. The first leads at full width |
+| `MoreApps` | The other five as icon rows, then `SoloProject`: a delisted game, its still beside an inverse plate |
+| `Achievements` | Downloads with the install split, then ANR, draw calls, years and crash rate |
+| `Shot` | 16:9 screenshot (9:16 with `portrait`), reserved size, blur-to-sharp "texture streaming" load, missing-texture fallback |
+| `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers, then the iOS conversion stages in order |
 | `Skills` | Spec sheet: mono group + count, display-face items separated by slashes |
 | `Contact` | Full-height finale over the scene; huge email, copy button, details plate |
 | `Footer` | The name set edge to edge, then the legal bar |

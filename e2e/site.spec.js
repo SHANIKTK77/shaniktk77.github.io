@@ -1,6 +1,6 @@
 const { test, expect } = require("@playwright/test");
 
-const WIDTHS = [320, 344, 360, 375, 768, 1024, 1440, 1920];
+const WIDTHS = [320, 344, 360, 375, 768, 1024, 1101, 1440, 1920];
 
 // Collect console errors and failed same-origin requests for every page a test opens
 let problems = [];
@@ -20,19 +20,22 @@ test.afterEach(async () => {
 
 test("home page renders every section with no console errors", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("run well on cheap phones");
-  for (const name of ["Games I've worked on", "Experience", "Skills and tools", "Get in touch"]) {
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shadman Khan");
+  for (const name of ["About me", "Professional experience", "Games I've worked on", "Technical expertise", "Featured personal projects", "More published applications", "Achievements", "Get in touch"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
 });
 
-test("all game screenshots load", async ({ page }) => {
+test("all screenshots and app icons load", async ({ page, isMobile }) => {
   await page.goto("/");
   // Wide screens show the screenshots in the game view, narrow ones in each row; either
-  // way the 10 team games plus the solo project are on screen
-  const images = page.locator(".shot img:visible");
+  // way the 10 company games plus the solo project are on screen. The featured apps add 11
+  // phone screens (10 on narrow screens, which drop MiniQuest's third)
+  await expect(page.locator(".app-icon")).toHaveCount(10);
+  await expect(page.locator(".shot:not(.shot--portrait) img:visible")).toHaveCount(11);
+  await expect(page.locator(".shot--portrait img:visible")).toHaveCount(isMobile ? 10 : 11);
+  const images = page.locator(".shot img:visible, .app-icon");
   const count = await images.count();
-  expect(count).toBe(11);
   for (let i = 0; i < count; i++) {
     const img = images.nth(i);
     await img.scrollIntoViewIfNeeded();
@@ -55,10 +58,11 @@ test("no horizontal overflow at any width", async ({ page }) => {
 test("section navigation scrolls to each section", async ({ page, isMobile }) => {
   test.skip(isMobile, "Desktop nav is hidden on phones; the menu test covers it");
   await page.goto("/");
-  for (const name of ["Work", "Experience", "Skills", "Contact"]) {
+  for (const name of ["About", "Experience", "Expertise", "Projects", "More apps", "Achievements", "Contact"]) {
     await page.getByRole("navigation", { name: "Sections", exact: true }).getByRole("link", { name }).click();
-    await expect(page).toHaveURL(new RegExp(`#${name.toLowerCase()}$`));
-    await expect(page.locator(`#${name.toLowerCase()}`)).toBeInViewport();
+    const id = name.toLowerCase().replace(" ", "-");
+    await expect(page).toHaveURL(new RegExp(`#${id}$`));
+    await expect(page.locator(`#${id}`)).toBeInViewport();
   }
 });
 
@@ -76,17 +80,21 @@ test("mobile menu navigates and closes", async ({ page, isMobile }) => {
 });
 
 test("theme choice persists across reloads and onto the privacy page", async ({ page }) => {
+  // Dark is the default even when the system asks for light
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
-  await page.getByRole("button", { name: "Switch to dark theme" }).click();
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  await page.goto("/");
   expect(await bg()).toBe("rgb(12, 13, 15)");
-
-  await page.reload();
-  expect(await bg()).toBe("rgb(12, 13, 15)");
-
   await page.goto("/privacy-policy/");
   expect(await bg()).toBe("rgb(12, 13, 15)");
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  expect(await bg()).toBe("rgb(238, 235, 227)");
+  await page.reload();
+  expect(await bg()).toBe("rgb(238, 235, 227)");
+  await page.goto("/privacy-policy/");
+  expect(await bg()).toBe("rgb(238, 235, 227)");
 });
 
 test("keyboard: skip link moves focus to the content", async ({ page, isMobile }) => {
@@ -156,8 +164,10 @@ test("the profiler draws one bar per role", async ({ page }) => {
 
 test("full-page screenshots", async ({ page }, testInfo) => {
   for (const scheme of ["light", "dark"]) {
-    await page.emulateMedia({ colorScheme: scheme, reducedMotion: "reduce" });
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
+    await page.evaluate((theme) => localStorage.setItem("theme", theme), scheme);
+    await page.reload();
     await page.evaluate(async () => {
       document.querySelectorAll("[data-reveal]").forEach((el) => el.classList.add("is-visible"));
       document.querySelectorAll("img").forEach((img) => (img.loading = "eager"));

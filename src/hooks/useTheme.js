@@ -1,37 +1,19 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 
 const STORAGE_KEY = "theme";
 
-function systemTheme() {
-  return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
 function storedTheme() {
   try {
-    const value = localStorage.getItem(STORAGE_KEY);
-    return value === "light" || value === "dark" ? value : null;
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
   } catch {
-    return null;
+    return "dark";
   }
 }
 
-// Light or dark. Follows the system setting until the visitor picks one, then remembers it.
-// public/index.html applies the stored choice before first paint so there's no flash.
+// Dark unless the visitor has picked light. public/index.html applies the same choice before
+// first paint so there's no flash.
 export default function useTheme() {
-  const [theme, setTheme] = useState(() => storedTheme() || systemTheme());
-
-  // Keep following the system while the visitor hasn't chosen
-  useEffect(() => {
-    if (!window.matchMedia) return undefined;
-    const query = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = () => {
-      if (!storedTheme()) setTheme(query.matches ? "dark" : "light");
-    };
-    query.addEventListener?.("change", onChange);
-    return () => query.removeEventListener?.("change", onChange);
-  }, []);
+  const [theme, setTheme] = useState(storedTheme);
 
   const toggle = useCallback(() => {
     setTheme((current) => {

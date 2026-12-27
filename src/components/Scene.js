@@ -43,11 +43,9 @@ export default function Scene() {
     applyColors();
     setReady(true);
 
-    // Theme switch (data-theme) or a system change
+    // Theme switch (data-theme)
     const themeObserver = new MutationObserver(applyColors);
     themeObserver.observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-    const scheme = window.matchMedia?.("(prefers-color-scheme: dark)");
-    scheme?.addEventListener?.("change", applyColors);
 
     const onPointer = (e) => {
       if (e.pointerType === "touch") return;
@@ -92,7 +90,6 @@ export default function Scene() {
     return () => {
       io?.disconnect();
       themeObserver.disconnect();
-      scheme?.removeEventListener?.("change", applyColors);
       window.removeEventListener("pointermove", onPointer);
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("scroll", onScroll);
