@@ -36,7 +36,7 @@ public/
   404.html              Static not-found page (served by GitHub Pages / Vercel)
   app-ads.txt           AdMob verification. Do not edit or remove.
 src/
-  data.js               ALL content: profile, about, stats, company games, own apps, experience, iOS conversion, skills
+  data.js               ALL content: profile, about, stats, company games, iOS conversions, own apps, experience, skills
   sections.js           Section ids, labels and numbers (drives nav + headings)
   App.js                Composes the page; imports global styles first
   styles/tokens.css     Design tokens (colors, type, space, motion, scene colors) + dark palette
@@ -59,10 +59,12 @@ e2e/site.spec.js        Playwright tests
   If a design needs data that doesn't exist, leave the element out.
 - **Change content in `src/data.js`, not in components.** Section headings and
   their one-line intros are the only hand-written copy in components.
-- **Keep company work and personal work apart.** `games` are company titles; `featuredApps` and
+- **Keep company work and personal work apart.** `games` and `iosConversion.games` are company titles; `featuredApps` and
   `moreApps` are published by the owner as SK_Tech. Don't show download counts or ratings for the
-  owner's own apps, don't add `tech` to an app unless the owner confirms it, and don't imply that
-  the iOS conversions are on the App Store today.
+  owner's own apps, don't add `tech` to an app unless the owner confirms it, and don't claim
+  ownership of the iOS conversions: they're Terafort's games, on Terafort's App Store account.
+- **One link per store listing.** Google Play packages and App Store ids are the unique keys; a test
+  fails if a listing is linked twice.
 - **A game that leaves Google Play loses its `playStore` URL**, and the page then says so.
 - **Use tokens.** Components read `var(--…)` from `styles/tokens.css`; don't hard-code colors,
   fonts or durations. A new color means a new token with both light and dark values.
@@ -107,7 +109,8 @@ e2e/site.spec.js        Playwright tests
 - The scene uses WebGL 1 lines, which are always 1px wide; on very high-DPR screens the
   ridgelines are hairlines by design. Headless test browsers render it with SwiftShader.
 - CRA has no image pipeline, so convert images to WebP before adding them: games 1280×720,
-  app screenshots 540px wide, app icons 256px (all from the Google Play listing).
+  app screenshots 540px wide, app icons 256px (from the Google Play listing). iOS conversions (`src/Assets/iOS/`) use App Store artwork:
+  one 1280px wide shot, or three 400px portrait ones.
 - The `theme-color` meta is always dark; it doesn't follow the manual theme switch.
 - `og:image` isn't set, so link previews have no picture.
 - `npm audit` reports advisories in Create React App's build tooling (dev-only; not shipped).

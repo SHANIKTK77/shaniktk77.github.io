@@ -30,6 +30,36 @@ import smartCalcIcon from "./Assets/Apps/smartcalc-icon.webp";
 import smartGalleryIcon from "./Assets/Apps/smart-gallery-icon.webp";
 import screenRecorderIcon from "./Assets/Apps/screen-recorder-pro-icon.webp";
 import herDaysIcon from "./Assets/Apps/her-days-icon.webp";
+import goKartIcon from "./Assets/iOS/go-kart-racing-icon.webp";
+import goKart1 from "./Assets/iOS/go-kart-racing-1.webp";
+import gymKingIcon from "./Assets/iOS/gym-king-icon.webp";
+import gymKing1 from "./Assets/iOS/gym-king-1.webp";
+import riderIosIcon from "./Assets/iOS/rider-3d-icon.webp";
+import riderIos1 from "./Assets/iOS/rider-3d-1.webp";
+import boxingIcon from "./Assets/iOS/boxing-league-icon.webp";
+import boxing1 from "./Assets/iOS/boxing-league-1.webp";
+import arrowsIcon from "./Assets/iOS/arrows-defense-icon.webp";
+import arrows1 from "./Assets/iOS/arrows-defense-1.webp";
+import arrows2 from "./Assets/iOS/arrows-defense-2.webp";
+import arrows3 from "./Assets/iOS/arrows-defense-3.webp";
+import bikeDriftIcon from "./Assets/iOS/bike-drift-master-icon.webp";
+import bikeDrift1 from "./Assets/iOS/bike-drift-master-1.webp";
+import bikeDrift2 from "./Assets/iOS/bike-drift-master-2.webp";
+import bikeDrift3 from "./Assets/iOS/bike-drift-master-3.webp";
+import jigsawIcon from "./Assets/iOS/jigsaw-snap-icon.webp";
+import jigsaw1 from "./Assets/iOS/jigsaw-snap-1.webp";
+import jigsaw2 from "./Assets/iOS/jigsaw-snap-2.webp";
+import jigsaw3 from "./Assets/iOS/jigsaw-snap-3.webp";
+import dirtyCarWashIcon from "./Assets/iOS/dirty-car-wash-icon.webp";
+import dirtyCarWash1 from "./Assets/iOS/dirty-car-wash-1.webp";
+import dirtyCarWash2 from "./Assets/iOS/dirty-car-wash-2.webp";
+import dirtyCarWash3 from "./Assets/iOS/dirty-car-wash-3.webp";
+import drivingProIcon from "./Assets/iOS/driving-pro-icon.webp";
+import drivingPro1 from "./Assets/iOS/driving-pro-1.webp";
+import stackShootIcon from "./Assets/iOS/stack-shoot-icon.webp";
+import stackShoot1 from "./Assets/iOS/stack-shoot-1.webp";
+import stackShoot2 from "./Assets/iOS/stack-shoot-2.webp";
+import stackShoot3 from "./Assets/iOS/stack-shoot-3.webp";
 
 const playStore = (id) =>
   `https://play.google.com/store/apps/details?id=${id}&hl=en`;
@@ -60,7 +90,7 @@ export const about = {
     },
     {
       title: "Android to iOS",
-      text: "I've converted multiple Unity Android games into iOS apps in professional production, from project settings and code signing to IPA builds tested on real iPhones and iPads.",
+      text: "I've converted ten Unity Android games into iOS apps in professional production, from project settings and code signing to IPA builds tested on real iPhones and iPads.",
     },
     {
       title: "My own apps",
@@ -76,6 +106,8 @@ export const stats = [
   { value: "~5x", label: "Fewer draw calls (450 → 90)", name: "Draw calls", before: 450, after: 90, unit: "", note: "Best case. Most titles went from ~450 to ~200." },
   { value: "5+", label: "Years of professional game development", name: "Experience" },
   { value: "<1%", label: "Crash rate, held across releases", name: "Crashes" },
+  { value: "10", label: "Professional Android-to-iOS game conversions", name: "iOS conversions" },
+  { value: "10", label: "Independently published applications, as SK_Tech", name: "Own apps" },
 ];
 
 // Company games, ordered by Google Play downloads. A game without a `playStore` URL is shown
@@ -167,7 +199,7 @@ export const games = [
     genre: "Simulation",
     badge: "100K+ downloads",
     image: carWash,
-    platforms: ["Android"],
+    platforms: ["Android", "iOS"],
     playStore: playStore("com.car.wash.asmr.makeover.game"),
   },
 ];
@@ -310,7 +342,7 @@ export const experience = [
       },
       {
         title: "Porting across platforms",
-        text: "Ported several Android titles to iOS end to end, from platform bugs and code signing to App Store release, and build for tvOS and Android TV too.",
+        text: "Converted ten Android games to iOS end to end, from Unity and Xcode setup, certificates and code signing to device testing and production-ready builds. I also build for tvOS and Android TV.",
       },
       {
         title: "Multiplayer",
@@ -339,10 +371,17 @@ export const experience = [
   },
 ];
 
-// Converting Unity Android games to iOS, in the order the work happens
+const appStore = (path) => `https://apps.apple.com/us/app/${path}`;
+
+// Unity Android games converted to iOS at Terafort. `steps` are in the order the work happens.
+// Names, platforms and artwork come from each game's App Store listing (publisher: Terafort US LLC).
+// A game with a `tint` has portrait screens, which stand on that color; the rest have one wide shot.
 export const iosConversion = {
-  title: "Android to iOS conversion",
-  text: "I've converted multiple Unity Android games into iOS apps as part of my professional work, and handled each of these stages myself.",
+  title: "Android to iOS Game Conversions",
+  text: "Professional Unity game porting, iOS integration, build configuration, and deployment experience.",
+  count: "10",
+  achievement: "Professional Android-to-iOS Game Conversions",
+  scope: "At Terafort, I handled the complete conversion workflow for all ten games below, through to production-ready iOS builds.",
   steps: [
     { title: "Unity configuration", text: "Setting the Unity project up to build for iOS." },
     { title: "Xcode project", text: "Setting up the exported project in Xcode." },
@@ -351,8 +390,105 @@ export const iosConversion = {
     { title: "IPA generation", text: "Archiving and exporting the installable build." },
     { title: "Device testing", text: "Testing on physical iPhones and iPads." },
   ],
-  throughout: ["SDK and plugin compatibility", "Build troubleshooting"],
-  note: "These were company releases, and the iOS versions are no longer listed on the App Store.",
+  throughout: ["SDK and plugin compatibility", "Build troubleshooting", "Performance optimization"],
+  games: [
+    {
+      title: "Go Kart Racing: Drive Car Game",
+      platforms: ["iOS", "macOS", "tvOS"],
+      icon: goKartIcon,
+      shots: [goKart1],
+      description:
+        "Kart racing on zigzag tracks, online or offline.",
+      appStore: appStore("go-kart-racing-drive-car-game/id6444520977"),
+    },
+    {
+      title: "Gym King: Idle Clicker Game",
+      platforms: ["iOS"],
+      icon: gymKingIcon,
+      shots: [gymKing1],
+      description:
+        "An idle clicker where a rookie trains, fights and grows into a muscle champion.",
+      appStore: appStore("gym-king-idle-clicker-game/id6476402868"),
+    },
+    {
+      title: "Rider 3D Racing Bike Games",
+      platforms: ["iOS"],
+      icon: riderIosIcon,
+      shots: [riderIos1],
+      description:
+        "Highway bike racing through traffic, with AI multiplayer, police chase and boss modes.",
+      appStore: appStore("rider-3d-racing-bike-games/id6670393024"),
+    },
+    {
+      title: "Boxing League Idle Clicker Sim",
+      platforms: ["iOS"],
+      icon: boxingIcon,
+      shots: [boxing1],
+      description:
+        "Train a rookie boxer, then fight up the ranks through ring battles and slap challenges.",
+      appStore: appStore("boxing-league-idle-clicker-sim/id6754969501"),
+    },
+    {
+      title: "Arrows Defense: Puzzle Game",
+      platforms: ["iOS"],
+      icon: arrowsIcon,
+      shots: [arrows1, arrows2, arrows3],
+      tint: "#2b3a67",
+      description:
+        "Clear directional arrows in the right order to hold off the enemies closing in on a castle.",
+      appStore: appStore("arrows-defense-puzzle-game/id6755181219"),
+    },
+    {
+      title: "Bike Drift Master Racing Games",
+      platforms: ["iOS"],
+      icon: bikeDriftIcon,
+      shots: [bikeDrift1, bikeDrift2, bikeDrift3],
+      tint: "#3f6f9f",
+      description:
+        "Bike and car drifting on the highway, with police in pursuit.",
+      appStore: appStore("bike-drift-master-racing-games/id6758295111"),
+    },
+    {
+      title: "Jigsaw Snap Solitaire Puzzle",
+      platforms: ["iOS", "macOS", "tvOS"],
+      icon: jigsawIcon,
+      shots: [jigsaw1, jigsaw2, jigsaw3],
+      tint: "#f5b81c",
+      description:
+        "Part jigsaw, part solitaire: swipe and snap picture cards together to complete an image.",
+      appStore: appStore("jigsaw-snap-solitaire-puzzle/id6764258648"),
+    },
+    {
+      title: "Dirty Car Wash ASMR Game",
+      platforms: ["iOS"],
+      icon: dirtyCarWashIcon,
+      shots: [dirtyCarWash1, dirtyCarWash2, dirtyCarWash3],
+      tint: "#6b4a34",
+      description:
+        "Wash, repair and restore cars while building up a garage business.",
+      appStore: appStore("dirty-car-wash-asmr-game/id6791472815"),
+    },
+    {
+      title: "Driving Pro: Car Parking Game",
+      platforms: ["iOS", "macOS"],
+      icon: drivingProIcon,
+      shots: [drivingPro1],
+      description:
+        "Driving and parking across 660 levels, plus a free-roam open world and 39 cars.",
+      appStore: appStore("driving-pro-car-parking-game/id6791947020"),
+    },
+    {
+      title: "Stack Shoot ASMR: Blast Puzzle",
+      platforms: ["iOS", "macOS"],
+      icon: stackShootIcon,
+      shots: [stackShoot1, stackShoot2, stackShoot3],
+      tint: "#1565c0",
+      description:
+        "Aim a cannon and bring down physics-driven stacks of cans, jars and crates.",
+      appStore: appStore("stack-shoot-asmr-blast-puzzle/id6800670952"),
+    },
+  ],
+  note: "These applications were professionally converted from Android to iOS as part of my work at Terafort. The App Store listings are maintained under the publisher's developer account.",
 };
 
 // One-line summary shown under the Experience heading
@@ -371,6 +507,9 @@ export const skills = [
       "Unity",
       "C#",
       "Mobile game development",
+      "Gameplay systems",
+      "Game architecture",
+      "Game optimization",
       "Multiplayer (Photon, PlayFab)",
       "Playable ads (Unity Playworks)",
     ],
@@ -384,14 +523,18 @@ export const skills = [
     items: [
       "Android-to-iOS conversion",
       "Xcode",
-      "Certificates and provisioning",
+      "iOS build configuration",
+      "Certificates and provisioning profiles",
       "Code signing",
       "IPA generation",
+      "iOS SDK integration",
+      "Physical device testing",
+      "Build troubleshooting",
       "App Store release",
       "tvOS",
     ],
   },
-  { group: "Flutter", items: ["Flutter development", "Dart"] },
+  { group: "Flutter", items: ["Flutter development", "Dart", "Cross-platform development"] },
   { group: "Kotlin", items: ["Kotlin integration in Flutter apps"] },
   {
     group: "Performance",
@@ -399,6 +542,8 @@ export const skills = [
       "Draw-call reduction",
       "Memory optimization",
       "ANR reduction",
+      "Performance profiling",
+      "Build optimization",
       "Unity Profiler",
       "Graphy",
     ],

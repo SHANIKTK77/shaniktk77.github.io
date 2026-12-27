@@ -19,7 +19,7 @@
 }
 
 .readout--wide {
-  grid-row: span 2;
+  grid-row: span 3;
   padding-right: var(--space-7);
 }
 
@@ -110,7 +110,8 @@
   }
 
   .readout--wide + .readout,
-  .readout--wide + .readout + .readout + .readout {
+  .readout--wide + .readout + .readout + .readout,
+  .readout--wide + .readout + .readout + .readout + .readout + .readout {
     padding-left: 0;
     border-left: 0;
   }

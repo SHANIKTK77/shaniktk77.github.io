@@ -116,9 +116,11 @@ computes fog, lighting and centre-line dashes. The fragment shader only mixes tw
 | `Work` | Company games, part of the Experience section. Sticky `GameView` (aria-hidden duplicate) + oversized title rows. The active row is the hovered/focused one or the one crossing mid-screen. Delisted games have no link |
 | `Projects` | The five featured SK_Tech apps. Real phone screens on a stage in the app's own color (`tint` in `data.js`), cropped at the stage's lower edge and lifted on hover. The first leads at full width |
 | `MoreApps` | The other five as icon rows, then `SoloProject`: a delisted game, its still beside an inverse plate |
-| `Achievements` | Downloads with the install split, then ANR, draw calls, years and crash rate |
+| `Achievements` | Downloads with the install split, then ANR, draw calls, years, crash rate, iOS conversions and own apps |
 | `Shot` | 16:9 screenshot (9:16 with `portrait`), reserved size, blur-to-sharp "texture streaming" load, missing-texture fallback |
-| `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers, then the iOS conversion stages in order |
+| `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers |
+| `IosConversion` | Closes the `Work` section: the conversion stages in order, then the ten Terafort games on the App Store as `ProjectCard`s two to a row |
+| `ProjectCard` | Screens on a stage, icon, title, text and one store button. Portrait screens stand on the app's `tint`; a card without one shows a single wide shot |
 | `Skills` | Spec sheet: mono group + count, display-face items separated by slashes |
 | `Contact` | Full-height finale over the scene; huge email, copy button, details plate |
 | `Footer` | The name set edge to edge, then the legal bar |

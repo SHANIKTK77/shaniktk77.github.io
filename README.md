@@ -2,7 +2,7 @@
 
 My personal portfolio website, live at **[shaniktk77.github.io](https://shaniktk77.github.io)** and **[shadmankhan.vercel.app](https://shadmankhan.vercel.app)**.
 
-A single-page portfolio: my experience and the company games I've worked on, the ten apps I publish
+A single-page portfolio: my experience and the company games I've worked on, ten Android-to-iOS game conversions, the ten apps I publish
 as SK_Tech, my skills and my resume.
 Behind the intro runs a small real-time WebGL scene that shows its own frame rate and draw calls,
 and lowers its resolution if your device can't keep up.
@@ -37,10 +37,11 @@ The app runs at [http://localhost:3000](http://localhost:3000) and reloads as yo
 
 | What | Where |
 | --- | --- |
-| Profile, about, stats, games, own apps, experience, education, skills | `src/data.js` |
+| Profile, about, stats, games, iOS conversions, own apps, experience, education, skills | `src/data.js` |
 | Game no longer on Google Play | remove its `playStore` URL in `src/data.js` |
 | Game screenshots | `src/Assets/Projects/` |
 | App icons and screenshots | `src/Assets/Apps/` |
+| iOS conversion icons and screenshots | `src/Assets/iOS/` |
 | Resume PDF | `src/Assets/Resume.pdf` |
 | Section order and nav labels | `src/sections.js` |
 | Colors, fonts, spacing | `src/styles/tokens.css` (also copy color changes into `public/privacy-policy/index.html`, `public/terms-of-service/index.html` and `public/404.html`) |

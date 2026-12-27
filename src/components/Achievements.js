@@ -46,7 +46,7 @@ export default function Achievements({ stats, games }) {
     <section className="section" id="achievements" aria-labelledby="achievements-title">
       <div className="container">
         <SectionHead index={index} label={label} id="achievements-title" title="Achievements">
-          <p>Measured on the games I've worked on professionally.</p>
+          <p>From the games I've worked on professionally, and the apps I publish myself.</p>
         </SectionHead>
 
         <div className="readouts" data-reveal>

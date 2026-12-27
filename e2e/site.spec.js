@@ -10,7 +10,10 @@ test.beforeEach(async ({ page }) => {
   page.on("console", (msg) => msg.type() === "error" && problems.push(msg.text()));
   page.on("pageerror", (err) => problems.push(err.message));
   page.on("requestfailed", (req) => {
-    if (req.url().startsWith("http://localhost")) problems.push(`Request failed: ${req.url()}`);
+    // Leaving a page cancels the images still loading on it, which isn't a failure
+    const { errorText } = req.failure();
+    if (errorText === "net::ERR_ABORTED") return;
+    if (req.url().startsWith("http://localhost")) problems.push(`Request failed: ${req.url()} ${errorText}`);
   });
 });
 
@@ -21,19 +24,22 @@ test.afterEach(async () => {
 test("home page renders every section with no console errors", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Shadman Khan");
-  for (const name of ["About me", "Professional experience", "Games I've worked on", "Technical expertise", "Featured personal projects", "More published applications", "Achievements", "Get in touch"]) {
+  for (const name of ["About me", "Professional experience", "Games I've worked on", "Technical expertise", "Independent Development & Published Applications", "More published applications", "Achievements", "Get in touch"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
 });
 
 test("all screenshots and app icons load", async ({ page, isMobile }) => {
+  // Without the reveals, or scrolling to each image waits for its animation to finish
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   // Wide screens show the screenshots in the game view, narrow ones in each row; either
   // way the 10 company games plus the solo project are on screen. The featured apps add 11
-  // phone screens (10 on narrow screens, which drop MiniQuest's third)
-  await expect(page.locator(".app-icon")).toHaveCount(10);
-  await expect(page.locator(".shot:not(.shot--portrait) img:visible")).toHaveCount(11);
-  await expect(page.locator(".shot--portrait img:visible")).toHaveCount(isMobile ? 10 : 11);
+  // phone screens (10 on narrow screens, which drop MiniQuest's third). The ten iOS
+  // conversions add 5 wide screenshots and 5 sets of 3 phone screens
+  await expect(page.locator(".app-icon")).toHaveCount(20);
+  await expect(page.locator(".shot:not(.shot--portrait) img:visible")).toHaveCount(16);
+  await expect(page.locator(".shot--portrait img:visible")).toHaveCount(isMobile ? 25 : 26);
   const images = page.locator(".shot img:visible, .app-icon");
   const count = await images.count();
   for (let i = 0; i < count; i++) {

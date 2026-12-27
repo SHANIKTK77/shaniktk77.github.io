@@ -4,6 +4,7 @@ import { section } from "../sections";
 import SectionHead from "./SectionHead";
 import Shot from "./Shot";
 import Icon from "./Icon";
+import IosConversion from "./IosConversion";
 import "./Work.css";
 
 // Part of the Experience section, so it shares its number
@@ -119,7 +120,7 @@ function GameView({ games, active }) {
   );
 }
 
-export default function Work({ games }) {
+export default function Work({ games, iosConversion }) {
   const [active, setActive] = useState(0);
   // Stable callbacks per row so their observers aren't recreated on every render
   const activators = useRef([]);
@@ -131,7 +132,8 @@ export default function Work({ games }) {
         <SectionHead index={index} label="Company games" id="work-title" title="Games I've worked on">
           <p>
             Released by the companies I've worked for, not by me. Where a part was mine, I've
-            noted it. Titles link to Google Play; iOS versions are no longer on the App Store.
+            noted it. Titles link to Google Play. The iOS conversions on the App Store today
+            are listed below; other iOS versions are no longer there.
           </p>
         </SectionHead>
 
@@ -149,6 +151,8 @@ export default function Work({ games }) {
             ))}
           </ol>
         </div>
+
+        <IosConversion {...iosConversion} />
       </div>
     </section>
   );

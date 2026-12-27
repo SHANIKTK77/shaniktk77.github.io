@@ -6,121 +6,49 @@
   gap: clamp(3rem, 2rem + 3vw, 5rem) var(--space-6);
 }
 
-.project {
-  display: flex;
-  flex-direction: column;
-}
-
-.project__stage {
-  display: flex;
-  justify-content: center;
-  gap: 5%;
-  aspect-ratio: 4 / 3;
-  padding: 7% 8% 0;
-  overflow: hidden;
-  background: var(--tint);
-}
-
-.project__shot {
-  flex: 0 1 44%;
-  transition: transform 700ms var(--ease-out);
-  transition-delay: calc(var(--i) * 50ms);
-}
-
-/* Every other screen hangs lower, so the pair doesn't read as one flat strip */
-.project__shot:nth-child(even) {
-  margin-top: 9%;
-}
-
-.project:hover .project__shot,
-.project:focus-within .project__shot {
-  transform: translateY(-4%);
-}
-
-.project__body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding-top: var(--space-5);
-}
-
-.project__head {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.project h3 {
-  font-size: var(--step-2);
-  line-height: 1.05;
-}
-
-.project__category {
-  margin: var(--space-1) 0 0;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
-}
-
-.project__text {
-  max-width: 38rem;
-  margin: var(--space-4) 0 var(--space-5);
-  color: var(--ink-2);
-}
-
-.project__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  margin-top: auto;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--rule);
-}
-
 @media (min-width: 701px) {
-  .project:first-child {
+  .projects .project:first-child {
     grid-column: 1 / -1;
   }
 
-  .project:first-child .project__stage {
+  .projects .project:first-child .project__stage {
     gap: 3%;
     aspect-ratio: 16 / 9;
     padding-inline: 4%;
   }
 
-  .project:first-child .project__shot {
+  .projects .project:first-child .project__shot {
     flex-basis: 32%;
   }
 }
 
 @media (min-width: 901px) {
-  .project:first-child {
+  .projects .project:first-child {
     display: grid;
     grid-template-columns: 7fr 5fr;
     column-gap: var(--space-7);
   }
 
-  .project:first-child .project__body {
+  .projects .project:first-child .project__body {
     justify-content: center;
     padding-top: 0;
   }
 
-  .project:first-child h3 {
+  .projects .project:first-child .project__title {
     font-size: var(--step-3);
   }
 
-  .project:first-child .app-icon {
+  .projects .project:first-child .app-icon {
     width: 6rem;
     height: 6rem;
   }
 
-  .project:first-child .project__text {
+  .projects .project:first-child .project__text {
     font-size: var(--step-1);
     line-height: 1.5;
   }
 
-  .project:first-child .project__foot {
+  .projects .project:first-child .project__foot {
     margin-top: 0;
   }
 }
@@ -131,7 +59,7 @@
   }
 
   /* Two screens are enough at this size; a third would be too small to read */
-  .project__shot:nth-child(3) {
+  .projects .project__shot:nth-child(3) {
     display: none;
   }
 }

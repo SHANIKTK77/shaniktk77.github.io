@@ -1,6 +1,6 @@
 import { render, screen, within, act, fireEvent } from "@testing-library/react";
 import App from "./App";
-import { games, soloProject, featuredApps, moreApps, profile, experience, skills } from "./data";
+import { games, soloProject, featuredApps, moreApps, iosConversion, profile, experience, skills } from "./data";
 
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
@@ -18,7 +18,7 @@ test("renders the intro and every section", () => {
     "Professional experience",
     "Games I've worked on",
     "Technical expertise",
-    "Featured personal projects",
+    "Independent Development & Published Applications",
     "More published applications",
     "Achievements",
     "Get in touch",
@@ -72,6 +72,35 @@ test("all ten SK_Tech apps link to their exact Google Play package", () => {
     "com.sktech.recorderpro",
     "com.sk_tech.herdays",
   ]);
+});
+
+test("all ten iOS conversions link to their exact App Store id", () => {
+  render(<App />);
+  const cards = within(document.querySelector(".port__games"));
+  const ids = iosConversion.games.map((game) => {
+    const link = cards.getByRole("link", { name: new RegExp(escape(game.title)) });
+    expect(link).toHaveAttribute("href", game.appStore);
+    return link.href.match(/\/id(\d+)$/)[1];
+  });
+  expect(ids).toEqual([
+    "6444520977",
+    "6476402868",
+    "6670393024",
+    "6754969501",
+    "6755181219",
+    "6758295111",
+    "6764258648",
+    "6791472815",
+    "6791947020",
+    "6800670952",
+  ]);
+});
+
+test("no store listing is linked twice", () => {
+  render(<App />);
+  const urls = [...document.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]')].map((a) => a.href);
+  expect(urls).toHaveLength(29);
+  expect(new Set(urls).size).toBe(urls.length);
 });
 
 test("every SK_Tech app shows its tech", () => {

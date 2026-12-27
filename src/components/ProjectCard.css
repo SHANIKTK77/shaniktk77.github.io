@@ -1,0 +1,101 @@
+.project {
+  display: flex;
+  flex-direction: column;
+}
+
+.project__stage {
+  display: flex;
+  justify-content: center;
+  gap: 5%;
+  aspect-ratio: 4 / 3;
+  padding: 7% 8% 0;
+  overflow: hidden;
+  background: var(--tint);
+}
+
+.project__shot {
+  flex: 0 1 44%;
+  transition: transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i) * 50ms);
+}
+
+/* Every other screen hangs lower, so the pair doesn't read as one flat strip */
+.project__shot:nth-child(even) {
+  margin-top: 9%;
+}
+
+.project:hover .project__shot,
+.project:focus-within .project__shot {
+  transform: translateY(-4%);
+}
+
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding-top: var(--space-5);
+}
+
+.project__head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+/* Set in full, since the title is an h3 or an h4 depending on where the card sits */
+.project__title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.project__category {
+  margin: var(--space-1) 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+.project__text {
+  max-width: 38rem;
+  margin: var(--space-4) 0 var(--space-5);
+  color: var(--ink-2);
+}
+
+.project__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+/* Company games: every stage has the same shape, whether its screens are wide or tall */
+.port__games .project__stage {
+  gap: 4%;
+  aspect-ratio: 13 / 6;
+  padding: 5% 8% 0;
+}
+
+.port__games .project__shot {
+  flex-basis: 30%;
+}
+
+.port__games .project__stage--wide {
+  padding: 0;
+}
+
+.port__games .project__stage--wide .project__shot {
+  flex-basis: 100%;
+  /* It fills the stage, so the hover lift would show a gap under it */
+  transform: none;
+}
+
+.project__stage--wide .shot {
+  aspect-ratio: auto;
+  height: 100%;
+}

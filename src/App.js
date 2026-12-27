@@ -45,13 +45,8 @@ function App() {
       <main id="main" tabIndex="-1">
         <Hero profile={profile} stats={stats} resume={resume} resumeName={RESUME_NAME} />
         <About about={about} />
-        <Experience
-          experience={experience}
-          education={education}
-          intro={experienceIntro}
-          iosConversion={iosConversion}
-        />
-        <Work games={games} />
+        <Experience experience={experience} education={education} intro={experienceIntro} />
+        <Work games={games} iosConversion={iosConversion} />
         <Skills skills={skills} />
         <Projects apps={featuredApps} />
         <MoreApps apps={moreApps} solo={soloProject} />
