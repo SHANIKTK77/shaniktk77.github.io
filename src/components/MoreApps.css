@@ -47,8 +47,15 @@
   outline: none;
 }
 
-.app__name p {
-  margin-top: var(--space-1);
+.app__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.app__meta p {
   font-size: 0.9375rem;
   color: var(--ink-3);
 }

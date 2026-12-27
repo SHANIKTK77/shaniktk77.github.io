@@ -74,14 +74,13 @@ test("all ten SK_Tech apps link to their exact Google Play package", () => {
   ]);
 });
 
-test("featured apps show their tech; the others make no claim about theirs", () => {
+test("every SK_Tech app shows its tech", () => {
   render(<App />);
-  featuredApps.forEach((app) => {
-    const tech = within(screen.getByRole("article", { name: app.title })).getByRole("list", { name: "Built with" });
-    expect(within(tech).getAllByRole("listitem").map((li) => li.textContent)).toEqual(app.tech);
-  });
-  moreApps.forEach((app) => expect(app.tech).toBeUndefined());
-  expect(document.querySelector("#more-apps .apps")).not.toHaveTextContent(/unity|flutter|kotlin/i);
+  const shown = [...document.querySelectorAll(".tech")].map((list) =>
+    [...list.children].map((li) => li.textContent)
+  );
+  expect(shown).toEqual([...featuredApps, ...moreApps].map((app) => app.tech));
+  moreApps.forEach((app) => expect(app.tech).toEqual(["Flutter"]));
 });
 
 test("shows the headline numbers from the data", () => {

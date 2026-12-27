@@ -3,6 +3,7 @@ import SectionHead from "./SectionHead";
 import AppIcon from "./AppIcon";
 import Shot from "./Shot";
 import Icon from "./Icon";
+import TechList from "./TechList";
 import "./Projects.css";
 
 const { index, label } = section("projects");
@@ -28,11 +29,7 @@ function Project({ app, titleId }) {
         </div>
         <p className="project__text">{app.description}</p>
         <div className="project__foot">
-          <ul className="project__tech" aria-label="Built with">
-            {app.tech.map((t) => (
-              <li key={t}>{t}</li>
-            ))}
-          </ul>
+          <TechList items={app.tech} />
           <a className="button" href={app.playStore} target="_blank" rel="noreferrer">
             Google Play
             <span className="visually-hidden">: {app.title} (opens in a new tab)</span>

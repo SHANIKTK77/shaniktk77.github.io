@@ -244,11 +244,12 @@ export const featuredApps = [
   },
 ];
 
-// Categories are the ones on Google Play. Tech is left out until I've confirmed it here.
+// Categories are the ones on Google Play.
 export const moreApps = [
   {
     title: "Smart Scanner: Scan to PDF",
     category: "Productivity",
+    tech: ["Flutter"],
     icon: smartScannerIcon,
     description: "Document scanner with OCR and PDF merge, split and compression.",
     playStore: appPage("com.sk_tech.smart_scanner"),
@@ -256,6 +257,7 @@ export const moreApps = [
   {
     title: "SmartCalc",
     category: "Tools",
+    tech: ["Flutter"],
     icon: smartCalcIcon,
     description: "41 offline calculators and converters.",
     playStore: appPage("com.sktech.smartcalc"),
@@ -263,6 +265,7 @@ export const moreApps = [
   {
     title: "Smart Gallery",
     category: "Photography",
+    tech: ["Flutter"],
     icon: smartGalleryIcon,
     description: "Photo and video gallery with albums and favorites.",
     playStore: appPage("com.sktech.gallery.app"),
@@ -270,6 +273,7 @@ export const moreApps = [
   {
     title: "Screen Recorder Pro",
     category: "Tools",
+    tech: ["Flutter"],
     icon: screenRecorderIcon,
     description: "One-tap screen recording with audio options and a built-in player.",
     playStore: appPage("com.sktech.recorderpro"),
@@ -277,6 +281,7 @@ export const moreApps = [
   {
     title: "HER DAYS",
     category: "Health & Fitness",
+    tech: ["Flutter"],
     icon: herDaysIcon,
     description: "Private period tracker with predictions, symptom logs and reminders.",
     playStore: appPage("com.sk_tech.herdays"),

@@ -3,6 +3,7 @@ import SectionHead from "./SectionHead";
 import AppIcon from "./AppIcon";
 import SoloProject from "./SoloProject";
 import Icon from "./Icon";
+import TechList from "./TechList";
 import "./MoreApps.css";
 
 const { index, label } = section("more-apps");
@@ -25,7 +26,10 @@ export default function MoreApps({ apps, solo }) {
                     <span className="visually-hidden"> on Google Play (opens in a new tab)</span>
                   </a>
                 </h3>
-                <p>{app.category}</p>
+                <div className="app__meta">
+                  <p>{app.category}</p>
+                  <TechList items={app.tech} />
+                </div>
               </div>
               <p className="app__text">{app.description}</p>
               <span className="app__store" aria-hidden="true">
