@@ -1,4 +1,5 @@
 import ProjectCard from "./ProjectCard";
+import Platforms from "./Platforms";
 import "./IosConversion.css";
 
 // The stages are a real sequence, so they're numbered; the work that runs alongside all of
@@ -7,12 +8,16 @@ export default function IosConversion({ title, text, count, achievement, scope, 
   return (
     <div className="port">
       <div className="port__intro" data-reveal>
-        <h3>{title}</h3>
-        <p>{text}</p>
-        <p className="port__achievement">
-          <span className="port__count">{count}</span> {achievement}
-        </p>
-        <p>{scope}</p>
+        <div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+        <div>
+          <p className="port__achievement">
+            <span className="port__count">{count}</span> <span>{achievement}</span>
+          </p>
+          <p>{scope}</p>
+        </div>
       </div>
       <div className="port__stages" data-reveal>
         <ol className="port__steps">
@@ -40,7 +45,12 @@ export default function IosConversion({ title, text, count, achievement, scope, 
             key={game.title}
             titleId={`conversion-${i}`}
             heading="h4"
-            meta={game.platforms.join(", ") + (game.android ? ` · Android, ${game.android.badge} downloads` : "")}
+            meta={
+              <>
+                <Platforms items={game.platforms} />
+                {game.android && <span>Android, {game.android.badge} downloads</span>}
+              </>
+            }
             links={[
               { store: "App Store", href: game.appStore },
               ...(game.android?.playStore ? [{ store: "Google Play", href: game.android.playStore }] : []),

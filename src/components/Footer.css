@@ -1,38 +1,54 @@
 .site-footer {
   background: var(--paper);
-  border-top: 1px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.04em;
+  border-top: 1px solid var(--rule);
+  overflow: hidden;
+  font-size: var(--step--1);
   color: var(--ink-3);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-direction: column-reverse;
 }
 
 .site-footer p {
   margin: 0;
 }
 
-/* Sized in vw so the name spans the page at every width */
+/* The name closes the page the way a title card does. Sized in vw so it spans every width,
+   and set down into the page's edge. */
 .site-footer__name {
-  padding-top: var(--space-6);
-  font-family: var(--font-display);
-  font-size: min(17vw, 15.5rem);
-  line-height: 0.9;
-  letter-spacing: -0.04em;
-  color: var(--ink);
+  margin-bottom: -0.16em !important;
+  font-size: min(10.4vw, 9.4rem);
+  font-weight: 800;
+  font-stretch: 125%;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--surface-2);
   white-space: nowrap;
 }
 
 .site-footer__bar {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
-  padding-block: var(--space-6) var(--space-7);
-  margin-top: var(--space-5);
-  border-top: 1px solid var(--rule);
+  padding-block: var(--space-6);
 }
 
 .site-footer nav {
   display: flex;
-  gap: var(--space-5);
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+}
+
+.site-footer nav a {
+  padding-block: var(--space-3);
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.site-footer nav a:hover {
+  color: var(--signal);
 }

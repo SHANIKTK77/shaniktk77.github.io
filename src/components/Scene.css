@@ -1,5 +1,5 @@
 /* The fixed backdrop. Sections with a paper background cover it; the hero and contact
-   leave it showing. Without WebGL the horizon glow is all there is, which is fine. */
+   leave it showing. Without WebGL the plain backdrop is all there is, which is fine. */
 
 .scene {
   position: fixed;
@@ -9,12 +9,13 @@
   background: var(--paper);
 }
 
+/* The copy sits on the left, so the scene is dimmed there */
 .scene__horizon {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(60% 38% at 50% 46%, var(--signal-soft), transparent 70%),
-    linear-gradient(to bottom, transparent 55%, var(--paper) 100%);
+    linear-gradient(to right, var(--paper) 0, transparent 60%),
+    linear-gradient(to bottom, var(--paper) 0, transparent 40%, transparent 70%, var(--paper) 100%);
 }
 
 .scene__canvas {
@@ -23,9 +24,16 @@
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 2.4s var(--ease-out);
+  transition: opacity 1.2s var(--ease-out);
 }
 
 .scene.is-ready .scene__canvas {
   opacity: 1;
+}
+
+/* On narrow screens the copy runs the full width, so the lines drop back behind it */
+@media (max-width: 900px) {
+  .scene.is-ready .scene__canvas {
+    opacity: 0.55;
+  }
 }

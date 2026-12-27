@@ -15,7 +15,7 @@ and lowers its resolution if your device can't keep up.
 - React 17 (Create React App), no runtime dependencies beyond React
 - Plain CSS with design tokens, dark by default with a light theme on a switch
 - Hand-written WebGL 1 shaders for the scene (no Three.js), one draw call
-- Google Fonts: Instrument Serif, Geist and Geist Mono
+- Google Fonts: Archivo (variable width and weight)
 - Jest + Testing Library for component tests, Playwright for browser tests
 - GitHub Pages and Vercel
 

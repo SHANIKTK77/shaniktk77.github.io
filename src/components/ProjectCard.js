@@ -24,7 +24,7 @@ export default function ProjectCard({ app, titleId, meta, links, heading: Headin
             <Heading className="project__title" id={titleId}>
               {app.title}
             </Heading>
-            <p className="project__category">{meta}</p>
+            <div className="project__category">{meta}</div>
           </div>
         </div>
         <p className="project__text">{app.description}</p>

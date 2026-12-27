@@ -1,53 +1,49 @@
 # Design system
 
-## Direction: "Live Render"
+## Direction: "Billboards on the road"
 
-The site belongs to a game developer whose distinguishing skill is making games run well
-on cheap phones. So the page doesn't show a picture of a rendered world; it renders one,
-on the visitor's device, and shows its own frame numbers while it does.
+The site belongs to a game developer, so the games are the loudest thing on it. Everything
+else is near-black, white and quiet, and gets out of the way of the screenshots. Roughly 70%
+dark gaming portfolio, 20% premium minimal, 10% futuristic detail.
 
-- **Cinematic:** a full-screen procedural terrain (ridgelines either side of a road, a nod
-  to the racing titles) lit by a single sodium-orange light that follows the pointer.
-  The name, set oversized, rises out of masks over it.
-- **Experimental:** the company games are a list of oversized titles beside a sticky "game view";
-  the career is a profiler capture; skills read like a line of credits; the page closes on
-  the name set as wide as the screen.
-- **Engineering:** the hero HUD reports the scene's real fps, frame time, draw calls (1),
-  vertex count, render size and resolution scale. The renderer lowers its own resolution
-  when frames run long, which is the owner's day job, shown rather than claimed.
+The one bold move is the hero: a road through a procedural landscape, rendered live on the
+visitor's device, with the most-played games standing beside it as billboards. The rest of
+the page is disciplined around it.
 
 Principles:
 
-1. **Every graphic is real.** The HUD numbers are measured by the renderer. The install
-   split, meters, install bars and profiler are computed from `src/data.js`. Each data
-   graphic has a text alternative. Nothing decorative pretends to be data.
-2. **One accent, used for signal.** Sodium orange (`--signal`) marks the light, the current
-   thing (active row, current role, section number) and the "after" value. Everything
-   else is ink on paper.
-3. **Plates over a scene.** The WebGL scene is fixed behind the page. The hero and contact
-   are windows onto it; every other section is an opaque paper plate that slides over it.
-   The scene only renders while one of those windows is on screen.
-4. **Motion with a job.** The name rises once on load; headings wipe in; bars grow to
-   their value; the game view cross-fades to the active row. The only loops are the
-   scene, and two status blinkers. Everything stops under
-   `prefers-reduced-motion`, and the scene draws a single still frame.
-5. **Engine in-jokes, used once each.** Corner ticks on the game view; the profiler; a
-   broken screenshot (and the 404 page) gets Unity's magenta missing-texture checkerboard.
+1. **The artwork is the color.** The palette is neutral charcoal so that thirteen very
+   different screenshots can share a page. App stages use the app's own `tint`, dimmed.
+2. **One accent, used for signal.** Electric green (`--signal`) marks the main action, the
+   current thing (active section, current role) and the headline number. In a grid of games it
+   appears only on hover.
+3. **Every graphic is real.** The HUD numbers are measured by the renderer. The install
+   split, meters, install bars and profiler are computed from `src/data.js`. Each data graphic
+   has a text alternative. No skill percentages.
+4. **Plates, not piles of cards.** Related facts share one plate split by 1px dividers
+   (expertise, achievements, highlights, contact). Separate cards are for separate products.
+5. **Plates over a scene.** The WebGL scene is fixed behind the page. The hero and contact are
+   windows onto it; every other section is opaque, alternating `--paper` and `--paper-2`
+   (`.section--alt`). The scene only renders while one of those windows is on screen.
+6. **Motion with a job.** The name rises and the billboards settle once on load; sections fade
+   up once; bars grow to their value; screenshots zoom 3.5% on hover. The scene is the only
+   loop. Hover effects sit behind `(hover: hover)`, and everything stops under
+   `prefers-reduced-motion`.
 
 ## Tokens (`src/styles/tokens.css`)
 
 ### Color
 
-| Token | Light ("plate") | Dark ("night render") | Use |
+| Token | Dark (default) | Light | Use |
 | --- | --- | --- | --- |
-| `--paper` / `-2` / `-3` | `#eeebe3` / `#e5e1d6` / `#d9d4c7` | `#0c0d0f` / `#14161a` / `#1e2126` | Page, hover wash, tracks |
-| `--ink` / `-2` / `-3` | `#121314` / `#45474b` / `#5f6267` | `#ecebe6` / `#b2b4b8` / `#8a8e94` | Text; `-3` is ≥4.5:1 on paper |
-| `--rule` / `--rule-strong` | `#d2cdc1` / `#aaa598` | `#23262b` / `#3d4148` | Hairlines |
-| `--signal` | `#b33a0a` | `#ff7a1a` | The accent (≥4.5:1 on paper) |
-| `--scene-line` / `--scene-light` / `--scene-strength` | ink / `#e2550f` / 0.55 | `#8fa3c0` / `#ff7a1a` / 0.7 | Read by the WebGL scene; keep them hex |
-| `--scrim` | paper @ 88% | paper @ 86% | Plates over the scene (header, HUD, contact) |
-| `--missing` / `--missing-dark` | `#ff00ff` / `#000` | same | Missing-texture checkerboard only |
-| `--inverse*` | dark plate | light plate | Solo project panel |
+| `--paper` / `-2` | `#0b0d0d` / `#101313` | `#f3f5f4` / `#e9edeb` | Page, alternate sections |
+| `--surface` / `-2` | `#171b1b` / `#222827` | `#ffffff` / `#e2e7e4` | Plates; tags, tracks and quiet buttons on them |
+| `--ink` / `-2` / `-3` | `#f5f7f6` / `#b4bbb8` / `#8d9692` | `#0d1110` / `#414946` / `#59625e` | Text; all are at least 4.5:1 on every surface above |
+| `--rule` / `--rule-strong` | `#252b2a` / `#3e4745` | `#d5dcd8` / `#aab4af` | Dividers and outlines |
+| `--signal` / `-hover` | `#4be38a` / `#7cf0ab` | `#08703a` / `#0a5a30` | The accent |
+| `--scene-line` / `--scene-light` / `--scene-strength` | `#71827c` / `#4be38a` / 0.5 | `#2c3633` / `#0a8a47` / 0.5 | Read by the WebGL scene; keep them hex |
+| `--scrim` | alternate paper @ 82% | paper @ 86% | Plates over the scene (header, HUD, contact) |
+| `--missing*` | `#ff00ff` / `#000` | same | Missing-texture checkerboard only |
 
 Theme resolution: dark by default, whatever the system asks for. `html[data-theme]` is set before
 paint by `public/index.html` from `localStorage.theme`, which the switch writes. The scene
@@ -55,35 +51,35 @@ watches `data-theme` and re-reads its colors.
 
 ### Type
 
-| Role | Family | Notes |
-| --- | --- | --- |
-| Display (h1–h3, big numbers, skills, footer name) | Instrument Serif | One weight; italic only for the headline payoff. Set tight (line-height 0.85–0.95, negative tracking) |
-| Body | Geist 400/500/600 | |
-| Labels, HUD, data, buttons | Geist Mono 400/500 | Uppercase + 0.08em tracking for labels |
+One variable family, **Archivo**, used across its width axis instead of pairing fonts:
 
-Scale: `--step--2` (11px HUD) → `--step--1` (13px labels) → `--step-0` (17px body) →
-`--step-1..5`, fluid with `clamp()`. `--step-4` (section titles) tops out at 112px,
-`--step-5` ("Get in touch") at 176px. The name in the hero uses its own clamp (48–240px).
+| Role | Width / weight |
+| --- | --- |
+| Name, headline numbers | 125% / 700–800 |
+| Titles | `--wide` (118%) / 700 |
+| Reading text, labels, buttons | 100% / 400–600 |
+| HUD values | `--narrow` (88%) / 600, tabular figures |
 
-### Space and layout
+Everything is sentence case. Scale: `--step--2` (12px) → `--step-0` (17px body) → `--step-5`
+(headline number and "Get in touch"), fluid with `clamp()`. The hero name uses its own clamp.
 
-4px base (`--space-1` … `--space-9`). Sections use `--section-y` (80–160px). Container max
-90rem with a fluid gutter (`--gutter`, 16–48px). 12-column grid: section titles take 8
-columns and intros 4; the games ledger splits 6 (game view) / 6 (list).
+### Space, shape and layout
 
-Breakpoints (max-width): **1100** (highlights go to 2 columns; desktop nav becomes the Menu sheet), **1000** (game view goes;
-rows get thumbnails; achievements regroup), **900** (two-column layouts stack), **700** (own apps go to one column), **640** (rows become thumbnail-over-text; HUD goes
-full width; highlights single column), **480**, **360**.
+4px base (`--space-1` … `--space-9`). Sections use `--section-y` (72–144px). Container max
+88rem with a fluid gutter (16–48px). Corners grow with the object: `--radius-s` tags,
+`--radius` buttons, `--radius-l` plates and screenshots.
 
-### Shape and motion
+Breakpoints (max-width): **1240** (more-apps shelf becomes a list), **1100** (desktop nav becomes
+the Menu sheet; HUD stacks), **1000** (features stack; games two to a row), **900** (billboards
+move above the name), **800** (timeline rail moves to the edge), **700** (one column),
+**480**, **359**.
 
-Square corners (`--radius: 0`), hairline borders, no shadows. App icons keep Google Play's rounded shape. Buttons fill with a left-to-right
-wipe. Easing `--ease-out` (expo-ish) for entrances; `--dur-fast` 160ms (hover), `--dur`
-360ms (UI), `--dur-slow` 1100ms (reveals).
+### Motion
 
-Reveals (`hooks/useReveal.js`): `data-reveal` fades up; `data-reveal="wipe"` uncovers left
-to right with `clip-path`. Wipe elements are observed through their parent, because Chrome's
-IntersectionObserver counts the target's own clip-path.
+`--ease-out` for entrances; `--dur-fast` 160ms (hover, press), `--dur` 260ms (UI), `--dur-slow`
+700ms (reveals). Buttons press to 97%. Reveals: `data-reveal` goes on each card in a gallery (a
+whole gallery is too tall to reach the observer's threshold on a phone), and on the plate itself
+where cells share one, or its divider color shows as a slab before they fade in.
 
 ## The scene (`src/gl/terrain.js`)
 
@@ -97,7 +93,7 @@ computes fog, lighting and centre-line dashes. The fragment shader only mixes tw
   drops by 20% (floor 50%); after 6s of comfortable frames it climbs back.
 - **Budget:** device pixel ratio capped at 2; `powerPreference: "low-power"`; the loop stops
   when neither the hero nor the contact section is on screen, and when the tab is hidden.
-- **Fallbacks:** no WebGL → the CSS horizon glow stays and the HUD doesn't render. Context
+- **Fallbacks:** no WebGL → the plain backdrop stays and the HUD doesn't render. Context
   lost → the loop stops and resumes on restore. Reduced motion → one still frame, and
   the pointer and scroll are ignored.
 - **Input:** pointer x/y moves the light and adds a little camera yaw/pitch; touch devices
@@ -107,23 +103,24 @@ computes fog, lighting and centre-line dashes. The fragment shader only mixes tw
 
 | Component | Notes |
 | --- | --- |
-| `Scene` | Fixed canvas + horizon glow; owns the renderer, theme/pointer/scroll/visibility wiring |
-| `Header` | Fixed; transparent over the hero, scrim plate once scrolled; numbered mono nav; CSS scroll-progress line (`animation-timeline`); full-screen menu under 1100px |
-| `SectionHead` | "01 / 07 ——— About" index line, oversized wiped-in h2, optional intro |
-| `Hero` | Meta bar with live local time; the name; roles, tagline and actions; two key facts; live render HUD (`FrameReadout`) |
-| `About` | Serif lede beside the three kinds of work: Unity games, Android to iOS, own apps |
+| `Scene` | Fixed canvas; owns the renderer, theme/pointer/scroll/visibility wiring |
+| `Header` | Floating bar; gets a blurred plate once scrolled. The blur is on the bar, not the header, or it would trap the fixed menu. Active section is a filled tab with a green mark. CSS scroll-progress line. Full-screen menu under 1100px |
+| `SectionHead` | Number and name, wide h2, optional intro |
+| `Hero` | Status line, name, roles, tagline, actions; `Billboards` (first three games, `aria-hidden`, one flat row under a CSS perspective); one HUD plate with two career numbers and the live `FrameReadout` |
+| `About` | Large lede over one plate with the three kinds of work |
+| `Work` | Company games as a gallery: 1 / 2 / 3 / 1 / 3 / 3. The 1st and 7th games are full-width features because their descriptions say what the owner built. If the order in `data.js` changes, revisit the `nth-child` rules in `Work.css`. Delisted games have no link |
+| `IosConversion` | Closes the `Work` section: the conversion stages joined by a line, then the ten Terafort games on the App Store as `ProjectCard`s |
+| `ProjectCard` | Screens on a stage, icon, title, text and store buttons. Portrait screens stand on the app's `tint` and run off its lower edge; a card without one shows a single wide shot |
+| `Projects` | The five featured SK_Tech apps; the first leads at full width |
+| `MoreApps` | The other five as a shelf, then `SoloProject` (Commando Shooting Stars) as a full-width feature |
+| `Platforms` / `TechList` | Tags (`.tags` in `base.css`) for platforms and build tools |
+| `Skills` | One plate, three groups to a row, skills as tags |
+| `Achievements` | Downloads with the install split, then six numbers on the same plate |
 | `Meter` | Before/after bars on a shared scale, with a hidden sentence for screen readers |
-| `Work` | Company games, part of the Experience section. Sticky `GameView` (aria-hidden duplicate) + oversized title rows. The active row is the hovered/focused one or the one crossing mid-screen. Delisted games have no link |
-| `Projects` | The five featured SK_Tech apps. Real phone screens on a stage in the app's own color (`tint` in `data.js`), cropped at the stage's lower edge and lifted on hover. The first leads at full width |
-| `MoreApps` | The other five as icon rows, then `SoloProject`: a delisted game, its still beside an inverse plate |
-| `Achievements` | Downloads with the install split, then ANR, draw calls, years, crash rate, iOS conversions and own apps |
-| `Shot` | 16:9 screenshot (9:16 with `portrait`), reserved size, blur-to-sharp "texture streaming" load, missing-texture fallback |
-| `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers |
-| `IosConversion` | Closes the `Work` section: the conversion stages in order, then the ten Terafort games on the App Store as `ProjectCard`s two to a row |
-| `ProjectCard` | Screens on a stage, icon, title, text and store buttons. Portrait screens stand on the app's `tint`; a card without one shows a single wide shot |
-| `Skills` | Spec sheet: mono group + count, display-face items separated by slashes |
-| `Contact` | Full-height finale over the scene; huge email, copy button, details plate |
-| `Footer` | The name set edge to edge, then the legal bar |
+| `Shot` | 16:9 screenshot (9:16 with `portrait`), reserved size, blur-to-sharp load, missing-texture fallback |
+| `Experience` | `Profiler` (years axis, bars from `lib/period.js`), then a timeline on a rail with the current role lit |
+| `Contact` | Full-height finale over the scene; email, copy button and details on one plate |
+| `Footer` | Legal bar, then the name set edge to edge into the bottom of the page |
 
 ## Static pages
 

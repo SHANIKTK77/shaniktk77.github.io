@@ -8,7 +8,6 @@
   grid-template-columns: 3.75rem 1fr 3.5rem;
   align-items: center;
   gap: var(--space-3);
-  font-family: var(--font-mono);
   font-size: var(--step--1);
 }
 
@@ -19,7 +18,9 @@
 .meter__track {
   position: relative;
   height: 6px;
-  background: var(--paper-3);
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
 }
 
 .meter__fill {
@@ -32,7 +33,7 @@
 }
 
 .meter__fill--before {
-  background: var(--rule-strong);
+  background: var(--ink-3);
 }
 
 .meter__fill--after {

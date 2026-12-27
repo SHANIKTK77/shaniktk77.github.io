@@ -44,7 +44,7 @@ function App() {
       <Scene />
       <Header name={profile.name} />
       <main id="main" tabIndex="-1">
-        <Hero profile={profile} stats={stats} resume={resume} resumeName={RESUME_NAME} />
+        <Hero profile={profile} stats={stats} games={games} resume={resume} resumeName={RESUME_NAME} />
         <About about={about} />
         <Experience experience={experience} education={education} intro={experienceIntro} />
         <Work games={games} iosConversion={iosConversion} />

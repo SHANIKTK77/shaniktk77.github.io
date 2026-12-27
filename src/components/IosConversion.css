@@ -1,19 +1,26 @@
-/* Android to iOS: the stages in order, with a bar under them for the work that never stops */
+/* Android to iOS: what was done, the stages in order, then the games it was done for */
 
 .port {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-5);
-  margin-top: clamp(4rem, 2rem + 6vw, 8rem);
+  margin-top: var(--section-y);
+  padding-top: var(--section-y);
+  border-top: 1px solid var(--rule);
 }
 
 .port__intro {
-  grid-column: 1 / span 4;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--space-5) var(--space-7);
+  align-items: end;
   color: var(--ink-2);
 }
 
+.port__intro p:last-child {
+  margin-bottom: 0;
+}
+
 .port__intro h3 {
-  margin-bottom: var(--space-5);
+  max-width: 14em;
+  margin-bottom: var(--space-4);
   font-size: var(--step-3);
   color: var(--ink);
 }
@@ -22,81 +29,71 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
+  font-weight: 600;
+  line-height: 1.35;
   color: var(--ink);
 }
 
 .port__count {
-  font-family: var(--font-display);
   font-size: var(--step-4);
+  font-weight: 800;
+  font-stretch: 125%;
   line-height: 0.9;
-  color: var(--signal);
-}
-
-.port__games {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(3rem, 2rem + 3vw, 5rem) var(--space-6);
-  margin-top: var(--space-6);
-}
-
-.port__label {
-  margin: 0;
-}
-
-.port__note {
-  grid-column: 1 / -1;
-  max-width: 44rem;
-  margin: 0;
-  font-size: 0.9375rem;
-  color: var(--ink-3);
+  letter-spacing: -0.04em;
 }
 
 .port__stages {
-  grid-column: 6 / -1;
+  margin-top: var(--space-7);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  overflow: hidden;
 }
 
 .port__steps {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: var(--space-6) 0;
+  padding: var(--space-6) var(--space-5);
   list-style: none;
 }
 
 .port__steps li {
-  padding-right: var(--space-5);
+  position: relative;
+  padding-right: var(--space-4);
 }
 
-/* The stage number sits on a line that runs on to the next stage */
-.port__index {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin: 0 calc(var(--space-5) * -1 + var(--space-3)) var(--space-3) 0;
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 1;
-  color: var(--signal);
-}
-
-.port__index::after {
+/* Each stage is joined to the next one */
+.port__steps li:not(:last-child)::before {
   content: "";
-  flex: 1;
+  position: absolute;
+  top: 1.125rem;
+  left: 2.75rem;
+  right: 0.5rem;
   height: 1px;
   background: var(--rule-strong);
 }
 
-.port__steps li:last-child .port__index {
-  margin-right: 0;
+.port__index {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--signal);
+  border-radius: 50%;
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--signal);
 }
 
-.port__steps li:last-child .port__index::after {
-  background: none;
+.port__steps h4 {
+  font-size: 1rem;
 }
 
 .port__steps p {
-  margin: var(--space-1) 0 0;
-  font-size: 0.9375rem;
+  margin: var(--space-2) 0 0;
+  font-size: var(--step--1);
   line-height: 1.5;
   color: var(--ink-2);
 }
@@ -106,27 +103,90 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--space-2) var(--space-6);
-  margin: var(--space-6) 0 0;
-  padding: var(--space-3) var(--space-4);
-  background: var(--paper-2);
-  border-left: 2px solid var(--signal);
+  margin: 0;
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--rule);
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-@media (max-width: 900px) {
-  .port__intro,
-  .port__stages {
-    grid-column: 1 / -1;
+.port__throughout .label {
+  color: var(--signal);
+}
+
+.port__games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.port__label {
+  margin: 0;
+}
+
+.port__note {
+  max-width: 46rem;
+  margin: var(--space-6) 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-3);
+}
+
+@media (max-width: 1100px) {
+  .port__steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .port__steps li:nth-child(3)::before {
+    display: none;
   }
 }
 
-@media (max-width: 700px) {
-  .port__games {
+@media (max-width: 900px) {
+  .port__intro {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 640px) {
+/* The stages turn into a list running down the line */
+@media (max-width: 700px) {
+  .port__games,
   .port__steps {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .port__steps {
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .port__steps li {
+    padding: 0 0 0 3.25rem;
+  }
+
+  .port__steps li:nth-child(n):not(:last-child)::before {
+    display: block;
+    top: 2.5rem;
+    bottom: -1.25rem;
+    left: 1.125rem;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .port__index {
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .port__steps p {
+    margin-top: var(--space-1);
+  }
+
+  .port__throughout {
+    flex-direction: column;
+    padding-inline: var(--space-4);
   }
 }

@@ -1,72 +1,84 @@
-/* Spec sheet: a mono group label and its count on the left, the items set large in the
-   display face on the right, run together like a line of credits. */
+/* Every group on one plate, three to a row, each skill a tag. The 1px gaps over the rule
+   color draw the dividers, so they stay right however the groups wrap. */
 
 .spec {
-  border-top: 1px solid var(--ink);
-}
-
-.spec__row {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: var(--space-5);
-  padding: var(--space-5) 0 var(--space-6);
-  border-bottom: 1px solid var(--rule);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-l);
+  background: var(--rule);
+  overflow: hidden;
 }
 
-.spec__row dt {
-  grid-column: 1 / span 3;
+.spec__group {
+  padding: clamp(1.25rem, 0.75rem + 1.2vw, 2rem);
+  background: var(--surface);
+}
+
+.spec__group dt {
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: var(--space-3);
-  padding-top: 0.7rem;
+  margin-bottom: var(--space-5);
+  font-size: var(--step-1);
+  font-weight: 700;
+  font-stretch: var(--wide);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .spec__count {
-  color: var(--signal);
+  font-size: var(--step--1);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  color: var(--ink-3);
   font-variant-numeric: tabular-nums;
-}
-
-.spec__row dd {
-  grid-column: 5 / -1;
 }
 
 .spec__items {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-4);
+  gap: var(--space-2);
   list-style: none;
-  font-family: var(--font-display);
-  font-size: var(--step-3);
-  line-height: 1.1;
-  letter-spacing: -0.02em;
 }
 
 .spec__items li {
-  transition: color var(--dur-fast) ease;
+  padding: 0.4rem 0.8rem;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
-/* A thin slash between items, drawn so it never wraps onto its own line */
-.spec__items li:not(:last-child)::after {
-  content: "/";
-  margin-left: var(--space-4);
-  color: var(--rule-strong);
+@media (hover: hover) and (pointer: fine) {
+  .spec__items li:hover {
+    background: var(--signal);
+    color: var(--on-signal);
+  }
 }
 
-.spec__items li:hover {
-  color: var(--signal);
-}
+@media (max-width: 1000px) {
+  .spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-@media (max-width: 900px) {
-  .spec__row dt,
-  .spec__row dd {
+  /* Nine groups: the first takes a full row so the last row isn't left open */
+  .spec__group:first-child {
     grid-column: 1 / -1;
   }
+}
 
-  .spec__row dt {
-    padding: 0 0 var(--space-3);
+@media (max-width: 640px) {
+  .spec {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .spec__items {
-    font-size: var(--step-2);
+  .spec__group dt {
+    margin-bottom: var(--space-4);
   }
 }

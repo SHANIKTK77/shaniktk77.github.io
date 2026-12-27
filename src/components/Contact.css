@@ -7,40 +7,38 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  /* Paper fades out from the top, and a scrim holds on the left where the copy sits */
-  background:
-    linear-gradient(to bottom, var(--paper) 0, transparent 22rem),
-    linear-gradient(to right, var(--scrim) 0, var(--scrim) 25%, transparent 70%);
+  background: linear-gradient(to bottom, var(--paper-2) 0, transparent 20rem);
 }
 
 .contact__index {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-4);
+  color: var(--ink-2);
 }
 
 .contact__index span:first-child {
   color: var(--signal);
 }
 
-.contact__rule {
-  flex: 1;
-  height: 1px;
-  background: var(--rule-strong);
+.contact__end {
+  margin-left: auto;
+  color: var(--ink-3);
 }
 
 .contact__title {
+  margin-bottom: var(--space-5);
   font-size: var(--step-5);
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  margin-bottom: var(--space-6);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
 }
 
 .contact__lede {
-  max-width: 38rem;
+  max-width: 40rem;
   font-size: var(--step-1);
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--ink-2);
 }
 
@@ -48,70 +46,101 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-4) var(--space-5);
-  margin: clamp(2rem, 1rem + 3vw, 3.5rem) 0;
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem) 0;
-  border-top: 1px solid var(--ink);
-  border-bottom: 1px solid var(--ink);
+  margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
+  padding: clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+  border: 1px solid var(--rule);
+  border-bottom: 0;
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  background: var(--scrim);
 }
 
 .contact__email > a {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 0.8rem + 4.6vw, 5rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.12em;
+  font-size: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
+  font-weight: 700;
+  font-stretch: 106%;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-decoration: none;
   overflow-wrap: anywhere;
 }
 
 .copy {
-  min-width: 11rem;
-  justify-content: center;
-  background: var(--scrim);
+  min-width: 10.5rem;
 }
 
 .copy:hover svg {
-  transform: none;
+  transform: none !important;
 }
 
-/* Details sit on a plate so they stay readable over the scene */
 .contact__grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-6) var(--space-5);
-  padding: var(--space-5);
+  grid-template-columns: repeat(4, auto);
+  border: 1px solid var(--rule);
+  border-radius: 0 0 var(--radius-l) var(--radius-l);
   background: var(--scrim);
-  border: 1px solid var(--rule-strong);
+  overflow: hidden;
+}
+
+.contact__grid > div {
+  padding: var(--space-5) clamp(1.25rem, 0.75rem + 2vw, 2.25rem);
+}
+
+.contact__grid > div + div {
+  border-left: 1px solid var(--rule);
 }
 
 .contact__grid dt {
-  margin-bottom: var(--space-2);
+  margin-bottom: var(--space-1);
+}
+
+.contact__grid dd {
+  font-weight: 500;
+}
+
+.contact__grid a {
+  display: inline-block;
+  padding-block: var(--space-1);
 }
 
 .contact__links {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-4);
+  gap: 0 var(--space-5);
 }
 
 .contact__time {
+  padding-block: var(--space-1);
   font-variant-numeric: tabular-nums;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
   .contact__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 480px) {
-  .contact__end {
-    display: none;
+  .contact__grid > div:nth-child(odd) {
+    border-left: 0;
   }
 
+  .contact__grid > div:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 560px) {
   .contact__grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__grid > div {
+    padding-block: var(--space-4);
+  }
+
+  .contact__grid > div + div {
+    border-top: 1px solid var(--rule);
+    border-left: 0;
   }
 
   .copy {

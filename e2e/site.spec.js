@@ -33,8 +33,7 @@ test("all screenshots and app icons load", async ({ page, isMobile }) => {
   // Without the reveals, or scrolling to each image waits for its animation to finish
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  // Wide screens show the screenshots in the game view, narrow ones in each row; either
-  // way the 13 company games plus the solo project are on screen. The featured apps add 11
+  // The 13 company games plus the solo project are on screen. The featured apps add 11
   // phone screens (10 on narrow screens, which drop MiniQuest's third). The ten iOS
   // conversions add 5 wide screenshots and 5 sets of 3 phone screens
   await expect(page.locator(".app-icon")).toHaveCount(20);
@@ -90,17 +89,17 @@ test("theme choice persists across reloads and onto the privacy page", async ({ 
   await page.emulateMedia({ colorScheme: "light" });
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   await page.goto("/");
-  expect(await bg()).toBe("rgb(12, 13, 15)");
+  expect(await bg()).toBe("rgb(11, 13, 13)");
   await page.goto("/privacy-policy/");
-  expect(await bg()).toBe("rgb(12, 13, 15)");
+  expect(await bg()).toBe("rgb(11, 13, 13)");
 
   await page.goto("/");
   await page.getByRole("button", { name: "Switch to light theme" }).click();
-  expect(await bg()).toBe("rgb(238, 235, 227)");
+  expect(await bg()).toBe("rgb(243, 245, 244)");
   await page.reload();
-  expect(await bg()).toBe("rgb(238, 235, 227)");
+  expect(await bg()).toBe("rgb(243, 245, 244)");
   await page.goto("/privacy-policy/");
-  expect(await bg()).toBe("rgb(238, 235, 227)");
+  expect(await bg()).toBe("rgb(243, 245, 244)");
 });
 
 test("keyboard: skip link moves focus to the content", async ({ page, isMobile }) => {
@@ -128,6 +127,18 @@ test("privacy policy, terms of service and resume are reachable", async ({ page,
   const res = await request.get(href);
   expect(res.ok()).toBeTruthy();
   expect(res.headers()["content-type"]).toContain("pdf");
+});
+
+test("everything marked for reveal appears by scrolling the page", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(async () => {
+    document.documentElement.style.scrollBehavior = "auto";
+    for (let y = 0; y < document.documentElement.scrollHeight; y += window.innerHeight * 0.6) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 40));
+    }
+  });
+  await expect(page.locator("[data-reveal]:not(.is-visible)")).toHaveCount(0);
 });
 
 test("respects reduced motion", async ({ page }) => {

@@ -27,7 +27,7 @@ function CopyButton({ text }) {
   };
 
   return (
-    <button type="button" className="button copy" onClick={copy}>
+    <button type="button" className="button button--solid copy" onClick={copy}>
       <Icon name={copied ? "check" : "copy"} />
       <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
     </button>
@@ -40,12 +40,11 @@ export default function Contact({ profile, resume, resumeName }) {
   return (
     <section className="section contact" id="contact" aria-labelledby="contact-title">
       <div className="container">
-        <p className="contact__index label" data-reveal>
+        <p className="contact__index label">
           <span>{index}</span> {label}
-          <span className="contact__rule" aria-hidden="true" />
           <span className="contact__end" aria-hidden="true">End of capture</span>
         </p>
-        <h2 id="contact-title" className="contact__title" data-reveal="wipe">
+        <h2 id="contact-title" className="contact__title" data-reveal>
           Get in touch
         </h2>
         <p className="contact__lede" data-reveal>

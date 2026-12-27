@@ -1,68 +1,76 @@
-/* A game built alone that isn't on Google Play any more: its still beside the details on an
-   inverse plate, kept smaller than the live apps above it */
+/* The game built alone gets the biggest picture on the page: its screenshot bleeds to the
+   plate's edges and the plate runs the full width */
 
 .solo {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  max-width: 62rem;
-  margin-top: var(--space-9);
-  background: var(--inverse);
-  color: var(--inverse-ink);
+  grid-template-columns: minmax(0, 65fr) minmax(0, 35fr);
+  margin-top: var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  overflow: hidden;
 }
 
-.solo__media {
-  position: relative;
-}
-
-/* Fills whatever height the text needs, without the image's own ratio pushing back */
 .solo__media .shot {
-  position: absolute;
-  inset: 0;
-  aspect-ratio: auto;
+  height: 100%;
+  width: 100%;
 }
 
 .solo__body {
-  padding: clamp(1.5rem, 1rem + 1vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 0.5rem + 2.4vw, 2.75rem);
+}
+
+.solo p {
+  margin: 0;
 }
 
 .solo__label {
-  color: var(--inverse-signal);
+  color: var(--signal) !important;
 }
 
 .solo h3 {
   margin: var(--space-3) 0 var(--space-4);
-  font-size: var(--step-2);
+  font-size: var(--step-3);
 }
 
 .solo__text {
-  color: var(--inverse-ink-2);
+  color: var(--ink-2);
 }
 
 .solo__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3) var(--space-7);
+  gap: var(--space-4) var(--space-7);
   margin: var(--space-5) 0;
-  padding-top: var(--space-4);
-  border-top: 1px solid var(--inverse-rule);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
 }
 
 .solo__facts dt {
-  color: var(--inverse-ink-2);
+  margin-bottom: var(--space-1);
+}
+
+.solo__facts dd {
+  font-weight: 600;
 }
 
 .solo__status {
-  margin: 0;
   font-size: 0.9375rem;
+  color: var(--ink-3);
 }
 
-@media (max-width: 760px) {
+@media (hover: hover) and (pointer: fine) {
+  .solo:hover .shot--loaded img {
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 1000px) {
   .solo {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .solo__media .shot {
-    position: relative;
-    aspect-ratio: 16 / 9;
   }
 }

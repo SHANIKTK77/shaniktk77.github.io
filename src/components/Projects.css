@@ -1,9 +1,19 @@
-/* The first project leads at full width; the rest sit two to a row */
+/* The first app leads at full width; the rest sit two to a row */
 
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(3rem, 2rem + 3vw, 5rem) var(--space-6);
+  gap: var(--space-5);
+}
+
+.projects .project__stage {
+  aspect-ratio: 4 / 3;
+  gap: 5%;
+  padding-inline: 5%;
+}
+
+.projects .project__shot {
+  flex-basis: 47.5%;
 }
 
 @media (min-width: 701px) {
@@ -12,9 +22,9 @@
   }
 
   .projects .project:first-child .project__stage {
-    gap: 3%;
+    gap: 2.5%;
     aspect-ratio: 16 / 9;
-    padding-inline: 4%;
+    padding-inline: 3%;
   }
 
   .projects .project:first-child .project__shot {
@@ -22,30 +32,40 @@
   }
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1001px) {
   .projects .project:first-child {
     display: grid;
-    grid-template-columns: 7fr 5fr;
-    column-gap: var(--space-7);
+    grid-template-columns: minmax(0, 62fr) minmax(0, 38fr);
+  }
+
+  .projects .project:first-child .project__stage {
+    aspect-ratio: auto;
+  }
+
+  /* The stage is as tall as the text beside it, so its screens stretch to reach the edge */
+  .projects .project:first-child .shot {
+    aspect-ratio: auto;
+    height: 104%;
   }
 
   .projects .project:first-child .project__body {
     justify-content: center;
-    padding-top: 0;
+    padding: clamp(1.5rem, 0.5rem + 2.4vw, 2.75rem);
+  }
+
+  .projects .project:first-child .project__head {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .projects .project:first-child .project__title {
     font-size: var(--step-3);
+    line-height: 1.08;
   }
 
   .projects .project:first-child .app-icon {
-    width: 6rem;
-    height: 6rem;
-  }
-
-  .projects .project:first-child .project__text {
-    font-size: var(--step-1);
-    line-height: 1.5;
+    width: 5.5rem;
+    height: 5.5rem;
   }
 
   .projects .project:first-child .project__foot {

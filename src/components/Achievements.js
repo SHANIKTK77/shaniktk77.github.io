@@ -43,7 +43,7 @@ export default function Achievements({ stats, games }) {
   const [downloads, ...rest] = stats;
 
   return (
-    <section className="section" id="achievements" aria-labelledby="achievements-title">
+    <section className="section section--alt" id="achievements" aria-labelledby="achievements-title">
       <div className="container">
         <SectionHead index={index} label={label} id="achievements-title" title="Achievements">
           <p>From the games I've worked on professionally, and the apps I publish myself.</p>
@@ -51,9 +51,11 @@ export default function Achievements({ stats, games }) {
 
         <div className="readouts" data-reveal>
           <div className="readout readout--wide">
-            <p className="readout__name label">Downloads</p>
-            <p className="readout__value">{downloads.value}</p>
-            <p className="readout__label">{downloads.label}</p>
+            <div>
+              <p className="readout__name label">Downloads</p>
+              <p className="readout__value">{downloads.value}</p>
+              <p className="readout__label">{downloads.label}</p>
+            </div>
             <InstallSplit games={games} />
           </div>
           {rest.map((s) => (

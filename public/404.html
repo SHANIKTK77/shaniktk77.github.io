@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#0c0d0f" />
+  <meta name="theme-color" content="#0b0d0d" />
   <title>Page not found | Shadman Khan Khattak</title>
   <link rel="icon" href="/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
   <script>
     // Use the theme picked on the portfolio, if any
     document.documentElement.dataset.theme = "dark";
@@ -22,13 +22,13 @@
        The idea: a missing page is a missing asset, so it gets the engine's magenta
        missing-texture checkerboard, with the message on a plate in front of it. */
     :root {
-      --paper: #eeebe3;
-      --ink: #121314;
-      --ink-2: #45474b;
-      --ink-3: #5f6267;
-      --rule: #d2cdc1;
-      --signal: #b33a0a;
-      --on-signal: #fff8f3;
+      --paper: #f3f5f4;
+      --ink: #0d1110;
+      --ink-2: #414946;
+      --ink-3: #59625e;
+      --rule: #d5dcd8;
+      --signal: #08703a;
+      --on-signal: #f4fff8;
       --missing: #ff00ff;
       --missing-dark: #000000;
       color-scheme: light;
@@ -36,25 +36,25 @@
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --paper: #0c0d0f;
-        --ink: #ecebe6;
-        --ink-2: #b2b4b8;
-        --ink-3: #8a8e94;
-        --rule: #23262b;
-        --signal: #ff7a1a;
-        --on-signal: #170a00;
+        --paper: #0b0d0d;
+        --ink: #f5f7f6;
+        --ink-2: #b4bbb8;
+        --ink-3: #8d9692;
+        --rule: #252b2a;
+        --signal: #4be38a;
+        --on-signal: #04150b;
         color-scheme: dark;
       }
     }
 
     :root[data-theme="dark"] {
-      --paper: #0c0d0f;
-      --ink: #ecebe6;
-      --ink-2: #b2b4b8;
-      --ink-3: #8a8e94;
-      --rule: #23262b;
-      --signal: #ff7a1a;
-      --on-signal: #170a00;
+      --paper: #0b0d0d;
+      --ink: #f5f7f6;
+      --ink-2: #b4bbb8;
+      --ink-3: #8d9692;
+      --rule: #252b2a;
+      --signal: #4be38a;
+      --on-signal: #04150b;
       color-scheme: dark;
     }
 
@@ -72,7 +72,7 @@
       background-image: conic-gradient(var(--missing-dark) 25%, transparent 0 50%, var(--missing-dark) 0 75%, transparent 0);
       background-size: 64px 64px;
       color: var(--ink);
-      font-family: "Geist", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       animation: scroll 6s linear infinite;
@@ -90,7 +90,8 @@
       max-width: 42rem;
       padding: clamp(1.5rem, 1rem + 3vw, 3rem);
       background: var(--paper);
-      border: 1px solid var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 18px;
     }
 
     .code {
@@ -100,10 +101,8 @@
       margin: 0 0 2rem;
       padding-bottom: 0.75rem;
       border-bottom: 1px solid var(--rule);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       color: var(--ink-3);
     }
 
@@ -113,14 +112,16 @@
 
     h1 {
       margin: 0 0 1.25rem;
-      font-family: "Instrument Serif", Georgia, serif;
-      font-weight: 400;
-      font-size: clamp(3rem, 1.6rem + 6vw, 5.5rem);
-      line-height: 0.9;
+      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-weight: 700;
+      font-stretch: 118%;
+      font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
+      line-height: 1.05;
       letter-spacing: -0.035em;
     }
 
     h1 em {
+      font-style: normal;
       color: var(--signal);
     }
 
@@ -131,9 +132,10 @@
     .log {
       margin: 1.5rem 0 0;
       padding: 0.75rem 1rem;
+      border-radius: 10px;
       background: var(--ink);
       color: var(--paper);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.75rem;
       line-height: 1.6;
       overflow-wrap: anywhere;
@@ -156,22 +158,20 @@
       align-items: center;
       min-height: 3rem;
       padding: 0 1.5rem;
-      border: 1px solid var(--ink);
+      border: 1px solid var(--ink-3);
+      border-radius: 10px;
+      font-weight: 600;
       color: var(--ink);
-      font-family: "Geist Mono", ui-monospace, Menlo, monospace;
+      font-family: "Archivo", -apple-system, "Segoe UI", Roboto, sans-serif;
       font-size: 0.8125rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
       text-decoration: none;
     }
 
-    a:hover,
-    a.primary {
-      background: var(--ink);
-      color: var(--paper);
+    a:hover {
+      border-color: var(--ink);
     }
 
-    a.primary:hover {
+    a.primary {
       background: var(--signal);
       border-color: var(--signal);
       color: var(--on-signal);

@@ -8,7 +8,7 @@ const { index, label } = section("projects");
 
 export default function Projects({ apps }) {
   return (
-    <section className="section" id="projects" aria-labelledby="projects-title">
+    <section className="section section--alt" id="projects" aria-labelledby="projects-title">
       <div className="container">
         <SectionHead index={index} label={label} id="projects-title" title="Independent Development & Published Applications">
           <p>Independently developed and published mobile applications under SK_Tech.</p>

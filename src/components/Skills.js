@@ -9,10 +9,10 @@ export default function Skills({ skills }) {
     <section className="section skills" id="expertise" aria-labelledby="expertise-title">
       <div className="container">
         <SectionHead index={index} label={label} id="expertise-title" title="Technical expertise" />
-        <dl className="spec">
+        <dl className="spec" data-reveal>
           {skills.map((group) => (
-            <div className="spec__row" key={group.group} data-reveal>
-              <dt className="label">
+            <div className="spec__group" key={group.group}>
+              <dt>
                 <span>{group.group}</span>
                 <span className="spec__count" aria-hidden="true">
                   {String(group.items.length).padStart(2, "0")}

@@ -109,9 +109,6 @@ export default function Header({ name }) {
             {SECTIONS.map((s) => (
               <li key={s.id}>
                 <a href={`#${s.id}`} aria-current={active === s.id ? "location" : undefined}>
-                  <span className="site-nav__index" aria-hidden="true">
-                    {s.index}
-                  </span>
                   {s.label}
                 </a>
               </li>

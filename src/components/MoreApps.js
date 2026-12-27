@@ -24,7 +24,7 @@ export default function MoreApps({ apps, developerPage, solo }) {
         </SectionHead>
         <ul className="apps">
           {apps.map((app) => (
-            <li className="app" key={app.title}>
+            <li className="app" key={app.title} data-reveal>
               <AppIcon src={app.icon} />
               <div className="app__name">
                 <h3>

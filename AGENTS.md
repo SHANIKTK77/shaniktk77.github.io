@@ -76,7 +76,7 @@ e2e/site.spec.js        Playwright tests
   legal documents tied to published apps (both URLs are registered in Play Console). Styling changes are fine.
 - **Stack is deliberate.** React 17 + Create React App + plain CSS + raw WebGL. No UI kit, no
   CSS-in-JS, no router (one page), no Three.js/GSAP. Don't add runtime dependencies without a
-  strong reason; the JS bundle is ~61 kB gzip (the whole scene is ~6 kB of it) and should stay small.
+  strong reason; the JS bundle is ~67 kB gzip (the whole scene is ~6 kB of it) and should stay small.
 - **The scene must stay cheap and honest.** One draw call, DPR capped at 2, renders only while
   the hero or contact is on screen, one still frame under reduced motion, CSS fallback without
   WebGL. The HUD shows only values the renderer actually measures; if you change what's drawn,
@@ -84,7 +84,7 @@ e2e/site.spec.js        Playwright tests
 - **Accessibility is part of done.** Keep the skip link, landmark labels, visible focus,
   `aria-expanded` on the menu, text alternatives for every chart (see `Meter.js`,
   `InstallSplit` in `Achievements.js`, `Profiler` in `Experience.js`), `aria-hidden` on purely
-  duplicate or decorative layers (the canvas, the HUD, the game view), and the
+  duplicate or decorative layers (the canvas, the HUD, the hero billboards), and the
   `prefers-reduced-motion` handling in `base.css` and `Scene.js`.
 - **Line endings are LF** (`.gitattributes`). On Windows, write files with `newline="\n"`.
 
