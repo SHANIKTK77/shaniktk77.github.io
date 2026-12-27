@@ -20,8 +20,7 @@ export default function Projects({ apps }) {
               key={app.title}
               titleId={`project-${i}`}
               meta={app.category}
-              store="Google Play"
-              href={app.playStore}
+              links={[{ store: "Google Play", href: app.playStore }]}
             >
               <TechList items={app.tech} />
             </ProjectCard>

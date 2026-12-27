@@ -120,7 +120,7 @@ computes fog, lighting and centre-line dashes. The fragment shader only mixes tw
 | `Shot` | 16:9 screenshot (9:16 with `portrait`), reserved size, blur-to-sharp "texture streaming" load, missing-texture fallback |
 | `Experience` | `Profiler` (thread-name column, year grid, bars from `lib/period.js`, recording cursor on the current role), then timeline entries with highlight markers |
 | `IosConversion` | Closes the `Work` section: the conversion stages in order, then the ten Terafort games on the App Store as `ProjectCard`s two to a row |
-| `ProjectCard` | Screens on a stage, icon, title, text and one store button. Portrait screens stand on the app's `tint`; a card without one shows a single wide shot |
+| `ProjectCard` | Screens on a stage, icon, title, text and store buttons. Portrait screens stand on the app's `tint`; a card without one shows a single wide shot |
 | `Skills` | Spec sheet: mono group + count, display-face items separated by slashes |
 | `Contact` | Full-height finale over the scene; huge email, copy button, details plate |
 | `Footer` | The name set edge to edge, then the legal bar |

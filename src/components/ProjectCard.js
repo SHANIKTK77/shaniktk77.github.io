@@ -5,7 +5,7 @@ import "./ProjectCard.css";
 
 // The screenshots stand on a stage in the app's own color, cropped at its lower edge. Without
 // a `tint` the one wide screenshot fills the stage. `children` is the left side of the foot.
-export default function ProjectCard({ app, titleId, meta, store, href, heading: Heading = "h3", children }) {
+export default function ProjectCard({ app, titleId, meta, links, heading: Heading = "h3", children }) {
   const wide = !app.tint;
 
   return (
@@ -30,11 +30,15 @@ export default function ProjectCard({ app, titleId, meta, store, href, heading: 
         <p className="project__text">{app.description}</p>
         <div className="project__foot">
           {children}
-          <a className="button" href={href} target="_blank" rel="noreferrer">
-            {store}
-            <span className="visually-hidden">: {app.title} (opens in a new tab)</span>
-            <Icon name="arrow" />
-          </a>
+          <div className="project__links">
+            {links.map(({ store, href }) => (
+              <a className="button" href={href} target="_blank" rel="noreferrer" key={store}>
+                {store}
+                <span className="visually-hidden">: {app.title} (opens in a new tab)</span>
+                <Icon name="arrow" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>

@@ -10,6 +10,7 @@ import {
   soloProject,
   featuredApps,
   moreApps,
+  developerPage,
   experience,
   experienceIntro,
   iosConversion,
@@ -49,7 +50,7 @@ function App() {
         <Work games={games} iosConversion={iosConversion} />
         <Skills skills={skills} />
         <Projects apps={featuredApps} />
-        <MoreApps apps={moreApps} solo={soloProject} />
+        <MoreApps apps={moreApps} developerPage={developerPage} solo={soloProject} />
         <Achievements stats={stats} games={games} />
         <Contact profile={profile} resume={resume} resumeName={RESUME_NAME} />
       </main>

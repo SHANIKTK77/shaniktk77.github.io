@@ -74,6 +74,12 @@
   border-top: 1px solid var(--rule);
 }
 
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 /* Company games: every stage has the same shape, whether its screens are wide or tall */
 .port__games .project__stage {
   gap: 4%;

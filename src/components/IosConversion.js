@@ -40,9 +40,11 @@ export default function IosConversion({ title, text, count, achievement, scope, 
             key={game.title}
             titleId={`conversion-${i}`}
             heading="h4"
-            meta={game.platforms.join(", ")}
-            store="App Store"
-            href={game.appStore}
+            meta={game.platforms.join(", ") + (game.android ? ` · Android, ${game.android.badge} downloads` : "")}
+            links={[
+              { store: "App Store", href: game.appStore },
+              ...(game.android?.playStore ? [{ store: "Google Play", href: game.android.playStore }] : []),
+            ]}
           >
             <p className="port__label label">Converted at Terafort</p>
           </ProjectCard>

@@ -54,7 +54,7 @@ test("lists every company game, linked only while it's on Google Play", () => {
 test("all ten SK_Tech apps link to their exact Google Play package", () => {
   render(<App />);
   const hrefs = (id) =>
-    [...document.querySelectorAll(`#${id} a[target="_blank"]`)].map((a) =>
+    [...document.querySelectorAll(`#${id} li a[target="_blank"], #${id} article a[target="_blank"]`)].map((a) =>
       new URL(a.href).searchParams.get("id")
     );
   // Package ids are case-sensitive
@@ -78,7 +78,7 @@ test("all ten iOS conversions link to their exact App Store id", () => {
   render(<App />);
   const cards = within(document.querySelector(".port__games"));
   const ids = iosConversion.games.map((game) => {
-    const link = cards.getByRole("link", { name: new RegExp(escape(game.title)) });
+    const link = cards.getByRole("link", { name: new RegExp(`App Store.*${escape(game.title)}`) });
     expect(link).toHaveAttribute("href", game.appStore);
     return link.href.match(/\/id(\d+)$/)[1];
   });
@@ -99,7 +99,7 @@ test("all ten iOS conversions link to their exact App Store id", () => {
 test("no store listing is linked twice", () => {
   render(<App />);
   const urls = [...document.querySelectorAll('a[href*="play.google.com"], a[href*="apps.apple.com"]')].map((a) => a.href);
-  expect(urls).toHaveLength(29);
+  expect(urls).toHaveLength(36);
   expect(new Set(urls).size).toBe(urls.length);
 });
 

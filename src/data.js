@@ -9,6 +9,9 @@ import gunGames from "./Assets/Projects/gungames.webp";
 import bikeMaster from "./Assets/Projects/bikemaster.webp";
 import crazyCar from "./Assets/Projects/crazycar.webp";
 import carWash from "./Assets/Projects/carwash.webp";
+import urbanVex from "./Assets/Projects/urbanvex.webp";
+import driveEscape from "./Assets/Projects/driveescape.webp";
+import madScientist from "./Assets/Projects/madscientist.webp";
 import miniQuestIcon from "./Assets/Apps/miniquest-icon.webp";
 import miniQuest1 from "./Assets/Apps/miniquest-1.webp";
 import miniQuest2 from "./Assets/Apps/miniquest-2.webp";
@@ -195,12 +198,36 @@ export const games = [
     playStore: playStore("com.tf.ride.master.bike.race.game"),
   },
   {
+    title: "UrbanVex: Gangster Crime City",
+    genre: "Open world",
+    badge: "500K+ downloads",
+    image: urbanVex,
+    platforms: ["Android"],
+    playStore: playStore("com.car.stunt.driving.cargames.offline.ramp.racing"),
+  },
+  {
+    title: "Drive Escape: Car Parking Jam",
+    genre: "Puzzle",
+    badge: "500K+ downloads",
+    image: driveEscape,
+    platforms: ["Android"],
+    playStore: playStore("com.car.parking.jam.offline.games.traffic.puzzle"),
+  },
+  {
     title: "Car Wash: Makeover ASMR",
     genre: "Simulation",
     badge: "100K+ downloads",
     image: carWash,
     platforms: ["Android", "iOS"],
     playStore: playStore("com.car.wash.asmr.makeover.game"),
+  },
+  {
+    title: "Mad Scientist",
+    genre: "Role-playing",
+    badge: "10K+ downloads",
+    image: madScientist,
+    platforms: ["Android"],
+    playStore: playStore("com.tb.madscientist.scary.man.rpggames"),
   },
 ];
 
@@ -276,6 +303,8 @@ export const featuredApps = [
   },
 ];
 
+export const developerPage = "https://play.google.com/store/apps/dev?id=8733314286964379863";
+
 // Categories are the ones on Google Play.
 export const moreApps = [
   {
@@ -322,7 +351,7 @@ export const moreApps = [
 
 export const experience = [
   {
-    role: "Senior Game Developer",
+    role: "Unity Game Developer",
     company: "Terafort · Remote",
     period: "Oct 2022 – Present",
     summary:
@@ -375,6 +404,7 @@ const appStore = (path) => `https://apps.apple.com/us/app/${path}`;
 
 // Unity Android games converted to iOS at Terafort. `steps` are in the order the work happens.
 // Names, platforms and artwork come from each game's App Store listing (publisher: Terafort US LLC).
+// `android` is the same game on Google Play; Rider 3D has no link there because `games` has it.
 // A game with a `tint` has portrait screens, which stand on that color; the rest have one wide shot.
 export const iosConversion = {
   title: "Android to iOS Game Conversions",
@@ -409,6 +439,7 @@ export const iosConversion = {
       description:
         "An idle clicker where a rookie trains, fights and grows into a muscle champion.",
       appStore: appStore("gym-king-idle-clicker-game/id6476402868"),
+      android: { badge: "1M+", playStore: playStore("com.cmgame.workout.master.gym.lifting.hero.muscleup") },
     },
     {
       title: "Rider 3D Racing Bike Games",
@@ -418,6 +449,7 @@ export const iosConversion = {
       description:
         "Highway bike racing through traffic, with AI multiplayer, police chase and boss modes.",
       appStore: appStore("rider-3d-racing-bike-games/id6670393024"),
+      android: { badge: "5M+" },
     },
     {
       title: "Boxing League Idle Clicker Sim",
@@ -447,6 +479,7 @@ export const iosConversion = {
       description:
         "Bike and car drifting on the highway, with police in pursuit.",
       appStore: appStore("bike-drift-master-racing-games/id6758295111"),
+      android: { badge: "500K+", playStore: playStore("com.tf.bike.drift.master") },
     },
     {
       title: "Jigsaw Snap Solitaire Puzzle",
@@ -476,6 +509,7 @@ export const iosConversion = {
       description:
         "Driving and parking across 660 levels, plus a free-roam open world and 39 cars.",
       appStore: appStore("driving-pro-car-parking-game/id6791947020"),
+      android: { badge: "100K+", playStore: playStore("com.tf.royalunit.drivingpro.game") },
     },
     {
       title: "Stack Shoot ASMR: Blast Puzzle",
@@ -510,13 +544,14 @@ export const skills = [
       "Gameplay systems",
       "Game architecture",
       "Game optimization",
-      "Multiplayer (Photon, PlayFab)",
+      "Multiplayer (Photon PUN, PlayFab)",
+      "Matchmaking and RPC",
       "Playable ads (Unity Playworks)",
     ],
   },
   {
     group: "Android",
-    items: ["Android app development", "Google Play release", "Android TV"],
+    items: ["Android app development", "Google Play Console release", "Android TV"],
   },
   {
     group: "iOS and Xcode",
@@ -530,7 +565,7 @@ export const skills = [
       "iOS SDK integration",
       "Physical device testing",
       "Build troubleshooting",
-      "App Store release",
+      "App Store Connect release",
       "tvOS",
     ],
   },

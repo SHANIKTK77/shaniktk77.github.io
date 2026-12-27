@@ -34,11 +34,11 @@ test("all screenshots and app icons load", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   // Wide screens show the screenshots in the game view, narrow ones in each row; either
-  // way the 10 company games plus the solo project are on screen. The featured apps add 11
+  // way the 13 company games plus the solo project are on screen. The featured apps add 11
   // phone screens (10 on narrow screens, which drop MiniQuest's third). The ten iOS
   // conversions add 5 wide screenshots and 5 sets of 3 phone screens
   await expect(page.locator(".app-icon")).toHaveCount(20);
-  await expect(page.locator(".shot:not(.shot--portrait) img:visible")).toHaveCount(16);
+  await expect(page.locator(".shot:not(.shot--portrait) img:visible")).toHaveCount(19);
   await expect(page.locator(".shot--portrait img:visible")).toHaveCount(isMobile ? 25 : 26);
   const images = page.locator(".shot img:visible, .app-icon");
   const count = await images.count();

@@ -8,12 +8,19 @@ import "./MoreApps.css";
 
 const { index, label } = section("more-apps");
 
-export default function MoreApps({ apps, solo }) {
+export default function MoreApps({ apps, developerPage, solo }) {
   return (
     <section className="section" id="more-apps" aria-labelledby="more-apps-title">
       <div className="container">
         <SectionHead index={index} label={label} id="more-apps-title" title="More published applications">
-          <p>The other five SK_Tech apps, also live on Google Play.</p>
+          <p>
+            The other five SK_Tech apps, also live on Google Play. All ten are on the{" "}
+            <a href={developerPage} target="_blank" rel="noreferrer">
+              SK_Tech developer page
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            .
+          </p>
         </SectionHead>
         <ul className="apps">
           {apps.map((app) => (
