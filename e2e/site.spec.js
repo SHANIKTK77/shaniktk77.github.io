@@ -164,7 +164,7 @@ test("reduced motion gets one still frame instead of an animation", async ({ pag
 
 test("the profiler draws one bar per role", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".profiler__bar")).toHaveCount(4);
+  await expect(page.locator(".profiler__bar")).toHaveCount(3);
   await expect(page.locator(".profiler__bar.is-current")).toHaveCount(1);
 });
 

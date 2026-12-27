@@ -5,6 +5,13 @@ import "./Experience.css";
 
 const { index, label } = section("experience");
 
+// Without months the exact length isn't known, so only whole years are shown: "5y+"
+const spanText = (span, period) => {
+  const years = span.end - span.start;
+  if (/[a-z]{3,} \d{4}/i.test(period)) return formatSpan(years);
+  return `${Math.floor(years)}y${span.current ? "+" : ""}`;
+};
+
 // The career drawn like a profiler capture: one track per role on a shared time axis,
 // each bar as long as the role lasted. Built entirely from the period strings in data.js.
 function Profiler({ items }) {
@@ -52,7 +59,7 @@ function Profiler({ items }) {
                 className={`profiler__span${x(t.span.end) > 80 ? " is-inside" : ""}`}
                 style={{ left: `${x(t.span.end)}%` }}
               >
-                {formatSpan(t.span.end - t.span.start)}
+                {spanText(t.span, t.period)}
               </span>
             </div>
           </div>
@@ -72,19 +79,6 @@ function Profiler({ items }) {
   );
 }
 
-// Intern → Trainee → … drawn as steps on a line
-function Track({ steps }) {
-  return (
-    <ol className="track" aria-label="Progression">
-      {steps.map((step, i) => (
-        <li key={step} className={i === steps.length - 1 ? "is-current" : undefined}>
-          {step}
-        </li>
-      ))}
-    </ol>
-  );
-}
-
 function Entry({ period, title, place, children }) {
   const span = parsePeriod(period);
 
@@ -92,7 +86,7 @@ function Entry({ period, title, place, children }) {
     <li className="entry" data-reveal>
       <div className="entry__when">
         <p className="label">{period}</p>
-        {span && <p className="entry__span">{formatSpan(span.end - span.start)}</p>}
+        {span && <p className="entry__span">{spanText(span, period)}</p>}
       </div>
       <div className="entry__body">
         <h3>{title}</h3>
@@ -121,7 +115,6 @@ export default function Experience({ experience, education, intro }) {
         <ol className="timeline">
           {experience.map((job) => (
             <Entry key={job.company} period={job.period} title={job.role} place={job.company}>
-              {job.track && <Track steps={job.track} />}
               <p className="entry__summary">{job.summary}</p>
               {job.highlights && (
                 <ol className="points">

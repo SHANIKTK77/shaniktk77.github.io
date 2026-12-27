@@ -353,7 +353,7 @@ export const experience = [
   {
     role: "Unity Game Developer",
     company: "Terafort · Remote",
-    period: "Oct 2022 – Present",
+    period: "2021 – Present",
     summary:
       "I take games from prototype to release on every platform they ship to, then make sure they run smoothly everywhere, right down to low-end devices. Worked on titles with 325M+ combined downloads.",
     highlights: [
@@ -382,14 +382,6 @@ export const experience = [
         text: "Connected our Unity project to AI agents through Unity MCP, automating asset work, scene edits and other repetitive tasks.",
       },
     ],
-  },
-  {
-    role: "Unity Developer",
-    company: "Spartans Global Pvt Ltd. · Islamabad",
-    period: "Jul 2021 – Oct 2022",
-    track: ["Intern", "Trainee", "Junior Unity Developer", "Unity Developer"],
-    summary:
-      "Where I went from intern to Unity Developer, building and shipping mobile games in Unity and C#.",
   },
   {
     role: "System Engineer",

@@ -139,6 +139,12 @@ test("the career timeline lists every role and the degree with their periods", (
     expect(within(profiler).getByText(new RegExp(`${escape(job.role)}.*${escape(job.period)}`))).toBeInTheDocument()
   );
   expect(within(profiler).getByText(/B.Sc. Computer Science/)).toBeInTheDocument();
+  // Year-only periods show whole years, not a month count nobody gave
+  expect([...profiler.querySelectorAll(".profiler__span")].map((el) => el.textContent)).toEqual([
+    "4y",
+    "1y",
+    expect.stringMatching(/^\d+y\+$/),
+  ]);
 });
 
 test("contact details link correctly and the resume downloads", () => {
